@@ -90,13 +90,16 @@ export function crearCesta({ api, almacen, urls }) {
       if (!nombre) throw new Error('Primero confirma tu nombre de usuario.');
       if (!cantidadValida(cantidad, !paquete.disable_quantity)) throw new Error('Esa cantidad no está permitida para este paquete.');
       const id = await asegurarCesta();
-      actual = await api.agregar(id, paquete.id, cantidad);
+      await api.agregar(id, paquete.id, cantidad);
+      // La respuesta de agregar a veces llega sin el paquete recién puesto; la cesta se vuelve a leer.
+      actual = await api.cesta(id);
       return actual;
     },
 
     async quitar(packageId) {
       if (!ident) return actual;
-      actual = await api.quitar(ident, packageId);
+      await api.quitar(ident, packageId);
+      actual = await api.cesta(ident);
       return actual;
     },
   };

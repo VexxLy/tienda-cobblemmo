@@ -173,7 +173,7 @@ function pintarCesta() {
     nombre.textContent = q > 1 ? `${p.name} × ${q}` : p.name;
     const monto = document.createElement('span');
     monto.className = 'monto';
-    monto.textContent = precio((p.in_basket && p.in_basket.price) ?? 0, c.currency);
+    monto.textContent = precio(((p.in_basket && p.in_basket.price) ?? 0) * q, c.currency);
     const quitar = document.createElement('button');
     quitar.type = 'button';
     quitar.className = 'quitar';

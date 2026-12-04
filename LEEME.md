@@ -20,10 +20,10 @@ GitHub Pages no aplica este archivo.
 ## Lo que se cambia a mano
 
 - `assets/js/config.js`: dirección del sitio y enlace del Discord. El token es el **público** de Tebex; la clave secreta nunca va aquí.
-- Si la dirección no queda en `cobblemmo.pages.dev`, cámbiala también en el pie de `index.html`, `ayuda.html`, `gracias.html`, `legal.html` y `404.html` (buscar `cobblemmo.pages.dev`).
+- Si la dirección no queda en `tienda-cobblemmo.pages.dev`, cámbiala también en el pie de `index.html`, `ayuda.html`, `gracias.html`, `legal.html` y `404.html` (buscar `tienda-cobblemmo.pages.dev`).
 - En el lobby, `config/cobblemmo/arceuscoin/tienda.json` usa estas direcciones para el PokePad:
-  - `urlCompleta`: `https://cobblemmo.pages.dev/gracias.html`
-  - `urlCancelada`: `https://cobblemmo.pages.dev/`
+  - `urlCompleta`: `https://tienda-cobblemmo.pages.dev/gracias.html`
+  - `urlCancelada`: `https://tienda-cobblemmo.pages.dev/`
 
 ## Tebex.js
 

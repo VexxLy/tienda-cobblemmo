@@ -1,0 +1,236 @@
+/* CobbleMMO · tienda. Colores de los temas del PokePad:
+   Juicio Oscuro (por defecto) y Juicio Dorado (claro). */
+
+:root,
+[data-tema="oscuro"] {
+  --fondo: #0d0640;
+  --pantalla: #120a3a;
+  --marco: #361587;
+  --placa: #1c0f52;
+  --borde: #2a1470;
+  --oro: #e8b84a;
+  --oro-luz: #ffe9a8;
+  --oro-sombra: #8c5e14;
+  --texto: #f1ecff;
+  --texto-suave: #b9addf;
+  --boton-texto: #1c0f52;
+  --peligro: #ff8a8a;
+  --aviso: #3b1d0b;
+  --aviso-borde: #e8b84a;
+  --velo: rgba(13, 6, 64, 0.82);
+}
+
+[data-tema="claro"] {
+  --fondo: #eadbb5;
+  --pantalla: #f6ecd2;
+  --marco: #e4be7e;
+  --placa: #f6e6bc;
+  --borde: #c9a66b;
+  --oro: #b07a1c;
+  --oro-luz: #fff4c8;
+  --oro-sombra: #6b4a2e;
+  --texto: #3a2614;
+  --texto-suave: #6b4a2e;
+  --boton-texto: #fff4c8;
+  --peligro: #a3261b;
+  --aviso: #fff1cf;
+  --aviso-borde: #b07a1c;
+  --velo: rgba(234, 219, 181, 0.86);
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: dark light; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--texto);
+  background:
+    linear-gradient(var(--velo), var(--velo)),
+    url("../img/fondo.webp") center top / cover fixed,
+    var(--fondo);
+}
+
+a { color: var(--oro); }
+a:hover, a:focus-visible { color: var(--oro-luz); }
+[data-tema="claro"] a:hover { color: var(--oro-sombra); }
+
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+
+[hidden] { display: none !important; }
+
+/* Cabecera */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px clamp(16px, 4vw, 48px);
+  background: var(--marco);
+  border-bottom: 3px solid var(--oro);
+}
+.marca img { display: block; width: min(320px, 60vw); height: auto; }
+.menu { display: flex; align-items: center; gap: 18px; font-weight: 600; }
+.menu a { text-decoration: none; color: var(--texto); }
+.menu a[aria-current="page"], .menu a:hover { color: var(--oro); }
+.boton-tema {
+  background: transparent;
+  border: 2px solid var(--oro);
+  color: var(--oro);
+  border-radius: 6px;
+  width: 38px;
+  height: 34px;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+/* Aviso anti-estafa */
+.aviso-estafa {
+  margin: 0;
+  padding: 10px clamp(16px, 4vw, 48px);
+  background: var(--aviso);
+  border-bottom: 2px solid var(--aviso-borde);
+  font-size: 0.95rem;
+}
+.aviso-estafa strong { color: var(--oro); }
+
+/* Contenido */
+.contenido { max-width: 1200px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 32px) 48px; }
+.portada h1 { margin: 8px 0 4px; color: var(--oro); font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.portada p { margin: 0 0 20px; color: var(--texto-suave); max-width: 60ch; }
+
+h2, h3 { color: var(--oro); }
+
+.jugador, .cesta, .paquete, .aviso-error, .dialogo {
+  background: var(--pantalla);
+  border: 2px solid var(--borde);
+  outline: 1px solid var(--oro-sombra);
+  border-radius: 8px;
+}
+
+.jugador { padding: 16px 20px; margin-bottom: 20px; }
+.jugador h2 { margin: 0 0 10px; font-size: 1.15rem; }
+.fila-nombre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.fila-nombre label { flex-basis: 100%; color: var(--texto-suave); font-size: 0.92rem; }
+.fila-nombre input {
+  flex: 1 1 220px;
+  max-width: 320px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 2px solid var(--borde);
+  background: var(--placa);
+  color: var(--texto);
+  font-size: 1rem;
+}
+.nombre-actual { margin: 10px 0 0; color: var(--texto-suave); }
+.nombre-actual strong { color: var(--oro); }
+.error { margin: 8px 0 0; color: var(--peligro); font-weight: 600; }
+
+.aviso-error { padding: 14px 18px; margin-bottom: 20px; border-color: var(--peligro); }
+.aviso-error p { margin: 0 0 10px; }
+
+/* Botones */
+.boton {
+  background: var(--oro);
+  border: 2px solid var(--oro-sombra);
+  color: var(--boton-texto);
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+.boton:hover:not(:disabled) { background: var(--oro-luz); color: var(--placa); }
+.boton:disabled { opacity: 0.5; cursor: not-allowed; }
+.boton-secundario { background: transparent; color: var(--oro); border-color: var(--oro); }
+.boton-grande { width: 100%; padding: 12px; font-size: 1.05rem; }
+
+/* Tienda */
+.tienda { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+@media (max-width: 900px) { .tienda { grid-template-columns: 1fr; } }
+
+.categorias { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.pestana {
+  background: var(--placa);
+  color: var(--texto);
+  border: 2px solid var(--borde);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pestana[aria-selected="true"] { background: var(--oro); color: var(--boton-texto); border-color: var(--oro-sombra); }
+.cargando, .categoria-descripcion { color: var(--texto-suave); }
+.categoria-descripcion p { margin: 0 0 12px; }
+
+.paquetes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.paquete { display: flex; flex-direction: column; padding: 16px; }
+.paquete h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.descripcion { flex: 1; color: var(--texto-suave); font-size: 0.92rem; }
+.descripcion p { margin: 0 0 8px; }
+.descripcion ul { margin: 0 0 8px; padding-left: 18px; }
+.paquete-pie { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.precio {
+  background: var(--placa);
+  color: var(--oro);
+  border: 2px solid var(--oro);
+  border-radius: 4px;
+  padding: 2px 10px;
+  font-weight: 800;
+  margin-right: auto;
+}
+.paquete-pie input {
+  width: 64px;
+  padding: 6px;
+  border-radius: 6px;
+  border: 2px solid var(--borde);
+  background: var(--placa);
+  color: var(--texto);
+}
+
+/* Cesta */
+.cesta { padding: 16px 18px; position: sticky; top: 16px; }
+.cesta h2 { margin: 0 0 10px; font-size: 1.15rem; }
+.cesta-vacia { color: var(--texto-suave); margin: 0 0 8px; }
+.cesta-lineas { list-style: none; margin: 0 0 8px; padding: 0; }
+.cesta-lineas li { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--borde); }
+.monto { color: var(--oro); font-weight: 700; }
+.quitar { background: transparent; border: 0; color: var(--texto-suave); cursor: pointer; font-size: 0.95rem; }
+.quitar:hover { color: var(--peligro); }
+.cesta-total { font-size: 1.05rem; margin: 10px 0 12px; }
+.cesta-total strong { color: var(--oro); }
+.nota { color: var(--texto-suave); font-size: 0.82rem; margin: 10px 0 0; }
+
+/* Diálogo */
+.dialogo { color: var(--texto); max-width: 440px; padding: 20px 22px; }
+.dialogo::backdrop { background: rgba(0, 0, 0, 0.6); }
+.dialogo h2 { margin-top: 0; }
+.dialogo strong { color: var(--oro); }
+.dialogo-botones { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+/* Páginas de texto */
+.texto { max-width: 820px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 32px) 48px; }
+.texto section {
+  background: var(--pantalla);
+  border: 2px solid var(--borde);
+  outline: 1px solid var(--oro-sombra);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+}
+.texto h1 { color: var(--oro); }
+
+/* Pie */
+.pie {
+  margin-top: 24px;
+  padding: 18px clamp(16px, 4vw, 48px);
+  background: var(--marco);
+  border-top: 3px solid var(--oro);
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+.pie p { margin: 4px 0; }

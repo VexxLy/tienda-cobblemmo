@@ -1,0 +1,103 @@
+import { esNombreValido, cantidadValida } from './validar.js';
+
+const CLAVE = 'cm-cesta';
+
+// Solo se manda al jugador a pagar a un dominio de Tebex por https.
+function enlaceTebex(url) {
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && (u.hostname === 'tebex.io' || u.hostname.endsWith('.tebex.io')) ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
+// Envuelve sessionStorage. Si el navegador no deja guardar (modo privado, permisos),
+// sigue en memoria y la tienda funciona igual, solo que no recuerda la cesta al recargar.
+export function crearAlmacen(storage) {
+  const memoria = new Map();
+  return {
+    get(k) {
+      let crudo = null;
+      try { crudo = storage ? storage.getItem(k) : null; } catch { crudo = memoria.get(k) ?? null; }
+      if (crudo === null || crudo === undefined) crudo = memoria.get(k) ?? null;
+      if (crudo === null) return null;
+      try { return JSON.parse(crudo); } catch { return null; }
+    },
+    set(k, v) {
+      const texto = JSON.stringify(v);
+      memoria.set(k, texto);
+      try { if (storage) storage.setItem(k, texto); } catch { /* queda en memoria */ }
+    },
+    remove(k) {
+      memoria.delete(k);
+      try { if (storage) storage.removeItem(k); } catch { /* nada que hacer */ }
+    },
+  };
+}
+
+export function crearCesta({ api, almacen, urls }) {
+  const guardado = almacen.get(CLAVE);
+  let nombre = guardado && esNombreValido(guardado.nombre) ? guardado.nombre : null;
+  let ident = nombre && typeof guardado.ident === 'string' ? guardado.ident : null;
+  let actual = null;
+
+  function guardar() {
+    if (nombre) almacen.set(CLAVE, { nombre, ident });
+    else almacen.remove(CLAVE);
+  }
+
+  async function asegurarCesta() {
+    if (!nombre) throw new Error('Primero confirma tu nombre de usuario.');
+    if (!ident) {
+      actual = await api.crearCesta(nombre, urls.completa, urls.cancelada);
+      ident = actual.ident;
+      guardar();
+    }
+    return ident;
+  }
+
+  return {
+    nombre: () => nombre,
+    actual: () => actual,
+    enlacePago: () => (actual && actual.links ? enlaceTebex(actual.links.checkout) : null),
+
+    async fijarNombre(n) {
+      if (!esNombreValido(n)) throw new Error('Ese nombre de usuario no es válido.');
+      if (n !== nombre) {
+        // Otra persona u otro nombre: nunca se reutiliza la cesta anterior.
+        nombre = n;
+        ident = null;
+        actual = null;
+      }
+      guardar();
+    },
+
+    // Recupera la cesta guardada. Si Tebex ya no la reconoce, se empieza de cero.
+    async cargar() {
+      if (!ident) return null;
+      try {
+        actual = await api.cesta(ident);
+      } catch {
+        ident = null;
+        actual = null;
+        guardar();
+      }
+      return actual;
+    },
+
+    async agregar(paquete, cantidad) {
+      if (!nombre) throw new Error('Primero confirma tu nombre de usuario.');
+      if (!cantidadValida(cantidad, !paquete.disable_quantity)) throw new Error('Esa cantidad no está permitida para este paquete.');
+      const id = await asegurarCesta();
+      actual = await api.agregar(id, paquete.id, cantidad);
+      return actual;
+    },
+
+    async quitar(packageId) {
+      if (!ident) return actual;
+      actual = await api.quitar(ident, packageId);
+      return actual;
+    },
+  };
+}

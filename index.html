@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Tienda oficial de CobbleMMO</title>
+  <meta name="description" content="Tienda oficial de CobbleMMO: rangos, Pase de Batalla, ArceusCoins y Bendiciones. El pago lo procesa Tebex.">
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/tienda.css">
+  <script src="assets/js/tema.js"></script>
+  <script src="assets/js/vendor/tebex-1.11.1.min.js" integrity="sha384-cHGABhx3z8xBjgHf9B+C/TGARrc7OXXEMQ2xyZkavhJJhRbLS0/YILbIVLpPF2u0" crossorigin="anonymous" defer></script>
+  <script type="module" src="assets/js/tienda.js"></script>
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="index.html"><img src="assets/img/logo.png" alt="CobbleMMO" width="454" height="76"></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="index.html" aria-current="page">Tienda</a>
+      <a href="ayuda.html">Ayuda</a>
+      <a class="discord" data-discord href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a>
+      <button id="tema" class="boton-tema" type="button" aria-label="Cambiar tema">☀</button>
+    </nav>
+  </header>
+
+  <div class="aviso-estafa" role="note">
+    <strong>Ojo con las estafas.</strong>
+    El staff nunca vende por mensaje privado ni te pide pagos por PayPal, Binance, Zelle ni Pago Móvil.
+    Solo se compra aquí o en el PokePad del juego, y el pago siempre se hace en la ventana de Tebex.
+    <a href="ayuda.html#staff">Saber más</a>
+  </div>
+
+  <main class="contenido">
+    <section class="portada">
+      <h1>Tienda de CobbleMMO</h1>
+      <p>Rangos, Pase de Batalla, ArceusCoins y Bendiciones para toda la red. Lo que compres te llega en el juego aunque no estés conectado.</p>
+    </section>
+
+    <section class="jugador" aria-labelledby="titulo-jugador">
+      <h2 id="titulo-jugador">¿Para quién es la compra?</h2>
+      <div class="fila-nombre">
+        <label for="nombre">Nombre de usuario de Minecraft</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="username" spellcheck="false" maxlength="16" placeholder="Por ejemplo: Steve_123">
+        <button id="confirmar-nombre" type="button" class="boton">Confirmar</button>
+      </div>
+      <p id="nombre-error" class="error" role="alert" hidden></p>
+      <p id="nombre-actual" class="nombre-actual" hidden></p>
+    </section>
+
+    <div id="aviso-error" class="aviso-error" role="alert" hidden>
+      <p id="aviso-texto">No pudimos cargar la tienda.</p>
+      <button id="reintentar" type="button" class="boton">Reintentar</button>
+    </div>
+
+    <div class="tienda">
+      <section class="catalogo" aria-label="Catálogo">
+        <div id="categorias" class="categorias" role="tablist" aria-label="Categorías"></div>
+        <p id="cargando" class="cargando">Cargando la tienda…</p>
+        <p id="categoria-descripcion" class="categoria-descripcion"></p>
+        <div id="paquetes" class="paquetes" role="tabpanel"></div>
+      </section>
+
+      <aside id="cesta" class="cesta" aria-labelledby="titulo-cesta">
+        <h2 id="titulo-cesta">Tu cesta</h2>
+        <p id="cesta-vacia" class="cesta-vacia">Todavía no agregaste nada.</p>
+        <ul id="cesta-lineas" class="cesta-lineas"></ul>
+        <p class="cesta-total">Total: <strong id="cesta-total">—</strong></p>
+        <p id="cesta-error" class="error" role="alert" hidden></p>
+        <button id="pagar" type="button" class="boton boton-grande" disabled>Pagar con Tebex</button>
+        <p class="nota">Se abre la ventana segura de Tebex. Nunca te pediremos datos de pago en esta página.</p>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="dialogo-confirmar" class="dialogo" aria-labelledby="dialogo-titulo">
+    <h2 id="dialogo-titulo">Confirma el nombre</h2>
+    <p>Vas a comprar para <strong id="dialogo-nombre"></strong>. Lo que pagues llega a esa cuenta y no se puede pasar a otra.</p>
+    <p>Si el nombre está mal escrito, la compra se entrega a otra persona.</p>
+    <div class="dialogo-botones">
+      <button id="confirmar-no" type="button" class="boton boton-secundario">Corregir</button>
+      <button id="confirmar-si" type="button" class="boton">Sí, es mi nombre</button>
+    </div>
+  </dialog>
+
+  <footer class="pie">
+    <p>Única dirección oficial: <strong data-sitio>cobblemmo.pages.dev</strong>. Si te mandan otra, no compres ahí.</p>
+    <p>Los pagos los procesa Tebex Limited, que se encarga del cobro, la facturación y los reembolsos.</p>
+    <p><a href="ayuda.html">Ayuda</a> · <a href="legal.html">Términos y privacidad</a> · <a data-discord href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a></p>
+  </footer>
+</body>
+</html>

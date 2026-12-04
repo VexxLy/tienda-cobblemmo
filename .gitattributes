@@ -1,0 +1,9 @@
+# Finales de línea LF en todo el repositorio, también en Windows.
+# Si Git mete CR en tebex.min.js, su hash cambia y el navegador lo bloquea por integrity.
+* text=auto eol=lf
+*.min.js -text
+*.woff2 binary
+*.mp4 binary
+*.webp binary
+*.png binary
+*.jpg binary

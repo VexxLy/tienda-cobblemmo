@@ -310,3 +310,26 @@
   #cuenta-nombre { display: none; }
   .cuenta-boton { padding: 0 var(--s-3); }
 }
+
+/* ---------------------------------------------------------------- tipo de cuenta */
+
+/* Premium o no premium. Solo cambia cómo se comprueba el nombre: sin cuenta premium no hay nada
+   contra qué comprobarlo, así que se usa tal cual se escriba. */
+.tipo { display: flex; gap: var(--s-2); padding: 4px; border: 1px solid var(--line); border-radius: var(--r-btn); }
+.tipo__uno {
+  flex: 1; min-height: 36px; padding: 0 var(--s-4);
+  border: 0; border-radius: var(--r-btn);
+  background: none; color: var(--muted);
+  font: 500 15px/1 var(--font-text); cursor: pointer;
+  transition: color var(--m-in, 150ms) var(--ease), background-color var(--m-in, 150ms) var(--ease);
+}
+.tipo__uno:hover { color: var(--ink); }
+.tipo__uno[aria-pressed="true"] { background: var(--action); color: var(--action-ink); }
+.tipo__nota { margin: 0; font-size: var(--t-small); color: var(--muted); }
+
+/* El sello que lleva al selector, dentro de la fila de sellos de la tienda. */
+.sello-enlace {
+  padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+  font: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px;
+}
+.sello-enlace:hover { text-decoration-color: currentColor; }

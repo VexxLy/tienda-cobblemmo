@@ -253,6 +253,34 @@ function cara(src) {
   prueba.src = src;
 }
 
+const NOTAS = {
+  premium: 'Con cuenta premium comprobamos que exista y te enseñamos su skin antes de que pagues nada.',
+  'no-premium': 'Sin cuenta premium no podemos comprobar el nombre: se usa tal cual lo escribas, así que cópialo del launcher con sus mayúsculas y minúsculas.',
+};
+
+function pintarTipo() {
+  const t = cesta.tipo();
+  for (const b of document.querySelectorAll('.tipo__uno')) {
+    b.setAttribute('aria-pressed', String(b.dataset.tipo === t));
+  }
+  const nota = $('tipo-nota');
+  if (nota) nota.textContent = NOTAS[t] || NOTAS.premium;
+}
+
+function elegirTipo(t) {
+  cesta.fijarTipo(t);
+  pintarTipo();
+  mostrar($('nombre-error'), '');
+  const estado = document.querySelector('[data-estado-jugador]');
+  if (estado) estado.textContent = '';
+  const marco = $('dialogo-skin');
+  if (marco && t === 'no-premium') marco.hidden = true;
+  const campo = $('nombre');
+  if (campo) { campo.removeAttribute('aria-invalid'); campo.focus(); }
+  const boton = $('confirmar-nombre');
+  if (boton) boton.textContent = 'Continuar';
+}
+
 function abrirJugador() {
   const dlg = $('dialogo-jugador');
   if (!dlg) return;
@@ -309,6 +337,24 @@ async function confirmarNombre(e) {
 
   campo.removeAttribute('aria-invalid');
   mostrar(error, '');
+
+  // Sin cuenta premium no hay nada contra qué comprobar: el nombre va tal cual se escribe.
+  if (cesta.tipo() === 'no-premium') {
+    try {
+      await cesta.fijarNombre(escrito);
+    } catch (err) {
+      mostrar(error, mensaje(err));
+      return;
+    }
+    skin(null, 'La skin por defecto de Minecraft, de cuerpo entero');
+    cara(null);
+    estado.textContent = `La compra entra en la cuenta de ${escrito}, tal cual está escrito. Repásalo contra tu launcher.`;
+    boton.textContent = 'Listo, a comprar';
+    pintarJugador();
+    pintarCesta();
+    return;
+  }
+
   boton.disabled = true;
   estado.textContent = 'Comprobando la cuenta…';
 
@@ -464,6 +510,12 @@ function iniciar() {
   mundo();
   $('form-jugador').addEventListener('submit', confirmarNombre);
   $('abrir-jugador').addEventListener('click', abrirJugador);
+  for (const b of document.querySelectorAll('.tipo__uno')) {
+    b.addEventListener('click', () => elegirTipo(b.dataset.tipo));
+  }
+  const selloTipo = $('abrir-tipo');
+  if (selloTipo) selloTipo.addEventListener('click', () => { abrirJugador(); elegirTipo('no-premium'); });
+  pintarTipo();
   $('cerrar-jugador').addEventListener('click', cerrarJugador);
   $('abrir-cesta').addEventListener('click', abrirCesta);
   $('cerrar-cesta').addEventListener('click', () => $('dialogo-cesta').close());
@@ -487,7 +539,7 @@ function iniciar() {
   if (cesta.nombre()) {
     $('nombre').value = cesta.nombre();
     pintarJugador();
-    buscarJugador(cesta.nombre()).then((r) => {
+    if (cesta.tipo() === 'premium') buscarJugador(cesta.nombre()).then((r) => {
       if (r.estado !== 'ok') return;
       skin(r.skin, `La skin de ${r.nombre}, de cuerpo entero`);
       cara(r.cara);

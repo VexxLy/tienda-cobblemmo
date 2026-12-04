@@ -40,10 +40,11 @@ export function crearCesta({ api, almacen, urls }) {
   const guardado = almacen.get(CLAVE);
   let nombre = guardado && esNombreValido(guardado.nombre) ? guardado.nombre : null;
   let ident = nombre && typeof guardado.ident === 'string' ? guardado.ident : null;
+  let tipo = guardado && guardado.tipo === 'no-premium' ? 'no-premium' : 'premium';
   let actual = null;
 
   function guardar() {
-    if (nombre) almacen.set(CLAVE, { nombre, ident });
+    if (nombre) almacen.set(CLAVE, { nombre, ident, tipo });
     else almacen.remove(CLAVE);
   }
 
@@ -59,6 +60,14 @@ export function crearCesta({ api, almacen, urls }) {
 
   return {
     nombre: () => nombre,
+    tipo: () => tipo,
+
+    // Premium o no premium. Solo cambia cómo se comprueba el nombre, no lo que cobra Tebex.
+    fijarTipo(t) {
+      tipo = t === 'no-premium' ? 'no-premium' : 'premium';
+      guardar();
+    },
+
     actual: () => actual,
     enlacePago: () => (actual && actual.links ? enlaceTebex(actual.links.checkout) : null),
 

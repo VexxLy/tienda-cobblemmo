@@ -190,6 +190,7 @@
           <li>Cobra Tebex</li>
           <li>Llega aunque no estés conectado</li>
           <li>Los rangos pagan solo la diferencia</li>
+          <li><button class="sello-enlace" type="button" id="abrir-tipo">Sin cuenta premium también puedes comprar</button></li>
         </ul>
       </div>
 
@@ -266,7 +267,12 @@
       <h2 class="t-card" id="dialogo-titulo">Entra con tu usuario</h2>
       <button class="dialogo__cerrar" id="cerrar-jugador" type="button" aria-label="Cerrar">&#10005;</button>
     </div>
-    <p>Escribe tu nombre de usuario de Minecraft para que la compra llegue a tu cuenta. Comprobamos que exista y te enseñamos su skin antes de que pagues nada.</p>
+    <p>Escribe tu nombre de usuario de Minecraft para que la compra llegue a tu cuenta.</p>
+    <div class="tipo" id="tipo-de-cuenta" role="group" aria-label="Tipo de cuenta de Minecraft">
+      <button class="tipo__uno" type="button" data-tipo="premium" aria-pressed="true">Premium</button>
+      <button class="tipo__uno" type="button" data-tipo="no-premium" aria-pressed="false">No premium</button>
+    </div>
+    <p class="tipo__nota" id="tipo-nota">Con cuenta premium comprobamos que exista y te enseñamos su skin antes de que pagues nada.</p>
     <div class="field field--full">
       <label for="nombre">Usuario de Minecraft</label>
       <input id="nombre" name="nombre" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="16" placeholder="Tu nombre de Minecraft" aria-describedby="nombre-error">

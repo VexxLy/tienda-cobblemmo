@@ -1,91 +1,278 @@
 <!doctype html>
-<html lang="es" data-tema="oscuro">
+<html lang="es" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Tienda oficial de CobbleMMO</title>
-  <meta name="description" content="Tienda oficial de CobbleMMO: rangos, Pase de Batalla, ArceusCoins y Bendiciones. El pago lo procesa Tebex.">
-  <link rel="icon" href="assets/img/logo.png">
-  <link rel="stylesheet" href="assets/css/tienda.css">
-  <script src="assets/js/tema.js"></script>
-  <script src="assets/js/vendor/tebex-1.11.1.min.js" integrity="sha384-cHGABhx3z8xBjgHf9B+C/TGARrc7OXXEMQ2xyZkavhJJhRbLS0/YILbIVLpPF2u0" crossorigin="anonymous" defer></script>
-  <script type="module" src="assets/js/tienda.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>CobbleMMO: rangos, ArceusCoins y bendiciones para la red</title>
+<meta name="description" content="La tienda de la red CobbleMMO. Escribes tu nombre de Minecraft, eliges el pack y pagas en la ventana de Tebex.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CobbleMMO: rangos, ArceusCoins y bendiciones para la red">
+<meta property="og:description" content="Escribes tu nombre de Minecraft, eliges el pack y pagas en la ventana de Tebex. Desde 4,99 USD.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/logo.png">
+<meta name="theme-color" content="#120e0b">
+<!-- <link rel="canonical" href="https://tienda-cobblemmo.pages.dev/"> -->
+<meta name="site-kind" content="gaming">
+<meta name="page-type" content="software">
+
+<link rel="stylesheet" href="assets/fonts/fuentes.css">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #120e0b; --p-surface: #1d1713; --p-ink: #f6f1e8; --p-muted: #a9a39a;
+  --p-accent: #f8c000; --p-accent-ink: #120e0b; --p-action: #f8c000; --p-action-ink: #120e0b;
+  --p-inv-bg: #f6f1e8; --p-inv-surface: #e4dfd6; --p-inv-ink: #120e0b; --p-inv-muted: #5e5954;
+  --p-inv-accent: #120e0b; --p-inv-accent-ink: #f6f1e8; --p-inv-action: #120e0b; --p-inv-action-ink: #f6f1e8;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.9;
+}
+</style>
+<link rel="stylesheet" href="assets/css/tienda.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+<script src="assets/js/vendor/tebex-1.11.1.min.js" integrity="sha384-cHGABhx3z8xBjgHf9B+C/TGARrc7OXXEMQ2xyZkavhJJhRbLS0/YILbIVLpPF2u0" crossorigin="anonymous" defer></script>
 </head>
 <body>
-  <header class="cabecera">
-    <a class="marca" href="index.html"><img src="assets/img/logo.png" alt="CobbleMMO" width="454" height="76"></a>
-    <nav class="menu" aria-label="Principal">
-      <a href="index.html" aria-current="page">Tienda</a>
-      <a href="ayuda.html">Ayuda</a>
-      <a class="discord" data-discord href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a>
-      <button id="tema" class="boton-tema" type="button" aria-label="Cambiar tema">☀</button>
-    </nav>
-  </header>
+<!-- tipo: gaming (page-type software, site-kind gaming)
+     deal: marca propia en vez de la paleta repartida (white-signal-red choca con el oro del logo
+           y con el morado del key art): fondo #120e0b, tinta #f6f1e8, acento #f8c000, el oro
+           muestreado del propio logo. tipo sora (Sora + Figtree + Martian Mono, servidas desde
+           el sitio por la CSP). héroe photo (data-calm=left, caja sólida, el key art propio).
+           nav nav-cards · cierre close-type · pie footer-dark · ritmo space · botones pill ·
+           marca arc. Sin efecto: el key art del servidor es la imagen principal.
+     momentos: letters-assemble en #entrega ("Llega a tu cuenta"), scroll, en su propia sección.
+           liquid-hover salió repartido para el héroe y se descartó: el héroe photo lleva la foto
+           como img.hero__bg a sangre, no como figure enmarcado, y el key art no puede repetirse
+           en otra sección.
+     por qué se mueve: entrada del héroe (primero el nombre, luego qué se vende y el botón);
+           letters-assemble (la frase se arma mientras subes: la entrega es lo que más preguntan);
+           capa de hover (todo lo que lleva a algún sitio contesta al puntero).
+     secciones: hero 1 · #jugador 1 · #gacha 1 · #tienda 2 · #entrega 1 · #ayuda 1 · pie 1 -->
 
-  <div class="aviso-estafa" role="note">
-    <strong>Ojo con las estafas.</strong>
-    El staff nunca vende por mensaje privado ni te pide que pagues por fuera: ni transferencias, ni criptomonedas, ni tarjetas de regalo, ni apps de pago.
-    Solo se compra aquí o en el PokePad del juego, y el pago siempre se hace en la ventana de Tebex.
-    <a href="ayuda.html#staff">Saber más</a>
-  </div>
-
-  <main class="contenido">
-    <section class="portada">
-      <h1>Tienda de CobbleMMO</h1>
-      <p>Rangos, Pase de Batalla, ArceusCoins y Bendiciones para toda la red. Lo que compres te llega en el juego aunque no estés conectado.</p>
-    </section>
-
-    <section class="jugador" aria-labelledby="titulo-jugador">
-      <h2 id="titulo-jugador">¿Para quién es la compra?</h2>
-      <div class="fila-nombre">
-        <label for="nombre">Nombre de usuario de Minecraft</label>
-        <input id="nombre" name="nombre" type="text" autocomplete="username" spellcheck="false" maxlength="16" placeholder="Por ejemplo: Steve_123">
-        <button id="confirmar-nombre" type="button" class="boton">Confirmar</button>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Ir al contenido</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>CobbleMMO</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#tienda">Packs <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-3" href="#tienda" data-ir-categoria="3517733">
+              <span class="t-card">Rangos</span>
+              <span class="t-small muted">Ocho rangos para toda la red</span>
+            </a>
+            <a class="menu-card span-3" href="#tienda" data-ir-categoria="3517735">
+              <span class="t-card">ArceusCoins</span>
+              <span class="t-small muted">La moneda del PokePad</span>
+            </a>
+            <a class="menu-card span-3" href="#tienda" data-ir-categoria="3517736">
+              <span class="t-card">Bendiciones</span>
+              <span class="t-small muted">Treinta días de premios</span>
+            </a>
+            <a class="menu-card span-3" href="#tienda" data-ir-categoria="3517734">
+              <span class="t-card">Pase de Batalla</span>
+              <span class="t-small muted">La ruta premium de la temporada</span>
+            </a>
+          </div>
+        </div>
       </div>
-      <p id="nombre-error" class="error" role="alert" hidden></p>
-      <p id="nombre-actual" class="nombre-actual" hidden></p>
-    </section>
-
-    <div id="aviso-error" class="aviso-error" role="alert" hidden>
-      <p id="aviso-texto">No pudimos cargar la tienda.</p>
-      <button id="reintentar" type="button" class="boton">Reintentar</button>
+      <div class="nav__item"><a class="nav__link" href="#jugador">Jugador</a></div>
+      <div class="nav__item"><a class="nav__link" href="#gacha">Gacha</a></div>
+      <div class="nav__item"><a class="nav__link" href="#entrega">Entrega</a></div>
+      <div class="nav__item"><a class="nav__link" href="ayuda.html">Dudas</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="#cesta">Cesta <span class="cuenta" data-cesta-cuenta hidden>0</span></a>
+      <a class="btn btn--primary" href="#tienda">Comprar en la tienda</a>
     </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-    <div class="tienda">
-      <section class="catalogo" aria-label="Catálogo">
-        <div id="categorias" class="categorias" role="tablist" aria-label="Categorías"></div>
-        <p id="cargando" class="cargando">Cargando la tienda…</p>
-        <p id="categoria-descripcion" class="categoria-descripcion"></p>
-        <div id="paquetes" class="paquetes" role="tabpanel"></div>
-      </section>
+<main id="top">
 
-      <aside id="cesta" class="cesta" aria-labelledby="titulo-cesta">
-        <h2 id="titulo-cesta">Tu cesta</h2>
-        <p id="cesta-vacia" class="cesta-vacia">Todavía no agregaste nada.</p>
-        <ul id="cesta-lineas" class="cesta-lineas"></ul>
-        <p class="cesta-total">Total: <strong id="cesta-total">—</strong></p>
-        <p id="cesta-error" class="error" role="alert" hidden></p>
-        <button id="pagar" type="button" class="boton boton-grande" disabled>Pagar con Tebex</button>
-        <p class="nota">Se abre la ventana segura de Tebex. Nunca te pediremos datos de pago en esta página.</p>
-      </aside>
+  <section class="hero hero--photo hero--mundo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <!-- El recorrido por el mundo. assets/video/mundo.mp4 es un ejemplo hecho con el key art del
+         servidor: cámbialo por una grabación del mundo (16 s, en bucle, sin sonido, 1600x892 o
+         más) y actualiza el póster con su primer fotograma. -->
+    <video class="hero__bg" aria-hidden="true" autoplay muted loop playsinline preload="metadata"
+           poster="assets/img/mundo-poster.jpg" width="1600" height="892"
+           data-source="client" data-subject="Un recorrido por el mundo de CobbleMMO">
+      <source src="assets/video/mundo.mp4" type="video/mp4">
+    </video>
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Tienda de CobbleMMO</h1>
+        <p class="hero__lead">Rangos, ArceusCoins y bendiciones, desde <strong data-precio-minimo>4,99 USD</strong>. Pones tu nombre de Minecraft y paga Tebex.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#tienda">Comprar en la tienda</a>
+          <a class="btn btn--secondary" href="#jugador">Poner mi nombre</a>
+        </div>
+        <p class="sellos">Cobra Tebex · Llega aunque no estés conectado · Desde <span data-precio-minimo>4,99 USD</span></p>
+      </div>
     </div>
-  </main>
-
-  <dialog id="dialogo-confirmar" class="dialogo" aria-labelledby="dialogo-titulo">
-    <h2 id="dialogo-titulo">Confirma el nombre</h2>
-    <p>Vas a comprar para <strong id="dialogo-nombre"></strong>. Lo que pagues llega a esa cuenta y no se puede pasar a otra.</p>
-    <p>Si el nombre está mal escrito, la compra se entrega a otra persona.</p>
-    <div class="dialogo-botones">
-      <button id="confirmar-no" type="button" class="boton boton-secundario">Corregir</button>
-      <button id="confirmar-si" type="button" class="boton">Sí, es mi nombre</button>
+      <button class="hero__pausa loop-pause" id="pausa-mundo" type="button" aria-pressed="false" aria-label="Pausar el fondo">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>
+      </button>
     </div>
-  </dialog>
+  </section>
 
-  <footer class="pie">
-    <p>Única dirección oficial: <strong data-sitio>tienda-cobblemmo.pages.dev</strong>. Si te mandan otra, no compres ahí.</p>
-    <p>Los pagos los procesa Tebex Limited, que se encarga del cobro, la facturación y los reembolsos.</p>
-    <p><a href="ayuda.html">Ayuda</a> · <a href="legal.html">Términos y privacidad</a> · <a data-discord href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a></p>
-  </footer>
+  <section class="section" id="jugador" style="--hm: 2" aria-labelledby="jugador-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="jugador-h">Tu nombre de Minecraft</h2>
+        <p>El pack entra en la cuenta que escribas aquí. Comprobamos que exista y te enseñamos su skin antes de que pagues nada.</p>
+      </div>
+      <div class="grid grid--top fill">
+        <form class="jugador span-7" id="form-jugador" novalidate>
+          <div class="field field--full">
+            <label for="nombre">Nombre de usuario de Minecraft</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="16" inputmode="text" aria-describedby="nombre-error">
+            <p class="field__error" id="nombre-error" hidden></p>
+          </div>
+          <div class="btn-row"><button class="btn btn--secondary" type="submit" id="confirmar-nombre">Comprobar mi cuenta</button></div>
+          <p class="form__status" role="status" data-estado-jugador></p>
+          <ul class="jugador__notas">
+            <li>Es el nombre con el que entras al servidor, no el de Discord.</li>
+            <li>Si lo cambiaste hace poco, usa el nuevo: así lo ve Minecraft.</li>
+          </ul>
+        </form>
+        <figure class="frame frame--photo jugador__skin span-5 start-8">
+          <img class="frame__img" id="skin" loading="lazy" decoding="async" src="assets/img/skin-ejemplo.png" alt="La skin por defecto de Minecraft, de cuerpo entero" width="256" height="256" data-source="client" data-subject="La skin de la cuenta que recibe la compra">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gacha" style="--hm: 2" aria-labelledby="gacha-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="gacha-h">Monedas y llaves del gacha</h2>
+        <p>Se abren en el PokePad. Las traen los rangos y las bendiciones, y también se compran con ArceusCoins dentro del juego.</p>
+      </div>
+      <div class="grid">
+        <article class="card span-4">
+          <!-- hueco para vuestra imagen de la moneda gacha: pon aquí <img src="assets/img/..." alt="..." loading="lazy" decoding="async"> -->
+          <div class="arte" aria-hidden="true"></div>
+          <h3 class="t-card">Monedas Gacha</h3>
+          <p>Vienen con los rangos desde Líder: una con Líder, dos con Alto Mando, cuatro con Campeón y siete con Leyenda.</p>
+        </article>
+        <article class="card span-4">
+          <!-- hueco para vuestra imagen de la llave de cofre: pon aquí <img src="assets/img/..." alt="..." loading="lazy" decoding="async"> -->
+          <div class="arte" aria-hidden="true"></div>
+          <h3 class="t-card">Llaves de cofre</h3>
+          <p>Cada bendición da una llave del gacha diario al día, diez del cofre premium al mes y las del Cofre Galaxia.</p>
+        </article>
+        <article class="card span-4">
+          <!-- hueco para vuestra imagen de la manzana del gacha: pon aquí <img src="assets/img/..." alt="..." loading="lazy" decoding="async"> -->
+          <div class="arte" aria-hidden="true"></div>
+          <h3 class="t-card">Probabilidad shiny</h3>
+          <p>Sube a 1/2048 desde el rango Investigador y a 1/1024 desde Alto Mando, en toda la red.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section entrega" id="entrega" data-moment="letters-assemble" aria-labelledby="entrega-h">
+    <div class="wrap">
+      <h2 id="entrega-h" class="mo-la__type">Llega a tu cuenta</h2>
+      <p class="mo-la__sub">Tebex avisa al servidor en cuanto el pago entra. Si no estás conectado, el pack te espera y lo recibes al entrar. El Pase de Batalla vale por la temporada activa el día que lo compras.</p>
+    </div>
+  </section>
+
+  <section class="section" id="tienda" style="--h: 2; --hm: 2" aria-labelledby="tienda-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="tienda-h">Los packs y sus precios</h2>
+        <p id="categoria-descripcion">Lo que trae cada pack y su precio salen de Tebex, que es donde se cobra.</p>
+      </div>
+
+      <div class="grid grid--top catalogo">
+        <div class="catalogo__lado span-3">
+          <nav class="familias" aria-label="Categorías de la tienda">
+            <ul id="categorias" class="familias__lista"></ul>
+          </nav>
+
+          <aside class="cesta card m-nolift" id="cesta" aria-labelledby="cesta-h">
+            <h3 class="t-card" id="cesta-h">Tu cesta</h3>
+            <p class="cesta__para" data-cesta-para hidden></p>
+            <p class="cesta__vacia" id="cesta-vacia">Todavía no agregaste nada.</p>
+            <ul class="cesta__lineas" id="cesta-lineas"></ul>
+            <p class="cesta__total"><span>Total</span> <strong id="cesta-total">—</strong></p>
+            <p class="field__error" id="cesta-error" role="alert" hidden></p>
+            <button class="btn btn--primary" type="button" id="pagar" disabled>Pagar con Tebex</button>
+            <p class="t-small muted">Se abre la ventana de Tebex. En esta página nunca te pedimos datos de pago.</p>
+          </aside>
+        </div>
+
+        <div class="catalogo__packs span-9 start-4">
+          <p class="cargando" id="cargando">Cargando los packs…</p>
+          <div class="aviso" id="aviso-error" role="alert" hidden>
+            <p id="aviso-texto">No pudimos cargar los packs.</p>
+            <button class="btn btn--secondary" type="button" id="reintentar">Reintentar</button>
+          </div>
+          <ul class="packs" id="paquetes"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contacto" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Elige tu pack y paga con Tebex</h2>
+        <p>Diecisiete packs desde 4,99 USD, para toda la red de CobbleMMO.</p>
+      </div>
+      <a class="btn btn--primary" href="#tienda">Comprar en la tienda</a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>CobbleMMO</a>
+          <p class="footer__lede">La tienda de la red, y su única dirección oficial es <strong data-sitio>tienda-cobblemmo.pages.dev</strong>. El pago lo procesa Tebex Limited, que lleva el cobro, la factura y los reembolsos.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Packs</h3><ul><li><a href="#tienda">Rangos</a></li><li><a href="#tienda">ArceusCoins</a></li><li><a href="#tienda">Bendiciones</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Compra</h3><ul><li><a href="#jugador">Jugador</a></li><li><a href="#cesta">Cesta</a></li><li><a href="#entrega">Entrega</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Juego</h3><ul><li><a href="#gacha">Gacha</a></li><li><a data-discord href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Dudas</h3><ul><li><a href="ayuda.html">Preguntas</a></li><li><a href="legal.html">Términos</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 CobbleMMO &nbsp; <a href="legal.html">Términos y privacidad</a></span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Acciones rápidas">
+  <a class="btn btn--primary" href="#tienda">Comprar en la tienda</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/js/tienda.js"></script>
 </body>
 </html>

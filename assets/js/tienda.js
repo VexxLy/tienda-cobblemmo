@@ -3,6 +3,7 @@ import { crearApi, ErrorTebex } from './api.js';
 import { crearCesta, crearAlmacen } from './cesta.js';
 import { limpiarHtml } from './limpiar.js';
 import { esNombreValido } from './validar.js';
+import { buscarJugador } from './jugador.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -10,20 +11,23 @@ function sesion() {
   try { return window.sessionStorage; } catch { return null; }
 }
 
+// "4,99 USD". Intl con locale "es" escribe "4,99 US$", que en el juego no lo lee nadie así.
 function precio(valor, moneda = 'USD') {
-  try {
-    return new Intl.NumberFormat('es', { style: 'currency', currency: moneda }).format(valor);
-  } catch {
-    return `${Number(valor).toFixed(2).replace('.', ',')} ${moneda}`;
-  }
+  const n = Number(valor);
+  if (!Number.isFinite(n)) return `${valor} ${moneda}`;
+  const [enteros, centavos] = n.toFixed(2).split('.');
+  const miles = enteros.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return `${miles},${centavos} ${moneda}`;
 }
 
 function mensaje(e) {
   return e instanceof ErrorTebex ? e.mensaje : (e && e.message) || 'Algo salió mal. Inténtalo de nuevo.';
 }
 
+// Un <p class="field__error"> o .form__status: con texto se ve, vacío se esconde.
 function mostrar(el, texto) {
-  el.textContent = texto;
+  if (!el) return;
+  el.textContent = texto || '';
   el.hidden = !texto;
 }
 
@@ -35,76 +39,174 @@ const cesta = crearCesta({
 });
 
 let categorias = [];
-let pendiente = null; // nombre esperando confirmación
+let activa = null;
 
-// ---------- Catálogo ----------
+// ---------- el catálogo ----------
 
-function pintarPestanas(activa) {
+// La descripción de Tebex llega como HTML. Para la fila se resume en una línea: los puntos de la
+// lista separados por "·", o el primer párrafo si no hay lista. El HTML nunca se inyecta: se pasa
+// por limpiarHtml y de ahí solo se lee el texto.
+function detalles(html) {
+  const frag = limpiarHtml(html || '', document);
+  const caja = document.createElement('div');
+  caja.appendChild(frag);
+  const puntos = [...caja.querySelectorAll('li')].map((li) => li.textContent.trim()).filter(Boolean);
+  if (puntos.length) return puntos;
+  const p = caja.querySelector('p');
+  const texto = p ? p.textContent.trim() : '';
+  return texto ? [texto] : [];
+}
+
+// El precio sin la moneda, para poder ponerla más pequeña al lado.
+function importe(valor) {
+  const n = Number(valor);
+  if (!Number.isFinite(n)) return String(valor);
+  const [enteros, centavos] = n.toFixed(2).split('.');
+  return `${enteros.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${centavos}`;
+}
+
+function pintarFamilias() {
   const cont = $('categorias');
   cont.replaceChildren();
   for (const cat of categorias) {
+    const li = document.createElement('li');
     const b = document.createElement('button');
     b.type = 'button';
-    b.setAttribute('role', 'tab');
-    b.setAttribute('aria-selected', String(cat.id === activa));
-    b.className = 'pestana';
-    b.textContent = cat.name;
-    b.addEventListener('click', () => elegir(cat.id));
-    cont.appendChild(b);
+    b.className = 'familias__uno';
+    b.id = `familia-${cat.id}`;
+    b.setAttribute('aria-current', cat.id === activa ? 'true' : 'false');
+    const nombre = document.createElement('span');
+    nombre.textContent = cat.name;
+    const cuenta = document.createElement('span');
+    cuenta.className = 'familias__n';
+    cuenta.textContent = String((cat.packages || []).length);
+    b.append(nombre, cuenta);
+    b.addEventListener('click', () => elegir(cat.id, false));
+    b.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const i = categorias.findIndex((c) => c.id === cat.id);
+      elegir(categorias[(i + d + categorias.length) % categorias.length].id, true);
+    });
+    li.appendChild(b);
+    cont.appendChild(li);
   }
 }
 
+// Una tarjeta por pack: el dibujo del artículo, el nombre, el precio en grande y lo que trae.
 function tarjeta(paquete) {
-  const art = document.createElement('article');
-  art.className = 'paquete';
+  const li = document.createElement('li');
+  li.className = 'pack card m-nolift';
+
+  // El dibujo del pack sale de Tebex: en el panel, cada paquete puede llevar su imagen. Mientras
+  // no la tenga, el marco se queda vacío en vez de inventar un dibujo.
+  const marco = document.createElement('div');
+  marco.className = 'arte';
+  const propia = typeof paquete.image === 'string' && /^https:\/\//.test(paquete.image) ? paquete.image : null;
+  if (propia) {
+    marco.classList.add('arte--propia');
+    const arte = document.createElement('img');
+    arte.src = propia;
+    arte.alt = `${paquete.name}, como lo enseña Tebex`;
+    arte.loading = 'lazy';
+    arte.decoding = 'async';
+    marco.appendChild(arte);
+  } else {
+    marco.setAttribute('aria-hidden', 'true');
+  }
+  li.appendChild(marco);
 
   const titulo = document.createElement('h3');
+  titulo.className = 't-card';
   titulo.textContent = paquete.name;
-  art.appendChild(titulo);
+  li.appendChild(titulo);
 
-  const desc = document.createElement('div');
-  desc.className = 'descripcion';
-  desc.appendChild(limpiarHtml(paquete.description || '', document));
-  art.appendChild(desc);
+  const precioEl = document.createElement('p');
+  precioEl.className = 'pack__precio';
+  const cifra = document.createElement('strong');
+  cifra.textContent = importe(paquete.total_price ?? paquete.base_price);
+  const moneda = document.createElement('span');
+  moneda.textContent = paquete.currency || 'USD';
+  precioEl.append(cifra, ' ', moneda);
+  li.appendChild(precioEl);
 
-  const pie = document.createElement('div');
-  pie.className = 'paquete-pie';
+  const puntos = detalles(paquete.description);
+  if (puntos.length) {
+    const ul = document.createElement('ul');
+    ul.className = 'pack__trae';
+    for (const t of puntos.slice(0, 5)) {
+      const p = document.createElement('li');
+      p.textContent = t;
+      ul.appendChild(p);
+    }
+    li.appendChild(ul);
+  }
 
-  const p = document.createElement('span');
-  p.className = 'precio';
-  p.textContent = precio(paquete.total_price ?? paquete.base_price, paquete.currency);
-  pie.appendChild(p);
+  const accion = document.createElement('div');
+  accion.className = 'pack__accion';
 
   let cantidad = null;
   if (!paquete.disable_quantity) {
+    const caja = document.createElement('div');
+    caja.className = 'pack__campo';
+    const etiqueta = document.createElement('label');
+    etiqueta.className = 'pack__etiqueta';
+    etiqueta.htmlFor = `cantidad-${paquete.id}`;
+    etiqueta.textContent = 'Cantidad';
     cantidad = document.createElement('input');
     cantidad.type = 'number';
+    cantidad.id = `cantidad-${paquete.id}`;
+    cantidad.className = 'pack__cantidad';
     cantidad.min = '1';
     cantidad.max = String(CONFIG.maxCantidad);
+    cantidad.step = '1';
     cantidad.value = '1';
-    cantidad.setAttribute('aria-label', `Cantidad de ${paquete.name}`);
-    pie.appendChild(cantidad);
+    cantidad.inputMode = 'numeric';
+    caja.append(etiqueta, cantidad);
+    accion.appendChild(caja);
   }
 
   const boton = document.createElement('button');
   boton.type = 'button';
-  boton.className = 'boton agregar';
-  boton.textContent = 'Agregar';
+  boton.className = 'btn btn--secondary';
+  boton.textContent = 'Añadir a la cesta';
   boton.addEventListener('click', () => agregar(paquete, cantidad ? Number(cantidad.value) : 1, boton));
-  pie.appendChild(boton);
+  accion.appendChild(boton);
 
-  art.appendChild(pie);
-  return art;
+  li.appendChild(accion);
+  return li;
 }
 
-function elegir(id) {
+function elegir(id, foco) {
   const cat = categorias.find((c) => c.id === id);
   if (!cat) return;
-  pintarPestanas(id);
+  activa = id;
+  for (const li of $('categorias').children) {
+    const b = li.firstElementChild;
+    if (!b) continue;
+    const on = b.id === `familia-${id}`;
+    b.setAttribute('aria-current', on ? 'true' : 'false');
+    if (on && foco) b.focus();
+  }
   const d = $('categoria-descripcion');
   d.replaceChildren(limpiarHtml(cat.description || '', document));
-  const cont = $('paquetes');
-  cont.replaceChildren(...(cat.packages || []).map(tarjeta));
+  $('paquetes').replaceChildren(...(cat.packages || []).map(tarjeta));
+}
+
+// El "desde X" del héroe sale del catálogo, no de un número escrito a mano que se queda viejo.
+function pintarDesde() {
+  const el = document.querySelector('[data-precio-minimo]');
+  if (!el) return;
+  let min = Infinity;
+  let moneda = 'USD';
+  for (const c of categorias) {
+    for (const p of c.packages || []) {
+      const v = Number(p.total_price ?? p.base_price);
+      if (Number.isFinite(v) && v > 0 && v < min) { min = v; moneda = p.currency || moneda; }
+    }
+  }
+  if (min !== Infinity) el.textContent = precio(min, moneda);
 }
 
 async function cargarCatalogo() {
@@ -112,55 +214,93 @@ async function cargarCatalogo() {
   $('cargando').hidden = false;
   try {
     categorias = await api.categorias();
-    if (!categorias.length) throw new Error('La tienda no tiene paquetes publicados ahora mismo.');
-    elegir(categorias[0].id);
+    if (!categorias.length) throw new Error('La tienda no tiene packs publicados ahora mismo.');
+    activa = categorias[0].id;
+    pintarFamilias();
+    elegir(activa, false);
+    pintarDesde();
   } catch (e) {
-    mostrar($('aviso-texto'), `No pudimos cargar la tienda. ${mensaje(e)}`);
+    mostrar($('aviso-texto'), `No pudimos cargar los packs. ${mensaje(e)}`);
     $('aviso-error').hidden = false;
   } finally {
     $('cargando').hidden = true;
   }
 }
 
-// ---------- Nombre ----------
+// ---------- el jugador ----------
 
-function pintarNombre() {
+function pintarJugador() {
   const n = cesta.nombre();
-  const el = $('nombre-actual');
-  if (n) {
-    el.replaceChildren('Comprando para ', Object.assign(document.createElement('strong'), { textContent: n }), '.');
-    el.hidden = false;
-  } else {
-    el.hidden = true;
+  const para = document.querySelector('[data-cesta-para]');
+  if (para) {
+    para.textContent = n ? `Para ${n}` : '';
+    para.hidden = !n;
   }
 }
 
-function pedirConfirmacion() {
-  const n = $('nombre').value.trim();
-  if (!esNombreValido(n)) {
-    mostrar($('nombre-error'), 'Escribe tu nombre tal cual aparece en Minecraft: de 3 a 16 letras, números o guion bajo.');
+function skin(src, alt) {
+  const img = $('skin');
+  if (!img) return;
+  img.alt = alt;
+  if (!src) { img.src = CONFIG.skinPorDefecto; return; }
+  const prueba = new Image();
+  prueba.onload = () => { img.src = src; };
+  prueba.onerror = () => { img.src = CONFIG.skinPorDefecto; };
+  prueba.src = src;
+}
+
+async function confirmarNombre(e) {
+  e.preventDefault();
+  const campo = $('nombre');
+  const error = $('nombre-error');
+  const estado = document.querySelector('[data-estado-jugador]');
+  const boton = $('confirmar-nombre');
+  const escrito = campo.value.trim();
+
+  if (!esNombreValido(escrito)) {
+    campo.setAttribute('aria-invalid', 'true');
+    mostrar(error, 'Escribe el nombre tal cual lo usas en Minecraft: de 3 a 16 letras, números o guion bajo.');
+    estado.textContent = '';
+    campo.focus();
     return;
   }
-  mostrar($('nombre-error'), '');
-  pendiente = n;
-  $('dialogo-nombre').textContent = n;
-  $('dialogo-confirmar').showModal();
-}
 
-async function confirmarNombre() {
-  $('dialogo-confirmar').close();
-  if (!pendiente) return;
-  try {
-    await cesta.fijarNombre(pendiente);
-  } catch (e) {
-    mostrar($('nombre-error'), mensaje(e));
+  campo.removeAttribute('aria-invalid');
+  mostrar(error, '');
+  boton.disabled = true;
+  estado.textContent = 'Comprobando la cuenta…';
+
+  const r = await buscarJugador(escrito);
+  boton.disabled = false;
+
+  if (r.estado === 'no-existe') {
+    campo.setAttribute('aria-invalid', 'true');
+    mostrar(error, `No existe una cuenta de Minecraft llamada “${escrito}”. Repásalo letra a letra.`);
+    estado.textContent = '';
+    skin(null, 'La skin por defecto de Minecraft, de cuerpo entero');
+    campo.focus();
+    return;
   }
-  pendiente = null;
-  pintarNombre();
+
+  const nombre = r.nombre || escrito;
+  try {
+    await cesta.fijarNombre(nombre);
+  } catch (err) {
+    mostrar(error, mensaje(err));
+    return;
+  }
+
+  campo.value = nombre;
+  skin(r.skin, r.estado === 'ok' ? `La skin de ${nombre}, de cuerpo entero` : 'La skin por defecto de Minecraft, de cuerpo entero');
+  estado.textContent = r.estado === 'ok'
+    ? `Listo: la compra entra en la cuenta de ${nombre}.`
+    : `No pudimos comprobar la cuenta ahora mismo. Repasa que “${nombre}” esté bien escrito: la compra entra en esa cuenta.`;
+
+  pintarJugador();
   pintarCesta();
 }
 
-// ---------- Cesta ----------
+// ---------- la cesta ----------
 
 function pintarCesta() {
   const c = cesta.actual();
@@ -172,28 +312,39 @@ function pintarCesta() {
     const nombre = document.createElement('span');
     nombre.textContent = q > 1 ? `${p.name} × ${q}` : p.name;
     const monto = document.createElement('span');
-    monto.className = 'monto';
+    monto.className = 'cesta__monto';
     monto.textContent = precio(((p.in_basket && p.in_basket.price) ?? 0) * q, c.currency);
     const quitar = document.createElement('button');
     quitar.type = 'button';
-    quitar.className = 'quitar';
-    quitar.setAttribute('aria-label', `Quitar ${p.name}`);
+    quitar.className = 'cesta__quitar';
+    quitar.setAttribute('aria-label', `Quitar ${p.name} de la cesta`);
     quitar.textContent = '✕';
     quitar.addEventListener('click', () => quitarPaquete(p.id));
     li.append(nombre, monto, quitar);
     return li;
   }));
+
   $('cesta-vacia').hidden = lineas.length > 0;
-  // El total lo calcula Tebex (incluye la diferencia de rangos acumulativos e impuestos).
+  // El total lo calcula Tebex: incluye la diferencia de los rangos acumulativos y los impuestos.
   $('cesta-total').textContent = lineas.length ? precio(c.total_price ?? 0, c.currency) : '—';
   $('pagar').disabled = !(lineas.length && cesta.enlacePago());
+
+  const cuenta = document.querySelector('[data-cesta-cuenta]');
+  if (cuenta) {
+    const total = lineas.reduce((n, p) => n + ((p.in_basket && p.in_basket.quantity) || 1), 0);
+    cuenta.textContent = String(total);
+    cuenta.hidden = total === 0;
+  }
 }
 
 async function agregar(paquete, cantidad, boton) {
   mostrar($('cesta-error'), '');
   if (!cesta.nombre()) {
-    mostrar($('nombre-error'), 'Primero confirma el nombre de usuario de quien recibe la compra.');
-    $('nombre').focus();
+    const campo = $('nombre');
+    mostrar($('nombre-error'), 'Primero pon el nombre de la cuenta que recibe la compra.');
+    campo.setAttribute('aria-invalid', 'true');
+    document.getElementById('jugador').scrollIntoView();
+    campo.focus();
     return;
   }
   boton.disabled = true;
@@ -217,10 +368,10 @@ async function quitarPaquete(id) {
   pintarCesta();
 }
 
-// ---------- Pago ----------
+// ---------- el pago ----------
 
-// Abre la ventana de pago de Tebex. Si Tebex.js no cargó (bloqueado o alterado), se va al
-// enlace de pago de la cesta, que también es de Tebex.
+// Abre la ventana de pago de Tebex. Si Tebex.js no cargó (bloqueado o alterado), se va al enlace
+// de pago de la cesta, que también es de Tebex.
 function pagar() {
   const c = cesta.actual();
   const enlace = cesta.enlacePago();
@@ -228,12 +379,11 @@ function pagar() {
   const tebex = window.Tebex;
   if (tebex && tebex.checkout && typeof tebex.checkout.launch === 'function') {
     try {
-      const claro = document.documentElement.getAttribute('data-tema') === 'claro';
       tebex.checkout.init({
         ident: c.ident,
         locale: 'es_ES',
-        theme: claro ? 'light' : 'dark',
-        colors: [{ name: 'primary', color: claro ? '#b07a1c' : '#e8b84a' }],
+        theme: 'dark',
+        colors: [{ name: 'primary', color: '#f8c000' }],
       });
       tebex.checkout.launch();
       return;
@@ -244,7 +394,7 @@ function pagar() {
   window.location.assign(enlace);
 }
 
-// ---------- Arranque ----------
+// ---------- arranque ----------
 
 function enlazarDatosOficiales() {
   const host = new URL(CONFIG.sitio).host;
@@ -252,25 +402,54 @@ function enlazarDatosOficiales() {
   for (const a of document.querySelectorAll('a[data-discord]')) a.href = CONFIG.discord;
 }
 
+// El fondo del héroe se mueve más de cinco segundos, así que lleva su botón de pausa.
+function mundo() {
+  const video = document.querySelector('.hero--mundo .hero__bg');
+  const boton = $('pausa-mundo');
+  if (!video || !boton) return;
+  const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function rotular() {
+    const pausado = video.paused;
+    boton.setAttribute('aria-label', pausado ? 'Poner el fondo en marcha' : 'Pausar el fondo');
+    boton.setAttribute('aria-pressed', String(pausado));
+    boton.dataset.estado = pausado ? 'pausado' : 'andando';
+  }
+  if (quieto.matches) { try { video.pause(); } catch { /* nada */ } }
+  boton.addEventListener('click', () => {
+    if (video.paused) video.play().catch(() => {}); else video.pause();
+    rotular();
+  });
+  video.addEventListener('play', rotular);
+  video.addEventListener('pause', rotular);
+  rotular();
+}
+
 function iniciar() {
   enlazarDatosOficiales();
-  $('confirmar-nombre').addEventListener('click', pedirConfirmacion);
-  $('nombre').addEventListener('keydown', (e) => { if (e.key === 'Enter') pedirConfirmacion(); });
-  $('confirmar-si').addEventListener('click', confirmarNombre);
-  $('confirmar-no').addEventListener('click', () => { pendiente = null; $('dialogo-confirmar').close(); $('nombre').focus(); });
+  mundo();
+  $('form-jugador').addEventListener('submit', confirmarNombre);
   $('reintentar').addEventListener('click', cargarCatalogo);
   $('pagar').addEventListener('click', pagar);
 
+  // Las tarjetas del menú llevan a su categoría dentro de #tienda.
+  for (const a of document.querySelectorAll('[data-ir-categoria]')) {
+    a.addEventListener('click', () => {
+      const id = Number(a.dataset.irCategoria);
+      if (categorias.some((c) => c.id === id)) elegir(id, false);
+    });
+  }
+
   if (cesta.nombre()) {
     $('nombre').value = cesta.nombre();
-    pintarNombre();
+    pintarJugador();
+    buscarJugador(cesta.nombre()).then((r) => {
+      if (r.estado === 'ok') skin(r.skin, `La skin de ${r.nombre}, de cuerpo entero`);
+    });
     cesta.cargar().then(pintarCesta);
   }
   pintarCesta();
   cargarCatalogo();
 }
-
-export { cesta };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
 else iniciar();

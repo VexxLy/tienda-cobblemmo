@@ -1,4 +1,4 @@
-import { CONFIG } from './config.js';
+import { CONFIG, ordenar } from './config.js';
 
 // Error que entiende la interfaz: estado 0 = sin conexión.
 export class ErrorTebex extends Error {
@@ -13,7 +13,7 @@ export class ErrorTebex extends Error {
 const GENERICO = 'No se pudo hablar con la tienda';
 
 // Cliente de la Headless API. Solo usa el token público; nada aquí es secreto.
-export function crearApi({ fetch, token = CONFIG.token, api = CONFIG.api, categorias = CONFIG.categorias } = {}) {
+export function crearApi({ fetch, token = CONFIG.token, api = CONFIG.api } = {}) {
   const cuenta = `${api}/accounts/${encodeURIComponent(token)}`;
 
   async function pedir(url, metodo = 'GET', cuerpo) {
@@ -39,10 +39,12 @@ export function crearApi({ fetch, token = CONFIG.token, api = CONFIG.api, catego
   }
 
   return {
+    // Todas las categorías publicadas, con sus paquetes, en el orden de CONFIG.familias.
+    // No hay lista de ids: lo que Vexx publique en el panel sale aquí sin tocar el código.
     async categorias() {
       const data = await pedir(`${cuenta}/categories?includePackages=1`);
-      const lista = Array.isArray(data) ? data : [];
-      return categorias.map((id) => lista.find((c) => c && c.id === id)).filter(Boolean);
+      const lista = (Array.isArray(data) ? data : []).filter((c) => c && Array.isArray(c.packages) && c.packages.length);
+      return ordenar(lista);
     },
 
     crearCesta(nombre, completeUrl, cancelUrl) {

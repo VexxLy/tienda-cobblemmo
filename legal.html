@@ -7,17 +7,25 @@
   <link rel="icon" href="assets/img/logo.png">
   <link rel="stylesheet" href="assets/css/tienda.css">
   <script src="assets/js/tema.js"></script>
+  <script type="module" src="assets/js/barra.js"></script>
 </head>
 <body>
-  <header class="cabecera">
-    <a class="marca" href="index.html"><img src="assets/img/logo.png" alt="CobbleMMO" width="454" height="76"></a>
+  <header class="barra">
     <nav class="menu" aria-label="Principal">
       <a href="index.html">Tienda</a>
       <a href="ayuda.html">Ayuda</a>
-      <a class="discord" href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a>
-      <button id="tema" class="boton-tema" type="button" aria-label="Cambiar tema">☀</button>
+      <a data-discord href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a>
     </nav>
+    <div class="ip">
+      <span class="ip-etiqueta">Entra al servidor</span>
+      <span id="ip-texto" class="ip-texto"></span>
+      <button id="copiar-ip" class="ip-copiar" type="button" hidden>Copiar</button>
+    </div>
   </header>
+  <button id="tema" class="boton-tema" type="button" aria-label="Cambiar tema">☀</button>
+  <div class="heroe heroe-compacto">
+    <a href="index.html"><img class="logo" src="assets/img/logo.png" alt="CobbleMMO, volver a la tienda" width="454" height="76"></a>
+  </div>
   <main class="texto">
     <h1>Términos y privacidad</h1>
     <section>

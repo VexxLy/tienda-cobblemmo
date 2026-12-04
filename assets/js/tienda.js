@@ -3,6 +3,7 @@ import { crearApi, ErrorTebex } from './api.js';
 import { crearCesta, crearAlmacen } from './cesta.js';
 import { limpiarHtml } from './limpiar.js';
 import { esNombreValido } from './validar.js';
+import './barra.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -127,12 +128,8 @@ async function cargarCatalogo() {
 function pintarNombre() {
   const n = cesta.nombre();
   const el = $('nombre-actual');
-  if (n) {
-    el.replaceChildren('Comprando para ', Object.assign(document.createElement('strong'), { textContent: n }), '.');
-    el.hidden = false;
-  } else {
-    el.hidden = true;
-  }
+  el.textContent = n || 'Invitado';
+  el.classList.toggle('sin-nombre', !n);
 }
 
 function pedirConfirmacion() {
@@ -246,14 +243,7 @@ function pagar() {
 
 // ---------- Arranque ----------
 
-function enlazarDatosOficiales() {
-  const host = new URL(CONFIG.sitio).host;
-  for (const el of document.querySelectorAll('[data-sitio]')) el.textContent = host;
-  for (const a of document.querySelectorAll('a[data-discord]')) a.href = CONFIG.discord;
-}
-
 function iniciar() {
-  enlazarDatosOficiales();
   $('confirmar-nombre').addEventListener('click', pedirConfirmacion);
   $('nombre').addEventListener('keydown', (e) => { if (e.key === 'Enter') pedirConfirmacion(); });
   $('confirmar-si').addEventListener('click', confirmarNombre);
@@ -261,9 +251,9 @@ function iniciar() {
   $('reintentar').addEventListener('click', cargarCatalogo);
   $('pagar').addEventListener('click', pagar);
 
+  pintarNombre();
   if (cesta.nombre()) {
     $('nombre').value = cesta.nombre();
-    pintarNombre();
     cesta.cargar().then(pintarCesta);
   }
   pintarCesta();

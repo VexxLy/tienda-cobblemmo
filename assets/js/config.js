@@ -6,6 +6,8 @@ export const CONFIG = Object.freeze({
   // Dirección oficial del sitio. Cambiarla si Cloudflare Pages te da otro nombre.
   sitio: 'https://tienda-cobblemmo.pages.dev',
   discord: 'https://discord.gg/5XY9MJxad',
+  // Dirección del servidor de Minecraft para la barra de arriba. Vacía mientras no haya dominio.
+  ip: '',
   // Rangos, Pase de Batalla, ArceusCoins y Bendiciones, en el orden en que se muestran.
   categorias: Object.freeze([3517733, 3517734, 3517735, 3517736]),
   maxCantidad: 10,

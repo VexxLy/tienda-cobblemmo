@@ -13,63 +13,76 @@
   <script type="module" src="assets/js/tienda.js"></script>
 </head>
 <body>
-  <header class="cabecera">
-    <a class="marca" href="index.html"><img src="assets/img/logo.png" alt="CobbleMMO" width="454" height="76"></a>
+  <header class="barra">
     <nav class="menu" aria-label="Principal">
       <a href="index.html" aria-current="page">Tienda</a>
       <a href="ayuda.html">Ayuda</a>
-      <a class="discord" data-discord href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a>
-      <button id="tema" class="boton-tema" type="button" aria-label="Cambiar tema">☀</button>
+      <a data-discord href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a>
     </nav>
-  </header>
-
-  <div class="aviso-estafa" role="note">
-    <strong>Ojo con las estafas.</strong>
-    El staff nunca vende por mensaje privado ni te pide que pagues por fuera: ni transferencias, ni criptomonedas, ni tarjetas de regalo, ni apps de pago.
-    Solo se compra aquí o en el PokePad del juego, y el pago siempre se hace en la ventana de Tebex.
-    <a href="ayuda.html#staff">Saber más</a>
-  </div>
-
-  <main class="contenido">
-    <section class="portada">
-      <h1>Tienda de CobbleMMO</h1>
-      <p>Rangos, Pase de Batalla, ArceusCoins y Bendiciones para toda la red. Lo que compres te llega en el juego aunque no estés conectado.</p>
-    </section>
-
-    <section class="jugador" aria-labelledby="titulo-jugador">
-      <h2 id="titulo-jugador">¿Para quién es la compra?</h2>
-      <div class="fila-nombre">
-        <label for="nombre">Nombre de usuario de Minecraft</label>
-        <input id="nombre" name="nombre" type="text" autocomplete="username" spellcheck="false" maxlength="16" placeholder="Por ejemplo: Steve_123">
-        <button id="confirmar-nombre" type="button" class="boton">Confirmar</button>
-      </div>
-      <p id="nombre-error" class="error" role="alert" hidden></p>
-      <p id="nombre-actual" class="nombre-actual" hidden></p>
-    </section>
-
-    <div id="aviso-error" class="aviso-error" role="alert" hidden>
-      <p id="aviso-texto">No pudimos cargar la tienda.</p>
-      <button id="reintentar" type="button" class="boton">Reintentar</button>
+    <div class="ip">
+      <span class="ip-etiqueta">Entra al servidor</span>
+      <span id="ip-texto" class="ip-texto"></span>
+      <button id="copiar-ip" class="ip-copiar" type="button" hidden>Copiar</button>
     </div>
+  </header>
+  <button id="tema" class="boton-tema" type="button" aria-label="Cambiar tema">☀</button>
 
-    <div class="tienda">
-      <section class="catalogo" aria-label="Catálogo">
-        <div id="categorias" class="categorias" role="tablist" aria-label="Categorías"></div>
-        <p id="cargando" class="cargando">Cargando la tienda…</p>
-        <p id="categoria-descripcion" class="categoria-descripcion"></p>
-        <div id="paquetes" class="paquetes" role="tabpanel"></div>
+  <section class="heroe">
+    <img class="logo" src="assets/img/logo.png" alt="CobbleMMO" width="454" height="76">
+    <h1>Tienda oficial</h1>
+    <p>Rangos, Pase de Batalla, ArceusCoins y Bendiciones para toda la red. Lo que compres te llega en el juego aunque no estés conectado.</p>
+  </section>
+
+  <main class="tienda">
+    <div class="lateral">
+      <section class="jugador" aria-labelledby="titulo-jugador">
+        <div class="jugador-cabeza">
+          <span class="pokebola" aria-hidden="true"></span>
+          <div>
+            <h2 id="titulo-jugador">Comprando como</h2>
+            <p id="nombre-actual" class="nombre-actual sin-nombre">Invitado</p>
+          </div>
+        </div>
+        <label for="nombre">Tu nombre en Minecraft</label>
+        <div class="fila-nombre">
+          <input id="nombre" name="nombre" type="text" autocomplete="username" spellcheck="false" maxlength="16" placeholder="Steve_123">
+          <button id="confirmar-nombre" type="button" class="boton">Confirmar</button>
+        </div>
+        <p id="nombre-error" class="error" role="alert" hidden></p>
       </section>
 
-      <aside id="cesta" class="cesta" aria-labelledby="titulo-cesta">
-        <h2 id="titulo-cesta">Tu cesta</h2>
-        <p id="cesta-vacia" class="cesta-vacia">Todavía no agregaste nada.</p>
-        <ul id="cesta-lineas" class="cesta-lineas"></ul>
-        <p class="cesta-total">Total: <strong id="cesta-total">—</strong></p>
-        <p id="cesta-error" class="error" role="alert" hidden></p>
-        <button id="pagar" type="button" class="boton boton-grande" disabled>Pagar con Tebex</button>
-        <p class="nota">Se abre la ventana segura de Tebex. Nunca te pediremos datos de pago en esta página.</p>
-      </aside>
+      <nav class="menu-categorias" aria-label="Categorías">
+        <div id="categorias" class="categorias" role="tablist" aria-orientation="vertical"></div>
+      </nav>
     </div>
+
+    <section class="catalogo" aria-label="Catálogo">
+      <div class="aviso-estafa" role="note">
+        <strong>Ojo con las estafas.</strong>
+        El staff nunca vende por mensaje privado ni te pide que pagues por fuera: ni transferencias, ni criptomonedas, ni tarjetas de regalo, ni apps de pago.
+        Solo se compra aquí o en el PokePad del juego, y el pago siempre se hace en la ventana de Tebex.
+        <a href="ayuda.html#staff">Saber más</a>
+      </div>
+
+      <div id="aviso-error" class="aviso-error" role="alert" hidden>
+        <p id="aviso-texto">No pudimos cargar la tienda.</p>
+        <button id="reintentar" type="button" class="boton">Reintentar</button>
+      </div>
+
+      <p id="cargando" class="cargando">Cargando la tienda…</p>
+      <div id="categoria-descripcion" class="categoria-descripcion"></div>
+      <div id="paquetes" class="paquetes" role="tabpanel"></div>
+    </section>
+
+    <aside id="cesta" class="cesta" aria-labelledby="titulo-cesta">
+      <h2 id="titulo-cesta">Tu cesta</h2>
+      <p id="cesta-vacia" class="cesta-vacia">Todavía no agregaste nada.</p>
+      <ul id="cesta-lineas" class="cesta-lineas"></ul>
+      <p class="cesta-total">Total: <strong id="cesta-total">—</strong></p>
+      <p id="cesta-error" class="error" role="alert" hidden></p>
+      <button id="pagar" type="button" class="boton boton-grande" disabled>Pagar con Tebex</button>
+      <p class="nota">Se abre la ventana segura de Tebex. Nunca te pediremos datos de pago en esta página.</p>
+    </aside>
   </main>
 
   <dialog id="dialogo-confirmar" class="dialogo" aria-labelledby="dialogo-titulo">

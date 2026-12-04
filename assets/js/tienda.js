@@ -4,6 +4,8 @@ import { crearCesta, crearAlmacen } from './cesta.js';
 import { limpiarHtml } from './limpiar.js';
 import { esNombreValido } from './validar.js';
 import { buscarJugador } from './jugador.js';
+// La IP y los datos oficiales (sitio y Discord) los pinta barra.js, igual que en las demás páginas.
+import './barra.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -396,12 +398,6 @@ function pagar() {
 
 // ---------- arranque ----------
 
-function enlazarDatosOficiales() {
-  const host = new URL(CONFIG.sitio).host;
-  for (const el of document.querySelectorAll('[data-sitio]')) el.textContent = host;
-  for (const a of document.querySelectorAll('a[data-discord]')) a.href = CONFIG.discord;
-}
-
 // El fondo del héroe se mueve más de cinco segundos, así que lleva su botón de pausa.
 function mundo() {
   const video = document.querySelector('.hero--mundo .hero__bg');
@@ -425,7 +421,6 @@ function mundo() {
 }
 
 function iniciar() {
-  enlazarDatosOficiales();
   mundo();
   $('form-jugador').addEventListener('submit', confirmarNombre);
   $('reintentar').addEventListener('click', cargarCatalogo);

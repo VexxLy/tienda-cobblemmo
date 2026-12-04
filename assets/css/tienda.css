@@ -210,3 +210,28 @@
   .familias__lista { grid-auto-flow: row; }
   .sellos { display: none; }
 }
+
+/* ---------------------------------------------------------------- la IP del servidor */
+
+/* Viene de main: la dirección para entrar al juego, con su botón de copiar. En la portada va
+   bajo los botones del héroe, que es donde la busca quien llega a jugar. */
+.ip {
+  margin: var(--s-5) 0 0;
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2) var(--s-3);
+  font-size: var(--t-small);
+}
+.ip-etiqueta { color: var(--muted); }
+.ip-texto {
+  font-family: var(--font-mono); letter-spacing: -0.04em;
+  padding: 6px var(--s-3);
+  border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+}
+.ip-copiar {
+  min-height: 32px; padding: 0 var(--s-4);
+  border: 1px solid var(--line-strong); border-radius: var(--r-btn);
+  background: none; color: var(--ink);
+  font: 500 var(--t-small)/1 var(--font-text); cursor: pointer;
+  transition: border-color var(--m-in, 150ms) var(--ease), color var(--m-in, 150ms) var(--ease);
+}
+.ip-copiar:hover { border-color: var(--ink); }
+.ip-copiar[hidden] { display: none; }

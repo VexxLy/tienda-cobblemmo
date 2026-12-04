@@ -66,3 +66,16 @@ ul, ol { padding-left: 22px; display: grid; gap: 8px; }
   .boton { transition: filter 150ms linear; }
   .boton:hover, .boton:active { transform: none; }
 }
+
+/* La dirección del servidor en la barra de arriba, igual que en la portada. */
+.barra .ip { margin: 0 0 0 auto; display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.barra nav { margin-left: 0; }
+.ip-etiqueta { color: var(--muted); }
+.ip-texto { font-family: ui-monospace, Consolas, monospace; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 2px; }
+.ip-copiar {
+  min-height: 32px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: none; color: var(--ink); font: 500 14px/1 var(--font-text); cursor: pointer;
+}
+.ip-copiar:hover { border-color: var(--ink); }
+.ip-copiar[hidden] { display: none; }
+@media (max-width: 639px) { .barra__fila { flex-wrap: wrap; padding-block: 12px; } .barra .ip { margin-left: 0; width: 100%; } }

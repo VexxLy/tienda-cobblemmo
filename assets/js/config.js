@@ -6,6 +6,8 @@ export const CONFIG = Object.freeze({
   // Dirección oficial del sitio. Cambiarla si Cloudflare Pages te da otro nombre.
   sitio: 'https://tienda-cobblemmo.pages.dev',
   discord: 'https://discord.gg/5XY9MJxad',
+  // Dirección del servidor de Minecraft para la barra de arriba. Vacía mientras no haya dominio.
+  ip: '',
   maxCantidad: 10,
 
   // Comprobación del nombre de Minecraft. playerdb responde con CORS abierto; la API de Mojang

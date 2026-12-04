@@ -209,6 +209,8 @@
   .packs { grid-template-columns: minmax(0, 1fr); }
   .familias__lista { grid-auto-flow: row; }
   .sellos { display: none; }
+  /* La IP sí se queda en el móvil: es lo que busca quien llega a jugar. */
+  .hero .ip { margin-top: var(--s-3); }
 }
 
 /* ---------------------------------------------------------------- la IP del servidor */

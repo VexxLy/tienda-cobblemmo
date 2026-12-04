@@ -92,13 +92,19 @@
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#jugador">Jugador</a></div>
       <div class="nav__item"><a class="nav__link" href="#gacha">Gacha</a></div>
       <div class="nav__item"><a class="nav__link" href="#entrega">Entrega</a></div>
       <div class="nav__item"><a class="nav__link" href="ayuda.html">Dudas</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="nav__link" href="#cesta">Cesta <span class="cuenta" data-cesta-cuenta hidden>0</span></a>
+      <button class="cuenta-boton" id="abrir-jugador" type="button" aria-haspopup="dialog" aria-label="Entrar con tu usuario de Minecraft">
+        <img class="cuenta-cara" id="cuenta-cara" src="assets/img/cabeza-ejemplo.png" alt="" width="24" height="24" aria-hidden="true">
+        <span id="cuenta-nombre">Entrar</span>
+      </button>
+      <button class="cuenta-boton" id="abrir-cesta" type="button" aria-haspopup="dialog" aria-label="Abrir la cesta">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 2h1.8l1.9 7.6h6.6l1.7-5.6H4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.4" cy="13" r="1.1" fill="currentColor"/><circle cx="11.4" cy="13" r="1.1" fill="currentColor"/></svg>
+        <span class="cuenta" data-cesta-cuenta hidden>0</span>
+      </button>
       <a class="btn btn--primary" href="#tienda">Comprar en la tienda</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
@@ -124,7 +130,7 @@
         <p class="hero__lead">Rangos, ArceusCoins y bendiciones, desde <strong data-precio-minimo>4,99 USD</strong>. Pones tu nombre de Minecraft y paga Tebex.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#tienda">Comprar en la tienda</a>
-          <a class="btn btn--secondary" href="#jugador">Poner mi nombre</a>
+          <button class="btn btn--secondary" id="abrir-jugador-heroe" type="button" aria-haspopup="dialog">Poner mi nombre</button>
         </div>
         <p class="ip">
           <span class="ip-etiqueta">Entra al servidor</span>
@@ -137,33 +143,6 @@
       <button class="hero__pausa loop-pause" id="pausa-mundo" type="button" aria-pressed="false" aria-label="Pausar el fondo">
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>
       </button>
-    </div>
-  </section>
-
-  <section class="section" id="jugador" style="--hm: 2" aria-labelledby="jugador-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="jugador-h">Tu nombre de Minecraft</h2>
-        <p>El pack entra en la cuenta que escribas aquí. Comprobamos que exista y te enseñamos su skin antes de que pagues nada.</p>
-      </div>
-      <div class="grid grid--top fill">
-        <form class="jugador span-7" id="form-jugador" novalidate>
-          <div class="field field--full">
-            <label for="nombre">Nombre de usuario de Minecraft</label>
-            <input id="nombre" name="nombre" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="16" inputmode="text" aria-describedby="nombre-error">
-            <p class="field__error" id="nombre-error" hidden></p>
-          </div>
-          <div class="btn-row"><button class="btn btn--secondary" type="submit" id="confirmar-nombre">Comprobar mi cuenta</button></div>
-          <p class="form__status" role="status" data-estado-jugador></p>
-          <ul class="jugador__notas">
-            <li>Es el nombre con el que entras al servidor, no el de Discord.</li>
-            <li>Si lo cambiaste hace poco, usa el nuevo: así lo ve Minecraft.</li>
-          </ul>
-        </form>
-        <figure class="frame frame--photo jugador__skin span-5 start-8">
-          <img class="frame__img" id="skin" loading="lazy" decoding="async" src="assets/img/skin-ejemplo.png" alt="La skin por defecto de Minecraft, de cuerpo entero" width="256" height="256" data-source="client" data-subject="La skin de la cuenta que recibe la compra">
-        </figure>
-      </div>
     </div>
   </section>
 
@@ -208,6 +187,11 @@
       <div class="section-head">
         <h2 id="tienda-h">Los packs y sus precios</h2>
         <p id="categoria-descripcion">Lo que trae cada pack y su precio salen de Tebex, que es donde se cobra.</p>
+        <ul class="sellos-fila">
+          <li>Cobra Tebex</li>
+          <li>Llega aunque no estés conectado</li>
+          <li>Los rangos pagan solo la diferencia</li>
+        </ul>
       </div>
 
       <div class="grid grid--top catalogo">
@@ -216,16 +200,6 @@
             <ul id="categorias" class="familias__lista"></ul>
           </nav>
 
-          <aside class="cesta card m-nolift" id="cesta" aria-labelledby="cesta-h">
-            <h3 class="t-card" id="cesta-h">Tu cesta</h3>
-            <p class="cesta__para" data-cesta-para hidden></p>
-            <p class="cesta__vacia" id="cesta-vacia">Todavía no agregaste nada.</p>
-            <ul class="cesta__lineas" id="cesta-lineas"></ul>
-            <p class="cesta__total"><span>Total</span> <strong id="cesta-total">—</strong></p>
-            <p class="field__error" id="cesta-error" role="alert" hidden></p>
-            <button class="btn btn--primary" type="button" id="pagar" disabled>Pagar con Tebex</button>
-            <p class="t-small muted">Se abre la ventana de Tebex. En esta página nunca te pedimos datos de pago.</p>
-          </aside>
         </div>
 
         <div class="catalogo__packs span-9 start-4">
@@ -259,7 +233,7 @@
           <p class="footer__lede">La tienda de la red, y su única dirección oficial es <strong data-sitio>tienda-cobblemmo.pages.dev</strong>. El pago lo procesa Tebex Limited, que lleva el cobro, la factura y los reembolsos.</p>
         </div>
         <div class="span-2 footer__col"><h3>Packs</h3><ul><li><a href="#tienda">Rangos</a></li><li><a href="#tienda">ArceusCoins</a></li><li><a href="#tienda">Bendiciones</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Compra</h3><ul><li><a href="#jugador">Jugador</a></li><li><a href="#cesta">Cesta</a></li><li><a href="#entrega">Entrega</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Compra</h3><ul><li><a href="#tienda">Packs</a></li><li><a href="#tienda">Precios</a></li><li><a href="#entrega">Entrega</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Juego</h3><ul><li><a href="#gacha">Gacha</a></li><li><a data-discord href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Dudas</h3><ul><li><a href="ayuda.html">Preguntas</a></li><li><a href="legal.html">Términos</a></li></ul></div>
       </div>
@@ -270,6 +244,43 @@
     </div>
   </div>
 </footer>
+
+<dialog class="dialogo" id="dialogo-cesta" aria-labelledby="cesta-h">
+          <form class="dialogo__caja cesta" method="dialog" aria-labelledby="cesta-h">
+            <div class="dialogo__cabeza">
+      <h2 class="t-card" id="cesta-h">Tu cesta</h2>
+      <button class="dialogo__cerrar" id="cerrar-cesta" type="button" aria-label="Cerrar">&#10005;</button>
+    </div>
+            <p class="cesta__para" data-cesta-para hidden></p>
+            <p class="cesta__vacia" id="cesta-vacia">Todavía no agregaste nada.</p>
+            <ul class="cesta__lineas" id="cesta-lineas"></ul>
+            <p class="cesta__total"><span>Total</span> <strong id="cesta-total">—</strong></p>
+            <p class="field__error" id="cesta-error" role="alert" hidden></p>
+            <button class="btn btn--primary" type="button" id="pagar" disabled>Pagar con Tebex</button>
+            <p class="t-small muted">Se abre la ventana de Tebex. En esta página nunca te pedimos datos de pago.</p>
+          </form>
+</dialog>
+
+<dialog class="dialogo" id="dialogo-jugador" aria-labelledby="dialogo-titulo">
+  <form class="dialogo__caja" id="form-jugador" method="dialog" novalidate>
+    <div class="dialogo__cabeza">
+      <h2 class="t-card" id="dialogo-titulo">Entra con tu usuario</h2>
+      <button class="dialogo__cerrar" id="cerrar-jugador" type="button" aria-label="Cerrar">&#10005;</button>
+    </div>
+    <p>Escribe tu nombre de usuario de Minecraft para que la compra llegue a tu cuenta. Comprobamos que exista y te enseñamos su skin antes de que pagues nada.</p>
+    <div class="field field--full">
+      <label for="nombre">Usuario de Minecraft</label>
+      <input id="nombre" name="nombre" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="16" placeholder="Tu nombre de Minecraft" aria-describedby="nombre-error">
+      <p class="field__error" id="nombre-error" hidden></p>
+    </div>
+    <figure class="dialogo__skin" id="dialogo-skin" hidden>
+      <img id="skin" src="assets/img/skin-ejemplo.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+    </figure>
+    <p class="form__status" role="status" data-estado-jugador></p>
+    <button class="btn btn--primary" type="submit" id="confirmar-nombre">Continuar</button>
+    <p class="t-small muted">Es el nombre con el que entras al servidor, no el de Discord. Si lo cambiaste hace poco, usa el nuevo.</p>
+  </form>
+</dialog>
 
 <nav class="actionbar" aria-label="Acciones rápidas">
   <a class="btn btn--primary" href="#tienda">Comprar en la tienda</a>

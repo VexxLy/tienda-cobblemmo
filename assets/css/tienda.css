@@ -235,3 +235,76 @@
 }
 .ip-copiar:hover { border-color: var(--ink); }
 .ip-copiar[hidden] { display: none; }
+
+/* ---------------------------------------------------------------- la barra: usuario y cesta */
+
+/* Como en la referencia: la cuenta y la cesta son dos botones de la barra, y cada uno abre su
+   ventana. La cuenta enseña la cara de la skin en cuanto el nombre está comprobado. */
+.cuenta-boton {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  min-height: 40px; padding: 0 var(--s-4);
+  border: 1px solid var(--line-strong); border-radius: var(--r-btn);
+  background: none; color: var(--ink);
+  font: 500 15px/1 var(--font-text); cursor: pointer;
+  transition: border-color var(--m-in, 150ms) var(--ease), color var(--m-in, 150ms) var(--ease);
+}
+.cuenta-boton:hover { border-color: var(--ink); }
+.cuenta-cara { width: 24px; height: 24px; border-radius: 4px; image-rendering: pixelated; }
+#cuenta-nombre { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------------------------------------------------------------- las ventanas */
+
+.dialogo {
+  width: min(100% - 2 * var(--s-5), 480px);
+  margin: auto; padding: 0;
+  border: 0; background: none; color: var(--ink);
+}
+.dialogo::backdrop { background: rgb(0 0 0 / .72); }
+.dialogo__caja {
+  display: grid; gap: var(--s-4);
+  padding: var(--s-6);
+  background: var(--p-bg);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+}
+.dialogo__cabeza { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.dialogo__cabeza > h2 { margin: 0; }
+.dialogo__cerrar {
+  width: 32px; height: 32px; flex: none; display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: none; color: var(--muted); cursor: pointer;
+}
+.dialogo__cerrar:hover { color: var(--ink); border-color: var(--line-strong); }
+.dialogo__caja > p { margin: 0; font-size: var(--t-body); }
+.dialogo__caja > .btn { width: 100%; }
+.dialogo__skin {
+  margin: 0; display: grid; place-items: center;
+  min-height: 220px; padding: var(--s-4);
+  background: color-mix(in oklab, var(--p-ink) 7%, var(--p-bg));
+  border: 1px solid var(--line); border-radius: var(--r-md);
+}
+.dialogo__skin > img { height: 180px; width: auto; max-width: 100%; object-fit: contain; image-rendering: pixelated; }
+.dialogo__skin[hidden] { display: none; }
+.dialogo .cesta { gap: var(--s-4); }
+
+/* Los sellos bajo el título de la tienda. */
+.sellos-fila { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); font-size: var(--t-small); }
+.sellos-fila > li { padding: 6px var(--s-4); border: 1px solid var(--line-strong); border-radius: 999px; }
+
+/* El kit esconde las acciones de la barra por debajo de 1024, pero la cuenta y la cesta son los
+   dos controles de los que vive una tienda: se quedan a la vista a cualquier ancho, y al menú
+   lateral solo se van las palabras y el botón de comprar. */
+@media (max-width: 1023px) {
+  :root .nav:not(.is-open) .nav__actions,
+  :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__actions {
+    display: flex; align-items: center; gap: var(--s-2); margin-left: auto;
+  }
+  /* El kit solo deja ver el botón principal; aquí son la cuenta y la cesta las que se quedan. */
+  :root .nav:not(.is-open) .nav__actions > :not(.cuenta-boton) { display: none; }
+  :root .nav:not(.is-open) .nav__actions > .cuenta-boton { display: inline-flex; }
+  .nav__toggle { margin-left: var(--s-2); }
+}
+@media (max-width: 479px) {
+  #cuenta-nombre { display: none; }
+  .cuenta-boton { padding: 0 var(--s-3); }
+}

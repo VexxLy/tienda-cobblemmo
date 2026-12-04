@@ -238,12 +238,49 @@ function pintarJugador() {
     para.textContent = n ? `Para ${n}` : '';
     para.hidden = !n;
   }
+  const boton = $('abrir-jugador');
+  const nombre = $('cuenta-nombre');
+  if (nombre) nombre.textContent = n || 'Entrar';
+  if (boton) boton.setAttribute('aria-label', n ? `Comprando como ${n}. Cambiar de usuario` : 'Entrar con tu usuario de Minecraft');
+}
+
+function cara(src) {
+  const img = $('cuenta-cara');
+  if (!img) return;
+  if (!src) { img.src = CONFIG.caraPorDefecto; return; }
+  const prueba = new Image();
+  prueba.onload = () => { img.src = src; };
+  prueba.src = src;
+}
+
+function abrirJugador() {
+  const dlg = $('dialogo-jugador');
+  if (!dlg) return;
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  const campo = $('nombre');
+  const boton = $('confirmar-nombre');
+  if (boton && !cesta.nombre()) boton.textContent = 'Continuar';
+  if (campo) { campo.value = cesta.nombre() || campo.value; campo.focus(); campo.select(); }
+}
+
+function abrirCesta() {
+  const dlg = $('dialogo-cesta');
+  if (!dlg) return;
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+}
+
+function cerrarJugador() {
+  const dlg = $('dialogo-jugador');
+  if (!dlg) return;
+  if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
 }
 
 function skin(src, alt) {
   const img = $('skin');
+  const marco = $('dialogo-skin');
   if (!img) return;
   img.alt = alt;
+  if (marco) marco.hidden = false;
   if (!src) { img.src = CONFIG.skinPorDefecto; return; }
   const prueba = new Image();
   prueba.onload = () => { img.src = src; };
@@ -258,6 +295,9 @@ async function confirmarNombre(e) {
   const estado = document.querySelector('[data-estado-jugador]');
   const boton = $('confirmar-nombre');
   const escrito = campo.value.trim();
+
+  // Ya comprobado y sin cambios: el botón solo cierra y te devuelve a la tienda.
+  if (escrito && escrito === cesta.nombre()) { cerrarJugador(); return; }
 
   if (!esNombreValido(escrito)) {
     campo.setAttribute('aria-invalid', 'true');
@@ -294,10 +334,12 @@ async function confirmarNombre(e) {
 
   campo.value = nombre;
   skin(r.skin, r.estado === 'ok' ? `La skin de ${nombre}, de cuerpo entero` : 'La skin por defecto de Minecraft, de cuerpo entero');
+  cara(r.cara);
   estado.textContent = r.estado === 'ok'
     ? `Listo: la compra entra en la cuenta de ${nombre}.`
     : `No pudimos comprobar la cuenta ahora mismo. Repasa que “${nombre}” esté bien escrito: la compra entra en esa cuenta.`;
 
+  boton.textContent = r.estado === 'ok' ? 'Listo, a comprar' : 'Seguir igualmente';
   pintarJugador();
   pintarCesta();
 }
@@ -342,11 +384,8 @@ function pintarCesta() {
 async function agregar(paquete, cantidad, boton) {
   mostrar($('cesta-error'), '');
   if (!cesta.nombre()) {
-    const campo = $('nombre');
     mostrar($('nombre-error'), 'Primero pon el nombre de la cuenta que recibe la compra.');
-    campo.setAttribute('aria-invalid', 'true');
-    document.getElementById('jugador').scrollIntoView();
-    campo.focus();
+    abrirJugador();
     return;
   }
   boton.disabled = true;
@@ -357,6 +396,7 @@ async function agregar(paquete, cantidad, boton) {
   } finally {
     boton.disabled = false;
     pintarCesta();
+    if (!$('cesta-error').textContent) abrirCesta();
   }
 }
 
@@ -423,6 +463,16 @@ function mundo() {
 function iniciar() {
   mundo();
   $('form-jugador').addEventListener('submit', confirmarNombre);
+  $('abrir-jugador').addEventListener('click', abrirJugador);
+  $('cerrar-jugador').addEventListener('click', cerrarJugador);
+  $('abrir-cesta').addEventListener('click', abrirCesta);
+  $('cerrar-cesta').addEventListener('click', () => $('dialogo-cesta').close());
+  // Un clic fuera de la caja cierra la ventana, como en cualquier diálogo.
+  for (const dlg of document.querySelectorAll('dialog.dialogo')) {
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+  const heroe = $('abrir-jugador-heroe');
+  if (heroe) heroe.addEventListener('click', abrirJugador);
   $('reintentar').addEventListener('click', cargarCatalogo);
   $('pagar').addEventListener('click', pagar);
 
@@ -438,7 +488,9 @@ function iniciar() {
     $('nombre').value = cesta.nombre();
     pintarJugador();
     buscarJugador(cesta.nombre()).then((r) => {
-      if (r.estado === 'ok') skin(r.skin, `La skin de ${r.nombre}, de cuerpo entero`);
+      if (r.estado !== 'ok') return;
+      skin(r.skin, `La skin de ${r.nombre}, de cuerpo entero`);
+      cara(r.cara);
     });
     cesta.cargar().then(pintarCesta);
   }

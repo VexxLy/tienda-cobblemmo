@@ -47,5 +47,6 @@ export async function buscarJugador(nombre, { fetch = window.fetch.bind(window),
     uuid,
     // Solo se acepta una dirección https; el UUID va escapado.
     skin: uuid && /^[0-9a-fA-F-]{32,36}$/.test(uuid) ? CONFIG.skin(encodeURIComponent(uuid)) : null,
+    cara: uuid && /^[0-9a-fA-F-]{32,36}$/.test(uuid) ? CONFIG.cabeza(encodeURIComponent(uuid)) : null,
   };
 }

@@ -17,6 +17,9 @@ export const CONFIG = Object.freeze({
   // Render de cuerpo entero de la skin, por UUID.
   skin: (uuid) => `https://crafatar.com/renders/body/${uuid}?size=256&overlay`,
   skinPorDefecto: 'assets/img/skin-ejemplo.png',
+  // La cara, para el botón de la barra.
+  cabeza: (uuid) => `https://crafatar.com/avatars/${uuid}?size=48&overlay`,
+  caraPorDefecto: 'assets/img/cabeza-ejemplo.png',
 
   // El orden en que se muestran las categorías. Se buscan por palabra en el nombre que da Tebex,
   // no por id, para que una categoría nueva del panel salga sola y en su sitio.

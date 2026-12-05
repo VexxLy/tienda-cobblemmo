@@ -611,7 +611,9 @@ function pintarCesta() {
   $('cesta-vacia').hidden = lineas.length > 0;
   // El total lo calcula Tebex: incluye la diferencia de los rangos acumulativos y los impuestos.
   $('cesta-total').textContent = lineas.length ? precio(c.total_price ?? 0, c.currency) : '—';
-  $('pagar').disabled = !(lineas.length && cesta.enlacePago());
+  const caja = document.querySelector('.cajon__caja');
+  const pagando = caja && caja.dataset.pago === 'esperando';
+  $('pagar').disabled = pagando || !(lineas.length && cesta.enlacePago());
 
   recomendados();
 
@@ -665,12 +667,50 @@ async function quitarPaquete(id) {
 
 // ---------- el pago ----------
 
-// Abre la ventana de pago de Tebex. Si Tebex.js no cargó (bloqueado o alterado), se va al enlace
-// de pago de la cesta, que también es de Tebex.
+// ---------- el pago ----------
+
+// Mientras la ventana de pago está abierta, el cajón lo dice y no deja tocar nada: así nadie
+// cambia el carrito a medio pagar ni le da dos veces al botón.
+function estadoPago(estado, texto) {
+  const caja = document.querySelector('.cajon__caja');
+  const aviso = $('pago-estado');
+  const pagar = $('pagar');
+  if (caja) caja.dataset.pago = estado;
+  if (aviso) {
+    aviso.textContent = texto || '';
+    aviso.hidden = !texto;
+  }
+  if (pagar) {
+    pagar.disabled = estado === 'esperando' || estado === 'pagado' || !(cesta.actual() && cesta.enlacePago());
+    pagar.textContent = estado === 'esperando' ? 'Esperando el pago…' : 'Pagar';
+  }
+}
+
+function pagoHecho() {
+  cesta.vaciar();
+  pintarCesta();
+  estadoPago('pagado', 'Pago recibido. Lo que compraste entra en tu cuenta en cuanto el servidor lo reciba.');
+  const pie = document.querySelector('.cajon__pie');
+  if (pie && !$('ir-gracias')) {
+    const a = document.createElement('a');
+    a.className = 'btn btn--primary';
+    a.id = 'ir-gracias';
+    a.href = 'gracias.html';
+    a.textContent = 'Ver qué pasa ahora';
+    pie.insertBefore(a, $('pagar'));
+  }
+  const pagar = $('pagar');
+  if (pagar) pagar.hidden = true;
+}
+
+// Abre la ventana de pago. Si el script de la pasarela no cargó (bloqueado o alterado), se va al
+// enlace de pago de la cesta, que es del mismo sitio.
 function pagar() {
   const c = cesta.actual();
   const enlace = cesta.enlacePago();
   if (!c || !enlace) return;
+  mostrar($('cesta-error'), '');
+
   const tebex = window.Tebex;
   if (tebex && tebex.checkout && typeof tebex.checkout.launch === 'function') {
     try {
@@ -680,10 +720,23 @@ function pagar() {
         theme: 'dark',
         colors: [{ name: 'primary', color: '#f8c000' }],
       });
+      const ev = tebex.events || {};
+      let cobrado = false;
+      tebex.checkout.on(ev.PAYMENT_COMPLETE || 'payment:complete', () => { cobrado = true; pagoHecho(); });
+      tebex.checkout.on(ev.PAYMENT_ERROR || 'payment:error', () => {
+        estadoPago('', '');
+        mostrar($('cesta-error'), 'El pago no se pudo completar. No se cobró nada: puedes intentarlo otra vez.');
+      });
+      tebex.checkout.on(ev.CLOSE || 'close', () => {
+        if (cobrado) return;
+        estadoPago('', 'Cerraste la ventana sin pagar. Tu carrito sigue aquí.');
+        cesta.cargar().then(pintarCesta);
+      });
+      estadoPago('esperando', 'Termina el pago en la ventana que se abrió. No cierres esta página.');
       tebex.checkout.launch();
       return;
     } catch {
-      // sigue con el enlace
+      estadoPago('', '');
     }
   }
   window.location.assign(enlace);

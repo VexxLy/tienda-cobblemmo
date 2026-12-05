@@ -82,6 +82,13 @@ export function crearCesta({ api, almacen, urls }) {
       guardar();
     },
 
+    // Pagada: se suelta la cesta pero se conserva el nombre, para seguir comprando.
+    vaciar() {
+      ident = null;
+      actual = null;
+      guardar();
+    },
+
     // Salir: se olvida el nombre y la cesta que iba con él.
     salir() {
       nombre = null;

@@ -115,6 +115,8 @@ function tarjeta(paquete) {
     arte.decoding = 'async';
     marco.appendChild(arte);
   } else {
+    // Sin imagen en Tebex, el marco queda en blanco y dice qué va dentro.
+    marco.dataset.hueco = 'Aquí producto';
     marco.setAttribute('aria-hidden', 'true');
   }
   li.appendChild(marco);

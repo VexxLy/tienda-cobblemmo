@@ -333,3 +333,42 @@
   font: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px;
 }
 .sello-enlace:hover { text-decoration-color: currentColor; }
+
+/* ---------------------------------------------------------------- huecos por llenar */
+
+/* Los sitios donde va una imagen o un vídeo del servidor se quedan en blanco y dicen qué va
+   dentro, para que se vea de un vistazo lo que falta por subir. Al poner la imagen de verdad
+   (en Tebex o en el HTML) el marco deja de estar vacío y la etiqueta desaparece sola.
+   Cuando esté todo puesto, se borra este bloque. */
+.arte[data-hueco] {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--p-ink) 26%, transparent);
+}
+.arte[data-hueco]::after {
+  content: attr(data-hueco);
+  font: 500 var(--t-small)/1 var(--font-text);
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.arte[data-hueco]:has(img)::after { content: none; }
+
+/* La marca del vídeo, en una esquina del héroe para no taparlo. */
+.hueco-marca {
+  position: absolute; z-index: 2; margin: 0;
+  padding: 6px var(--s-4);
+  border: 1px dashed color-mix(in oklab, #fff 50%, transparent);
+  border-radius: 999px;
+  background: rgb(0 0 0 / .55);
+  color: #fff;
+  font: 500 var(--t-small)/1 var(--font-text);
+}
+.hueco-marca--video { left: var(--gut); top: calc(var(--nav) + var(--s-4)); }
+@media (max-width: 639px) { .hueco-marca--video { left: var(--s-4); } }
+
+/* El nombre del servidor nunca se parte a media palabra: a anchos medios el titular rompía
+   "CobbleMMO" en dos líneas. */
+.hero h1 { overflow-wrap: normal; word-break: keep-all; hyphens: manual; }
+@media (min-width: 640px) and (max-width: 1023px) { .hero--photo h1 { max-width: 18ch; } }
+
+/* La etiqueta del hueco, centrada en su marco. */
+.arte[data-hueco]::after { margin: auto; }

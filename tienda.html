@@ -58,7 +58,7 @@
         <img class="cuenta-cara" id="cuenta-cara" src="assets/img/cabeza-ejemplo.png" alt="" width="24" height="24" aria-hidden="true">
         <span id="cuenta-nombre">Entrar</span>
       </button>
-      <button class="cuenta-boton solo-movil" id="abrir-cesta" type="button" aria-haspopup="dialog" aria-label="Abrir la cesta">
+      <button class="cuenta-boton" id="abrir-cesta" type="button" aria-haspopup="dialog" aria-label="Abrir la cesta">
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 2h1.8l1.9 7.6h6.6l1.7-5.6H4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.4" cy="13" r="1.1" fill="currentColor"/><circle cx="11.4" cy="13" r="1.1" fill="currentColor"/></svg>
         <span class="cuenta" data-cesta-cuenta hidden>0</span>
       </button>
@@ -98,23 +98,6 @@
 
         </div>
 
-        <aside class="carrito" id="cesta" aria-labelledby="cesta-h">
-          <div class="carrito__caja">
-            <h2 class="t-card" id="cesta-h">Tu carrito</h2>
-            <p class="cesta__para" data-cesta-para hidden></p>
-            <p class="cesta__vacia" id="cesta-vacia">Todavía no agregaste nada.</p>
-            <ul class="cesta__lineas" id="cesta-lineas"></ul>
-            <p class="cesta__total"><span>Total</span> <strong id="cesta-total">—</strong></p>
-            <p class="field__error" id="cesta-error" role="alert" hidden></p>
-            <section class="recomendados" id="recomendados" aria-labelledby="recomendados-h" hidden>
-              <h3 class="recomendados__titulo" id="recomendados-h">¿Añades algo más?</h3>
-              <p class="t-small muted">De otras categorías, antes de pagar.</p>
-              <ul class="recomendados__lista" id="recomendados-lista"></ul>
-            </section>
-            <button class="btn btn--primary" type="button" id="pagar" disabled>Pagar</button>
-            <p class="t-small muted">El cobro se abre en una ventana segura. En esta página nunca te pedimos datos de pago.</p>
-          </div>
-        </aside>
       </div>
     </div>
   </section>
@@ -153,14 +136,30 @@
   </form>
 </dialog>
 
-<!-- En el móvil el carrito no cabe al lado: se abre desde la barra. -->
-<dialog class="dialogo" id="dialogo-cesta" aria-labelledby="cesta-movil-h">
-  <div class="dialogo__caja">
-    <div class="dialogo__cabeza">
-      <h2 class="t-card" id="cesta-movil-h">Tu carrito</h2>
-      <button class="dialogo__cerrar" id="cerrar-cesta" type="button" aria-label="Cerrar">&#10005;</button>
+<!-- El carrito: un cajón que entra desde la derecha, como en cualquier tienda. -->
+<dialog class="cajon" id="dialogo-cesta" aria-labelledby="cesta-h">
+  <div class="cajon__caja" id="cesta">
+    <div class="cajon__cabeza">
+      <h2 class="t-card" id="cesta-h">Tu carrito</h2>
+      <button class="dialogo__cerrar" id="cerrar-cesta" type="button" aria-label="Cerrar el carrito">&#10005;</button>
     </div>
-    <div id="cesta-movil"></div>
+    <div class="cajon__cuerpo">
+      <p class="cesta__para" data-cesta-para hidden></p>
+      <p class="cesta__vacia" id="cesta-vacia">Todavía no agregaste nada.</p>
+      <ul class="cesta__lineas" id="cesta-lineas"></ul>
+      <section class="recomendados" id="recomendados" aria-labelledby="recomendados-h" hidden>
+      <h3 class="recomendados__titulo" id="recomendados-h">¿Añades algo más?</h3>
+      <p class="t-small muted">De otras categorías, antes de pagar.</p>
+      <ul class="recomendados__lista" id="recomendados-lista"></ul>
+      </section>
+    </div>
+    <div class="cajon__pie">
+      <p class="field__error" id="cesta-error" role="alert" hidden></p>
+      <p class="cesta__total"><span>Total</span> <strong id="cesta-total">—</strong></p>
+      <button class="btn btn--primary" type="button" id="pagar" disabled>Pagar</button>
+      <button class="btn btn--secondary" type="button" id="seguir-comprando">Seguir comprando</button>
+      <p class="t-small muted">El cobro se abre en una ventana segura. En esta página nunca te pedimos datos de pago.</p>
+    </div>
   </div>
 </dialog>
 

@@ -105,6 +105,17 @@ export function crearCesta({ api, almacen, urls }) {
       return actual;
     },
 
+    // Cambiar la cantidad sin sacar el pack y volver a meterlo a mano.
+    async cambiar(paquete, cantidad) {
+      if (!ident) return actual;
+      if (cantidad < 1) return this.quitar(paquete.id);
+      if (!cantidadValida(cantidad, !paquete.disable_quantity)) throw new Error('Esa cantidad no está permitida para este pack.');
+      await api.quitar(ident, paquete.id);
+      await api.agregar(ident, paquete.id, cantidad);
+      actual = await api.cesta(ident);
+      return actual;
+    },
+
     async quitar(packageId) {
       if (!ident) return actual;
       await api.quitar(ident, packageId);

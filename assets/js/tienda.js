@@ -378,18 +378,18 @@ function abrirJugador() {
 
 function abrirCesta() {
   const dlg = $('dialogo-cesta');
-  const caja = document.querySelector('.carrito__caja');
-  const hueco = $('cesta-movil');
   if (!dlg) return;
-  // En ancho de escritorio el carrito ya se ve al lado: la ventana solo hace falta si no cabe.
-  if (caja && hueco && window.matchMedia('(max-width: 1099px)').matches) hueco.appendChild(caja);
   if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
 }
 
-function devolverCesta() {
-  const caja = document.querySelector('#cesta-movil > .carrito__caja');
-  const sitio = $('cesta');
-  if (caja && sitio) sitio.appendChild(caja);
+function cerrarCesta() {
+  const dlg = $('dialogo-cesta');
+  if (!dlg) return;
+  // Se deja salir el cajón antes de quitarlo del todo.
+  dlg.classList.add('cajon--saliendo');
+  const fin = () => { dlg.classList.remove('cajon--saliendo'); dlg.close(); };
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { fin(); return; }
+  setTimeout(fin, 220);
 }
 
 function cerrarJugador() {
@@ -489,6 +489,25 @@ async function confirmarNombre(e) {
 
 // ---------- la cesta ----------
 
+function paqueteDe(id) {
+  for (const c of categorias) {
+    for (const p of c.packages || []) if (p.id === id) return p;
+  }
+  return null;
+}
+
+async function cambiarCantidad(paquete, cantidad, boton) {
+  mostrar($('cesta-error'), '');
+  boton.disabled = true;
+  try {
+    await cesta.cambiar(paquete, cantidad);
+  } catch (e) {
+    mostrar($('cesta-error'), mensaje(e));
+  } finally {
+    pintarCesta();
+  }
+}
+
 function pintarCesta() {
   const c = cesta.actual();
   const lineas = (c && Array.isArray(c.packages)) ? c.packages : [];
@@ -504,10 +523,35 @@ function pintarCesta() {
     const quitar = document.createElement('button');
     quitar.type = 'button';
     quitar.className = 'cesta__quitar';
-    quitar.setAttribute('aria-label', `Quitar ${p.name} de la cesta`);
+    quitar.setAttribute('aria-label', `Quitar ${p.name} del carrito`);
     quitar.textContent = '✕';
     quitar.addEventListener('click', () => quitarPaquete(p.id));
     li.append(nombre, monto, quitar);
+
+    // Los packs que admiten varios se suben y bajan desde aquí, sin volver al catálogo.
+    const original = paqueteDe(p.id);
+    if (original && !original.disable_quantity) {
+      const pie = document.createElement('div');
+      pie.className = 'cesta__linea-pie';
+      const menos = document.createElement('button');
+      menos.type = 'button';
+      menos.className = 'cantidad-paso';
+      menos.textContent = '−';
+      menos.setAttribute('aria-label', `Quitar uno de ${p.name}`);
+      menos.addEventListener('click', () => cambiarCantidad(original, q - 1, menos));
+      const cuantos = document.createElement('span');
+      cuantos.className = 'cantidad-cuantos';
+      cuantos.textContent = String(q);
+      const mas = document.createElement('button');
+      mas.type = 'button';
+      mas.className = 'cantidad-paso';
+      mas.textContent = '+';
+      mas.setAttribute('aria-label', `Añadir otro ${p.name}`);
+      mas.disabled = q >= CONFIG.maxCantidad;
+      mas.addEventListener('click', () => cambiarCantidad(original, q + 1, mas));
+      pie.append(menos, cuantos, mas);
+      li.appendChild(pie);
+    }
     return li;
   }));
 
@@ -546,7 +590,13 @@ async function agregar(paquete, cantidad, boton) {
   } finally {
     boton.disabled = false;
     pintarCesta();
-    if (!$('cesta-error').textContent && window.matchMedia('(max-width: 1099px)').matches) abrirCesta();
+    if (!$('cesta-error').textContent) {
+      const antes = boton.textContent;
+      boton.textContent = 'Añadido';
+      boton.classList.add('es-anadido');
+      setTimeout(() => { boton.textContent = antes; boton.classList.remove('es-anadido'); }, 1400);
+      abrirCesta();
+    }
   }
 }
 
@@ -599,13 +649,14 @@ function iniciar() {
   pintarTipo();
   $('cerrar-jugador').addEventListener('click', cerrarJugador);
   $('abrir-cesta').addEventListener('click', abrirCesta);
-  $('cerrar-cesta').addEventListener('click', () => $('dialogo-cesta').close());
-  $('dialogo-cesta').addEventListener('close', devolverCesta);
+  $('cerrar-cesta').addEventListener('click', cerrarCesta);
+  $('seguir-comprando').addEventListener('click', cerrarCesta);
   // Un clic fuera de la caja cierra la ventana, como en cualquier diálogo.
   for (const dlg of document.querySelectorAll('dialog.dialogo')) {
     dlg.addEventListener('click', (e) => {
       if (e.target !== dlg) return;
       if (dlg.id === 'dialogo-jugador' && portonCerrado()) return;
+      if (dlg.id === 'dialogo-cesta') { cerrarCesta(); return; }
       dlg.close();
     });
   }

@@ -433,29 +433,15 @@ body {
 
 .catalogo {
   display: grid; gap: var(--gutter);
-  grid-template-columns: 220px minmax(0, 1fr) 300px;
+  grid-template-columns: 240px minmax(0, 1fr);
   align-items: start;
 }
 .catalogo__lado { display: grid; gap: var(--s-3); align-content: start; }
 .catalogo__lado > .t-label { margin: 0; }
 .catalogo__packs { display: grid; gap: var(--s-7); align-content: start; }
 
-/* El carrito, el plano fijo de la derecha. */
-.carrito__caja {
-  display: grid; gap: var(--s-4);
-  padding: var(--s-5);
-  border: 1px solid var(--line); border-radius: var(--r-lg);
-  background: color-mix(in oklab, var(--p-ink) 6%, var(--p-bg));
-}
-.carrito__caja > h2 { margin: 0; }
-.carrito .btn { width: 100%; }
-.solo-movil { display: none; }
 
-@media (max-width: 1099px) {
-  .catalogo { grid-template-columns: 200px minmax(0, 1fr); }
-  .carrito { display: none; }
-  .solo-movil { display: inline-flex; }
-}
+@media (max-width: 1099px) { .catalogo { grid-template-columns: 200px minmax(0, 1fr); } }
 @media (max-width: 679px) {
   .catalogo { grid-template-columns: minmax(0, 1fr); }
   .catalogo__lado .familias__lista { display: flex; flex-wrap: wrap; gap: var(--s-2); }
@@ -532,9 +518,6 @@ body.sin-entrar .nav__links, body.sin-entrar #abrir-cesta { visibility: hidden; 
 @keyframes late { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: no-preference) { .cuenta.late { animation: late 340ms cubic-bezier(.22, 1, .36, 1); } }
 
-/* Dentro de la ventana, el panel del carrito pierde su título y su marco: ya los pone la ventana. */
-#cesta-movil > .carrito__caja { padding: 0; border: 0; background: none; }
-#cesta-movil > .carrito__caja > h2 { display: none; }
 
 /* La portada tampoco es una plataforma de pantallas: cada sección mide lo que lleva dentro, y
    solo el héroe ocupa la primera pantalla entera. Sin esto, las tarjetas de los modos se salían
@@ -551,3 +534,66 @@ body.sin-entrar .nav__links, body.sin-entrar #abrir-cesta { visibility: hidden; 
 .recomendados .arte--chico[data-hueco]::after { content: "+"; font-size: 16px; color: var(--line-strong); }
 .recomendados .recomendado__mas { width: 32px; height: 32px; font-size: 18px; }
 .recomendados .t-label { font-size: 11px; }
+
+/* ================================================================ el cajón del carrito
+   Entra desde la derecha, ocupa el alto de la pantalla y deja ver la tienda detrás. */
+
+.cajon {
+  width: min(100%, 420px); max-width: 100%;
+  height: 100%; max-height: 100%;
+  margin: 0 0 0 auto; padding: 0;
+  border: 0; background: none;
+}
+.cajon::backdrop { background: rgb(0 0 0 / .6); }
+.cajon__caja {
+  display: flex; flex-direction: column;
+  height: 100%;
+  background: var(--p-bg);
+  border-left: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+.cajon__cabeza {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  padding: var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+.cajon__cabeza > h2 { margin: 0; }
+/* El cuerpo rueda; el total y el botón de pagar se quedan abajo siempre a mano. */
+.cajon__cuerpo { flex: 1; min-height: 0; overflow-y: auto; display: grid; gap: var(--s-4); align-content: start; padding: var(--s-5); }
+.cajon__cuerpo > .cesta__total,
+.cajon__cuerpo > #pagar,
+.cajon__cuerpo > .cesta__total ~ .t-small {
+  position: sticky; bottom: 0;
+}
+.cajon__pie {
+  display: grid; gap: var(--s-3);
+  padding: var(--s-5);
+  border-top: 1px solid var(--line);
+  background: var(--p-bg);
+}
+.cajon__pie .btn { width: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes cajon-entra { from { transform: translateX(100%); } to { transform: none; } }
+  @keyframes cajon-sale { from { transform: none; } to { transform: translateX(100%); } }
+  @keyframes velo-entra { from { opacity: 0; } to { opacity: 1; } }
+  .cajon[open] .cajon__caja { animation: cajon-entra 260ms cubic-bezier(.22, 1, .36, 1); }
+  .cajon[open]::backdrop { animation: velo-entra 260ms linear; }
+  .cajon.cajon--saliendo .cajon__caja { animation: cajon-sale 220ms cubic-bezier(.4, 0, 1, 1) forwards; }
+}
+
+/* La cantidad de cada línea, para cambiarla sin quitar y volver a poner. */
+.cesta__linea-pie { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s-2); }
+.cantidad-paso {
+  width: 28px; height: 28px; display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: none; color: var(--ink); cursor: pointer;
+  font: 400 16px/1 var(--font-text);
+  transition: border-color var(--m-in, 150ms) var(--ease), background-color var(--m-in, 150ms) var(--ease);
+}
+.cantidad-paso:hover:not(:disabled) { border-color: var(--line-strong); background: color-mix(in oklab, var(--p-ink) 8%, transparent); }
+.cantidad-paso:disabled { opacity: .4; cursor: default; }
+.cantidad-cuantos { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; font-size: var(--t-small); }
+
+/* El botón de añadir confirma lo que hizo. */
+.btn.es-anadido { background: color-mix(in oklab, var(--p-accent) 28%, transparent); border-color: var(--action); color: var(--ink); }

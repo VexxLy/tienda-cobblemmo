@@ -535,3 +535,8 @@ body.sin-entrar .nav__links, body.sin-entrar #abrir-cesta { visibility: hidden; 
 /* Dentro de la ventana, el panel del carrito pierde su título y su marco: ya los pone la ventana. */
 #cesta-movil > .carrito__caja { padding: 0; border: 0; background: none; }
 #cesta-movil > .carrito__caja > h2 { display: none; }
+
+/* La portada tampoco es una plataforma de pantallas: cada sección mide lo que lleva dentro, y
+   solo el héroe ocupa la primera pantalla entera. Sin esto, las tarjetas de los modos se salían
+   de su alto fijo y se metían debajo del título siguiente. */
+.pagina-inicio main > .section { height: auto; min-height: 0; }

@@ -196,20 +196,26 @@ function elegir(id, foco) {
   const d = $('categoria-descripcion');
   d.replaceChildren(limpiarHtml(cat.description || '', document));
   $('paquetes').replaceChildren(...(cat.packages || []).map(tarjeta));
-  recomendados();
 }
 
-// Una fila de packs de otras categorías, para que se vea lo que no estás mirando.
-// El + lo manda al carrito sin salir de donde estás.
+// El añadido de última hora: solo con el carrito empezado, justo encima del botón de pagar.
+// Ofrece de categorías que no estás mirando y nunca algo que ya llevas.
 function recomendados() {
   const caja = $('recomendados');
   const lista = $('recomendados-lista');
   if (!caja || !lista) return;
 
+  const c = cesta.actual();
+  const dentro = new Set(((c && c.packages) || []).map((p) => p.id));
+  if (!dentro.size) { caja.hidden = true; return; }
+
   const otros = [];
-  for (const c of categorias) {
-    if (c.id === activa) continue;
-    for (const p of c.packages || []) otros.push({ p, categoria: c.name });
+  for (const cat of categorias) {
+    if (cat.id === activa) continue;
+    for (const p of cat.packages || []) {
+      if (dentro.has(p.id)) continue;
+      otros.push({ p, categoria: cat.name });
+    }
   }
   if (!otros.length) { caja.hidden = true; return; }
 
@@ -220,7 +226,7 @@ function recomendados() {
     const antes = porCategoria.get(x.categoria);
     if (!antes || v < Number(antes.p.total_price ?? antes.p.base_price)) porCategoria.set(x.categoria, x);
   }
-  const elegidos = [...porCategoria.values()].slice(0, 4);
+  const elegidos = [...porCategoria.values()].slice(0, 3);
 
   lista.replaceChildren(...elegidos.map(({ p, categoria }) => {
     const li = document.createElement('li');
@@ -509,6 +515,8 @@ function pintarCesta() {
   // El total lo calcula Tebex: incluye la diferencia de los rangos acumulativos y los impuestos.
   $('cesta-total').textContent = lineas.length ? precio(c.total_price ?? 0, c.currency) : '—';
   $('pagar').disabled = !(lineas.length && cesta.enlacePago());
+
+  recomendados();
 
   const cuenta = document.querySelector('[data-cesta-cuenta]');
   if (cuenta) {

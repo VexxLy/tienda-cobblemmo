@@ -96,11 +96,6 @@
           </div>
           <ul class="packs" id="paquetes"></ul>
 
-          <section class="recomendados" id="recomendados" aria-labelledby="recomendados-h" hidden>
-            <h2 class="t-card" id="recomendados-h">¿Te interesan estos?</h2>
-            <p class="t-small muted">De otras categorías. Dale al + y se van al carrito.</p>
-            <ul class="recomendados__lista" id="recomendados-lista"></ul>
-          </section>
         </div>
 
         <aside class="carrito" id="cesta" aria-labelledby="cesta-h">
@@ -111,6 +106,11 @@
             <ul class="cesta__lineas" id="cesta-lineas"></ul>
             <p class="cesta__total"><span>Total</span> <strong id="cesta-total">—</strong></p>
             <p class="field__error" id="cesta-error" role="alert" hidden></p>
+            <section class="recomendados" id="recomendados" aria-labelledby="recomendados-h" hidden>
+              <h3 class="recomendados__titulo" id="recomendados-h">¿Añades algo más?</h3>
+              <p class="t-small muted">De otras categorías, antes de pagar.</p>
+              <ul class="recomendados__lista" id="recomendados-lista"></ul>
+            </section>
             <button class="btn btn--primary" type="button" id="pagar" disabled>Pagar</button>
             <p class="t-small muted">El cobro se abre en una ventana segura. En esta página nunca te pedimos datos de pago.</p>
           </div>

@@ -540,3 +540,14 @@ body.sin-entrar .nav__links, body.sin-entrar #abrir-cesta { visibility: hidden; 
    solo el héroe ocupa la primera pantalla entera. Sin esto, las tarjetas de los modos se salían
    de su alto fijo y se metían debajo del título siguiente. */
 .pagina-inicio main > .section { height: auto; min-height: 0; }
+
+/* El añadido de última hora vive en la columna del carrito: estrecha, así que cada fila va
+   en vertical y el + se queda a la derecha. */
+.recomendados { padding-top: var(--s-4); border-top: 1px solid var(--line); gap: var(--s-2); }
+.recomendados__titulo { margin: 0; font: 500 var(--t-body)/1.3 var(--font-text); }
+.recomendados__lista { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); margin-top: var(--s-2); }
+.recomendados .recomendado { padding: var(--s-2); gap: var(--s-3); }
+.recomendados .arte--chico { width: 44px; height: 44px; padding: 4px; }
+.recomendados .arte--chico[data-hueco]::after { content: "+"; font-size: 16px; color: var(--line-strong); }
+.recomendados .recomendado__mas { width: 32px; height: 32px; font-size: 18px; }
+.recomendados .t-label { font-size: 11px; }

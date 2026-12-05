@@ -37,7 +37,7 @@ const api = crearApi({ fetch: window.fetch.bind(window) });
 const cesta = crearCesta({
   api,
   almacen: crearAlmacen(sesion()),
-  urls: { completa: `${CONFIG.sitio}/gracias.html`, cancelada: `${CONFIG.sitio}/` },
+  urls: { completa: `${CONFIG.sitio}/gracias.html`, cancelada: `${CONFIG.sitio}/tienda.html` },
 });
 
 let categorias = [];
@@ -196,6 +196,73 @@ function elegir(id, foco) {
   const d = $('categoria-descripcion');
   d.replaceChildren(limpiarHtml(cat.description || '', document));
   $('paquetes').replaceChildren(...(cat.packages || []).map(tarjeta));
+  recomendados();
+}
+
+// Una fila de packs de otras categorías, para que se vea lo que no estás mirando.
+// El + lo manda al carrito sin salir de donde estás.
+function recomendados() {
+  const caja = $('recomendados');
+  const lista = $('recomendados-lista');
+  if (!caja || !lista) return;
+
+  const otros = [];
+  for (const c of categorias) {
+    if (c.id === activa) continue;
+    for (const p of c.packages || []) otros.push({ p, categoria: c.name });
+  }
+  if (!otros.length) { caja.hidden = true; return; }
+
+  // Los más baratos de cada categoría: es lo que mejor entra de añadido.
+  const porCategoria = new Map();
+  for (const x of otros) {
+    const v = Number(x.p.total_price ?? x.p.base_price);
+    const antes = porCategoria.get(x.categoria);
+    if (!antes || v < Number(antes.p.total_price ?? antes.p.base_price)) porCategoria.set(x.categoria, x);
+  }
+  const elegidos = [...porCategoria.values()].slice(0, 4);
+
+  lista.replaceChildren(...elegidos.map(({ p, categoria }) => {
+    const li = document.createElement('li');
+    li.className = 'recomendado';
+
+    const marco = document.createElement('div');
+    marco.className = 'arte arte--chico';
+    const propia = typeof p.image === 'string' && /^https:\/\//.test(p.image) ? p.image : null;
+    if (propia) {
+      marco.classList.add('arte--propia');
+      const img = document.createElement('img');
+      img.src = propia; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      marco.appendChild(img);
+    } else {
+      marco.dataset.hueco = 'Aquí producto';
+      marco.setAttribute('aria-hidden', 'true');
+    }
+
+    const texto = document.createElement('div');
+    texto.className = 'recomendado__texto';
+    const cat = document.createElement('p');
+    cat.className = 't-label';
+    cat.textContent = categoria;
+    const nombre = document.createElement('p');
+    nombre.className = 'recomendado__nombre';
+    nombre.textContent = p.name;
+    const valor = document.createElement('p');
+    valor.className = 'recomendado__precio';
+    valor.textContent = precio(p.total_price ?? p.base_price, p.currency);
+    texto.append(cat, nombre, valor);
+
+    const mas = document.createElement('button');
+    mas.type = 'button';
+    mas.className = 'recomendado__mas';
+    mas.setAttribute('aria-label', `Añadir ${p.name} al carrito`);
+    mas.textContent = '+';
+    mas.addEventListener('click', () => agregar(p, 1, mas));
+
+    li.append(marco, texto, mas);
+    return li;
+  }));
+  caja.hidden = false;
 }
 
 // El "desde X" del héroe sale del catálogo, no de un número escrito a mano que se queda viejo.
@@ -280,28 +347,48 @@ function elegirTipo(t) {
   const campo = $('nombre');
   if (campo) { campo.removeAttribute('aria-invalid'); campo.focus(); }
   const boton = $('confirmar-nombre');
-  if (boton) boton.textContent = 'Continuar';
+  if (boton) boton.textContent = 'Entrar a la tienda';
+}
+
+// Sin nombre la tienda está cerrada: la ventana no se puede descartar y no hay equis.
+function portonCerrado() { return !cesta.nombre(); }
+
+function pintarPorton() {
+  const cerrar = $('cerrar-jugador');
+  if (cerrar) cerrar.hidden = portonCerrado();
+  document.body.classList.toggle('sin-entrar', portonCerrado());
 }
 
 function abrirJugador() {
   const dlg = $('dialogo-jugador');
   if (!dlg) return;
+  pintarPorton();
   if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   const campo = $('nombre');
   const boton = $('confirmar-nombre');
-  if (boton && !cesta.nombre()) boton.textContent = 'Continuar';
+  if (boton && !cesta.nombre()) boton.textContent = 'Entrar a la tienda';
   if (campo) { campo.value = cesta.nombre() || campo.value; campo.focus(); campo.select(); }
 }
 
 function abrirCesta() {
   const dlg = $('dialogo-cesta');
+  const caja = document.querySelector('.carrito__caja');
+  const hueco = $('cesta-movil');
   if (!dlg) return;
+  // En ancho de escritorio el carrito ya se ve al lado: la ventana solo hace falta si no cabe.
+  if (caja && hueco && window.matchMedia('(max-width: 1099px)').matches) hueco.appendChild(caja);
   if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+}
+
+function devolverCesta() {
+  const caja = document.querySelector('#cesta-movil > .carrito__caja');
+  const sitio = $('cesta');
+  if (caja && sitio) sitio.appendChild(caja);
 }
 
 function cerrarJugador() {
   const dlg = $('dialogo-jugador');
-  if (!dlg) return;
+  if (!dlg || portonCerrado()) return;
   if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
 }
 
@@ -350,10 +437,11 @@ async function confirmarNombre(e) {
     }
     skin(null, 'La skin por defecto de Minecraft, de cuerpo entero');
     cara(null);
-    estado.textContent = `La compra entra en la cuenta de ${escrito}, tal cual está escrito. Repásalo contra tu launcher.`;
-    boton.textContent = 'Listo, a comprar';
+    estado.textContent = `La compra entra en la cuenta de ${escrito}, tal cual está escrito.`;
     pintarJugador();
     pintarCesta();
+    pintarPorton();
+    cerrarJugador();
     return;
   }
 
@@ -387,9 +475,10 @@ async function confirmarNombre(e) {
     ? `Listo: la compra entra en la cuenta de ${nombre}.`
     : `No pudimos comprobar la cuenta ahora mismo. Repasa que “${nombre}” esté bien escrito: la compra entra en esa cuenta.`;
 
-  boton.textContent = r.estado === 'ok' ? 'Listo, a comprar' : 'Seguir igualmente';
   pintarJugador();
   pintarCesta();
+  pintarPorton();
+  cerrarJugador();
 }
 
 // ---------- la cesta ----------
@@ -424,6 +513,11 @@ function pintarCesta() {
   const cuenta = document.querySelector('[data-cesta-cuenta]');
   if (cuenta) {
     const total = lineas.reduce((n, p) => n + ((p.in_basket && p.in_basket.quantity) || 1), 0);
+    if (cuenta.textContent !== String(total) && total > 0) {
+      cuenta.classList.remove('late');
+      void cuenta.offsetWidth;
+      cuenta.classList.add('late');
+    }
     cuenta.textContent = String(total);
     cuenta.hidden = total === 0;
   }
@@ -444,7 +538,7 @@ async function agregar(paquete, cantidad, boton) {
   } finally {
     boton.disabled = false;
     pintarCesta();
-    if (!$('cesta-error').textContent) abrirCesta();
+    if (!$('cesta-error').textContent && window.matchMedia('(max-width: 1099px)').matches) abrirCesta();
   }
 }
 
@@ -486,30 +580,7 @@ function pagar() {
 
 // ---------- arranque ----------
 
-// El fondo del héroe se mueve más de cinco segundos, así que lleva su botón de pausa.
-function mundo() {
-  const video = document.querySelector('.hero--mundo .hero__bg');
-  const boton = $('pausa-mundo');
-  if (!video || !boton) return;
-  const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function rotular() {
-    const pausado = video.paused;
-    boton.setAttribute('aria-label', pausado ? 'Poner el fondo en marcha' : 'Pausar el fondo');
-    boton.setAttribute('aria-pressed', String(pausado));
-    boton.dataset.estado = pausado ? 'pausado' : 'andando';
-  }
-  if (quieto.matches) { try { video.pause(); } catch { /* nada */ } }
-  boton.addEventListener('click', () => {
-    if (video.paused) video.play().catch(() => {}); else video.pause();
-    rotular();
-  });
-  video.addEventListener('play', rotular);
-  video.addEventListener('pause', rotular);
-  rotular();
-}
-
 function iniciar() {
-  mundo();
   $('form-jugador').addEventListener('submit', confirmarNombre);
   $('abrir-jugador').addEventListener('click', abrirJugador);
   for (const b of document.querySelectorAll('.tipo__uno')) {
@@ -521,12 +592,15 @@ function iniciar() {
   $('cerrar-jugador').addEventListener('click', cerrarJugador);
   $('abrir-cesta').addEventListener('click', abrirCesta);
   $('cerrar-cesta').addEventListener('click', () => $('dialogo-cesta').close());
+  $('dialogo-cesta').addEventListener('close', devolverCesta);
   // Un clic fuera de la caja cierra la ventana, como en cualquier diálogo.
   for (const dlg of document.querySelectorAll('dialog.dialogo')) {
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('click', (e) => {
+      if (e.target !== dlg) return;
+      if (dlg.id === 'dialogo-jugador' && portonCerrado()) return;
+      dlg.close();
+    });
   }
-  const heroe = $('abrir-jugador-heroe');
-  if (heroe) heroe.addEventListener('click', abrirJugador);
   $('reintentar').addEventListener('click', cargarCatalogo);
   $('pagar').addEventListener('click', pagar);
 
@@ -549,7 +623,14 @@ function iniciar() {
     cesta.cargar().then(pintarCesta);
   }
   pintarCesta();
+  pintarPorton();
   cargarCatalogo();
+
+  const porton = $('dialogo-jugador');
+  if (porton) {
+    porton.addEventListener('cancel', (e) => { if (portonCerrado()) e.preventDefault(); });
+  }
+  if (portonCerrado()) abrirJugador();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);

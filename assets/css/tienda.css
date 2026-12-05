@@ -372,3 +372,166 @@
 
 /* La etiqueta del hueco, centrada en su marco. */
 .arte[data-hueco]::after { margin: auto; }
+
+/* ================================================================ la red: portada y tienda
+   Añadido para la versión con portada de servidor y tienda aparte. */
+
+/* El fondo de la red: el morado del key art, con dos luces muy suaves para que no sea un plano. */
+body {
+  background-image:
+    radial-gradient(70rem 40rem at 12% -10%, color-mix(in oklab, var(--p-accent) 9%, transparent), transparent 60%),
+    radial-gradient(60rem 36rem at 95% 8%, color-mix(in oklab, #7a5cff 16%, transparent), transparent 62%);
+  background-attachment: fixed;
+}
+
+/* ---------------------------------------------------------------- los modos */
+
+.modos, .comunidad { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gutter); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.modo { gap: var(--s-3); }
+.modo__cabeza { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+.modo__cabeza > h3 { margin: 0; }
+.chapa {
+  padding: 4px var(--s-3); border-radius: 999px;
+  background: color-mix(in oklab, var(--p-accent) 18%, transparent);
+  color: var(--accent); font-size: var(--t-label); font-weight: 500;
+}
+.modo__puntos { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: var(--t-small); color: var(--ink); }
+.modo__puntos > li { position: relative; padding-left: var(--s-4); }
+.modo__puntos > li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--action); }
+.modo--pronto { opacity: .9; }
+.modo--pronto .arte { border-style: dashed; }
+
+/* ---------------------------------------------------------------- entrar a jugar */
+
+.entrar { display: grid; gap: var(--gutter); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.entrar__via { gap: var(--s-4); }
+.pasos { margin: 0; padding-left: var(--s-5); display: grid; gap: var(--s-2); font-size: var(--t-body); }
+.pasos > li::marker { color: var(--accent); font-weight: 500; }
+.requisitos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); font-size: var(--t-label); }
+.requisitos > li { padding: 5px var(--s-3); border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.btn--apagado { opacity: .55; pointer-events: none; }
+
+/* ---------------------------------------------------------------- comunidad y wiki */
+
+.discordia { gap: var(--s-3); }
+.discordia > .btn { justify-self: start; margin-top: var(--s-2); }
+.wiki {
+  margin-top: var(--gutter);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s-5);
+  padding: var(--s-6);
+  border: 1px solid var(--line); border-radius: var(--r-lg);
+  background: color-mix(in oklab, var(--p-ink) 5%, transparent);
+}
+.wiki h3, .wiki p { margin: 0; }
+.wiki p { color: var(--muted); font-size: var(--t-body); }
+
+/* ---------------------------------------------------------------- la tienda, página propia */
+
+/* Aquí las secciones miden lo que midan: es un catálogo, no una portada de pantallas. */
+.pagina-tienda .section { height: auto; min-height: 0; }
+.tienda-main { padding-top: var(--nav); }
+
+.catalogo {
+  display: grid; gap: var(--gutter);
+  grid-template-columns: 220px minmax(0, 1fr) 300px;
+  align-items: start;
+}
+.catalogo__lado { display: grid; gap: var(--s-3); align-content: start; }
+.catalogo__lado > .t-label { margin: 0; }
+.catalogo__packs { display: grid; gap: var(--s-7); align-content: start; }
+
+/* El carrito, el plano fijo de la derecha. */
+.carrito__caja {
+  display: grid; gap: var(--s-4);
+  padding: var(--s-5);
+  border: 1px solid var(--line); border-radius: var(--r-lg);
+  background: color-mix(in oklab, var(--p-ink) 6%, var(--p-bg));
+}
+.carrito__caja > h2 { margin: 0; }
+.carrito .btn { width: 100%; }
+.solo-movil { display: none; }
+
+@media (max-width: 1099px) {
+  .catalogo { grid-template-columns: 200px minmax(0, 1fr); }
+  .carrito { display: none; }
+  .solo-movil { display: inline-flex; }
+}
+@media (max-width: 679px) {
+  .catalogo { grid-template-columns: minmax(0, 1fr); }
+  .catalogo__lado .familias__lista { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .catalogo__lado .familias__uno { width: auto; border: 1px solid var(--line); border-radius: 999px; padding: 8px var(--s-4); }
+  .catalogo__lado .familias__uno[aria-current="true"]::before { content: none; }
+  .catalogo__lado .familias__uno[aria-current="true"] { background: var(--action); color: var(--action-ink); border-color: var(--action); }
+}
+
+/* ---------------------------------------------------------------- te puede interesar */
+
+.recomendados { display: grid; gap: var(--s-3); padding-top: var(--s-6); border-top: 1px solid var(--line); }
+.recomendados > h2, .recomendados > p { margin: 0; }
+.recomendados__lista { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.recomendado {
+  display: flex; align-items: center; gap: var(--s-4);
+  padding: var(--s-3);
+  border: 1px solid var(--line); border-radius: var(--r-md);
+  background: color-mix(in oklab, var(--p-ink) 4%, transparent);
+  transition: border-color var(--m-in, 150ms) var(--ease), transform var(--m-in, 150ms) var(--ease);
+}
+.recomendado:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.recomendado__texto { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.recomendado__texto > p { margin: 0; }
+.recomendado__nombre { font-size: var(--t-small); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recomendado__precio { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: -0.04em; color: var(--accent); }
+.recomendado__mas {
+  width: 40px; height: 40px; flex: none; display: grid; place-items: center;
+  border: 1px solid var(--line-strong); border-radius: 50%;
+  background: none; color: var(--ink);
+  font: 400 22px/1 var(--font-text); cursor: pointer;
+  transition: background-color var(--m-in, 150ms) var(--ease), color var(--m-in, 150ms) var(--ease), transform var(--m-press, 90ms) var(--ease);
+}
+.recomendado__mas:hover { background: var(--action); color: var(--action-ink); border-color: var(--action); }
+.recomendado__mas:active { transform: scale(.9); }
+.arte--chico { width: 64px; height: 64px; flex: none; padding: var(--s-2); }
+.arte--chico[data-hueco]::after { font-size: 10px; text-align: center; line-height: 1.2; }
+
+/* ---------------------------------------------------------------- el portón */
+
+/* Mientras no haya nombre, la tienda se ve detrás pero no se toca. */
+body.sin-entrar .tienda-main { filter: blur(3px); pointer-events: none; user-select: none; }
+body.sin-entrar .nav__links, body.sin-entrar #abrir-cesta { visibility: hidden; }
+
+/* ---------------------------------------------------------------- el pie corto */
+
+.pie-tienda { border-top: 1px solid var(--line); padding-block: var(--s-7); color: var(--muted); font-size: var(--t-small); }
+.pie-tienda p { margin: 0 0 var(--s-2); }
+.pie-tienda a { color: var(--muted); }
+.pie-tienda a:hover { color: var(--ink); }
+
+/* ---------------------------------------------------------------- animaciones */
+
+/* Entrada en escalera de las tarjetas, una sola vez al cargar: nada se mueve al hacer scroll. */
+@keyframes sube-entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .modos > li, .entrar__via, .comunidad > li, .packs > li {
+    animation: sube-entra 520ms cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .modos > li:nth-child(2), .entrar__via:nth-child(2), .comunidad > li:nth-child(2) { animation-delay: 70ms; }
+  .modos > li:nth-child(3) { animation-delay: 140ms; }
+  .packs > li:nth-child(2) { animation-delay: 60ms; }
+  .packs > li:nth-child(3) { animation-delay: 120ms; }
+  .packs > li:nth-child(4) { animation-delay: 180ms; }
+  .packs > li:nth-child(5) { animation-delay: 240ms; }
+  .packs > li:nth-child(n+6) { animation-delay: 300ms; }
+  .dialogo[open] .dialogo__caja { animation: sube-entra 240ms cubic-bezier(.22, 1, .36, 1); }
+}
+
+/* Las tarjetas contestan al puntero. */
+.pack, .modo, .discordia, .entrar__via { transition: transform var(--m-in, 150ms) var(--ease), border-color var(--m-in, 150ms) var(--ease); }
+.pack:hover, .modo:hover, .discordia:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+
+/* El número del carrito late al cambiar. */
+@keyframes late { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: no-preference) { .cuenta.late { animation: late 340ms cubic-bezier(.22, 1, .36, 1); } }
+
+/* Dentro de la ventana, el panel del carrito pierde su título y su marco: ya los pone la ventana. */
+#cesta-movil > .carrito__caja { padding: 0; border: 0; background: none; }
+#cesta-movil > .carrito__caja > h2 { display: none; }

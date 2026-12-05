@@ -149,7 +149,7 @@
 .cesta__monto { font-family: var(--font-mono); font-size: var(--t-small); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .cesta__quitar {
   width: 32px; height: 32px; display: grid; place-items: center;
-  border: 1px solid var(--line); border-radius: var(--r-sm);
+  border: 1px solid var(--line); border-radius: 0;
   background: none; color: var(--muted); cursor: pointer;
   transition: color var(--m-in, 150ms) var(--ease), border-color var(--m-in, 150ms) var(--ease);
 }
@@ -273,7 +273,7 @@
 .dialogo__cabeza > h2 { margin: 0; }
 .dialogo__cerrar {
   width: 32px; height: 32px; flex: none; display: grid; place-items: center;
-  border: 1px solid var(--line); border-radius: 50%;
+  border: 1px solid var(--line); border-radius: 0;
   background: none; color: var(--muted); cursor: pointer;
 }
 .dialogo__cerrar:hover { color: var(--ink); border-color: var(--line-strong); }
@@ -291,7 +291,7 @@
 
 /* Los sellos bajo el título de la tienda. */
 .sellos-fila { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); font-size: var(--t-small); }
-.sellos-fila > li { padding: 6px var(--s-4); border: 1px solid var(--line-strong); border-radius: 999px; }
+.sellos-fila > li { padding: 6px var(--s-4); border: 1px solid var(--line-strong); border-radius: 2px; }
 
 /* El kit esconde las acciones de la barra por debajo de 1024, pero la cuenta y la cesta son los
    dos controles de los que vive una tienda: se quedan a la vista a cualquier ancho, y al menú
@@ -357,7 +357,7 @@
   position: absolute; z-index: 2; margin: 0;
   padding: 6px var(--s-4);
   border: 1px dashed color-mix(in oklab, #fff 50%, transparent);
-  border-radius: 999px;
+  border-radius: 2px;
   background: rgb(0 0 0 / .55);
   color: #fff;
   font: 500 var(--t-small)/1 var(--font-text);
@@ -376,13 +376,6 @@
 /* ================================================================ la red: portada y tienda
    Añadido para la versión con portada de servidor y tienda aparte. */
 
-/* El fondo de la red: el morado del key art, con dos luces muy suaves para que no sea un plano. */
-body {
-  background-image:
-    radial-gradient(70rem 40rem at 12% -10%, color-mix(in oklab, var(--p-accent) 9%, transparent), transparent 60%),
-    radial-gradient(60rem 36rem at 95% 8%, color-mix(in oklab, #7a5cff 16%, transparent), transparent 62%);
-  background-attachment: fixed;
-}
 
 /* ---------------------------------------------------------------- los modos */
 
@@ -391,7 +384,7 @@ body {
 .modo__cabeza { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
 .modo__cabeza > h3 { margin: 0; }
 .chapa {
-  padding: 4px var(--s-3); border-radius: 999px;
+  padding: 4px var(--s-3); border-radius: 0;
   background: color-mix(in oklab, var(--p-accent) 18%, transparent);
   color: var(--accent); font-size: var(--t-label); font-weight: 500;
 }
@@ -408,7 +401,7 @@ body {
 .pasos { margin: 0; padding-left: var(--s-5); display: grid; gap: var(--s-2); font-size: var(--t-body); }
 .pasos > li::marker { color: var(--accent); font-weight: 500; }
 .requisitos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); font-size: var(--t-label); }
-.requisitos > li { padding: 5px var(--s-3); border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.requisitos > li { padding: 5px var(--s-3); border: 1px solid var(--line); border-radius: 2px; color: var(--muted); }
 .btn--apagado { opacity: .55; pointer-events: none; }
 
 /* ---------------------------------------------------------------- comunidad y wiki */
@@ -445,7 +438,7 @@ body {
 @media (max-width: 679px) {
   .catalogo { grid-template-columns: minmax(0, 1fr); }
   .catalogo__lado .familias__lista { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-  .catalogo__lado .familias__uno { width: auto; border: 1px solid var(--line); border-radius: 999px; padding: 8px var(--s-4); }
+  .catalogo__lado .familias__uno { width: auto; border: 1px solid var(--line); border-radius: 2px; padding: 8px var(--s-4); }
   .catalogo__lado .familias__uno[aria-current="true"]::before { content: none; }
   .catalogo__lado .familias__uno[aria-current="true"] { background: var(--action); color: var(--action-ink); border-color: var(--action); }
 }
@@ -469,7 +462,7 @@ body {
 .recomendado__precio { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: -0.04em; color: var(--accent); }
 .recomendado__mas {
   width: 40px; height: 40px; flex: none; display: grid; place-items: center;
-  border: 1px solid var(--line-strong); border-radius: 50%;
+  border: 1px solid var(--line-strong); border-radius: var(--r-sm);
   background: none; color: var(--ink);
   font: 400 22px/1 var(--font-text); cursor: pointer;
   transition: background-color var(--m-in, 150ms) var(--ease), color var(--m-in, 150ms) var(--ease), transform var(--m-press, 90ms) var(--ease);
@@ -493,22 +486,6 @@ body.sin-entrar .nav__links, body.sin-entrar #abrir-cesta { visibility: hidden; 
 .pie-tienda a:hover { color: var(--ink); }
 
 /* ---------------------------------------------------------------- animaciones */
-
-/* Entrada en escalera de las tarjetas, una sola vez al cargar: nada se mueve al hacer scroll. */
-@keyframes sube-entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: no-preference) {
-  .modos > li, .entrar__via, .comunidad > li, .packs > li {
-    animation: sube-entra 520ms cubic-bezier(.22, 1, .36, 1) backwards;
-  }
-  .modos > li:nth-child(2), .entrar__via:nth-child(2), .comunidad > li:nth-child(2) { animation-delay: 70ms; }
-  .modos > li:nth-child(3) { animation-delay: 140ms; }
-  .packs > li:nth-child(2) { animation-delay: 60ms; }
-  .packs > li:nth-child(3) { animation-delay: 120ms; }
-  .packs > li:nth-child(4) { animation-delay: 180ms; }
-  .packs > li:nth-child(5) { animation-delay: 240ms; }
-  .packs > li:nth-child(n+6) { animation-delay: 300ms; }
-  .dialogo[open] .dialogo__caja { animation: sube-entra 240ms cubic-bezier(.22, 1, .36, 1); }
-}
 
 /* Las tarjetas contestan al puntero. */
 .pack, .modo, .discordia, .entrar__via { transition: transform var(--m-in, 150ms) var(--ease), border-color var(--m-in, 150ms) var(--ease); }
@@ -631,3 +608,72 @@ body.sin-entrar .nav__links, body.sin-entrar #abrir-cesta { visibility: hidden; 
 }
 @keyframes gira { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .cajon__caja[data-pago="esperando"] #pagar::after { animation: none; } }
+
+/* ================================================================ el PokePad
+   La tienda es el aparato que ya existe en el juego: cuerpo casi negro, pantalla metida
+   dentro con su borde de 1px, lecturas en monoespaciada y el oro del logo como único color
+   de acción. Nada de luces de fondo, degradados ni sombras: un aparato no brilla. */
+
+/* --- las superficies que pone el navegador, que también son del aparato --- */
+::selection { background: var(--p-accent); color: var(--p-accent-ink); }
+html { scrollbar-color: color-mix(in oklab, var(--p-ink) 22%, transparent) transparent; scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: color-mix(in oklab, var(--p-ink) 4%, transparent); }
+::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--p-ink) 20%, transparent); border: 2px solid var(--p-bg); }
+::-webkit-scrollbar-thumb:hover { background: color-mix(in oklab, var(--p-ink) 34%, transparent); }
+input, button, select, textarea { caret-color: var(--p-accent); }
+:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 2px; border-radius: 0; }
+/* Toda cifra que se compare va en cifras de ancho fijo: precios, cantidades, contadores. */
+.cesta__total, .cesta__monto, .pack__precio, .familias__n, .cuenta, .lectura__dato,
+.recomendado__precio, .cantidad-cuantos, .ip-texto { font-variant-numeric: tabular-nums; }
+
+/* --- la tira de lectura --- */
+.lectura {
+  position: sticky; top: var(--nav); z-index: 9;
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--p-bg);
+}
+.lectura__fila { display: flex; gap: var(--s-6); align-items: baseline; padding-block: 2px; }
+.lectura__dato { margin: 0; display: flex; gap: var(--s-2); align-items: baseline; font-family: var(--font-mono); font-size: 12px; letter-spacing: -0.03em; }
+.lectura__dato > span { color: var(--muted); }
+.lectura__dato > b { font-weight: 400; color: var(--ink); }
+.lectura__dato--fin { margin-left: auto; }
+.lectura__dato--fin > b { color: var(--accent); }
+@media (max-width: 479px) { .lectura__fila { gap: var(--s-4); } .lectura__dato > span { display: none; } }
+
+/* --- la pantalla: el catálogo va metido en ella, no flotando --- */
+.catalogo__packs {
+  padding: var(--s-5);
+  border: 1px solid var(--line);
+  background: var(--p-surface);
+}
+
+/* --- las fichas del catálogo: cantos vivos, una sola línea, sin sombra --- */
+.pack, .modo, .discordia, .entrar__via, .carrito__caja, .cajon__caja, .wiki, .arte, .aviso {
+  border-radius: 0;
+  box-shadow: none;
+}
+.pack { background: color-mix(in oklab, var(--p-ink) 4%, var(--p-bg)); border-color: var(--line); }
+.pack:hover, .modo:hover, .discordia:hover { transform: none; border-color: var(--accent); }
+.pack__precio > strong { color: var(--ink); }
+.pack__precio > span { font-family: var(--font-mono); }
+
+/* El nombre de la categoría abierta se lee como la lectura de un aparato. */
+.familias__uno { font-family: var(--font-mono); font-size: 13px; letter-spacing: -0.03em; }
+.familias__uno[aria-current="true"] { color: var(--accent); }
+
+/* --- el cajón: una bandeja que sale del aparato, no una tarjeta flotante --- */
+.cajon__caja { border-left: 2px solid var(--accent); }
+.cajon__cabeza, .cajon__pie { background: var(--p-bg); }
+.cajon__cuerpo { background: var(--p-surface); }
+
+/* --- el botón de acción: bloque macizo, sin redondeos ni gradientes --- */
+.btn.btn--primary { border-radius: 2px; }
+.btn.btn--secondary { border-radius: 2px; }
+.cuenta-boton, .ip-copiar, .ip-texto, .sellos-fila > li, .requisitos > li { border-radius: 2px; }
+.cuenta { border-radius: 2px; }
+
+/* La ventana también es parte del aparato: cantos vivos y su filo de oro arriba. */
+.dialogo__caja { border-radius: 0; border-top: 2px solid var(--accent); }
+.tipo, .tipo__uno, .aviso-cambio, .pago-estado, .dialogo__skin, .field :is(input, select, textarea) { border-radius: 2px; }

@@ -617,6 +617,17 @@ function pintarCesta() {
 
   recomendados();
 
+  // La tira de lectura del aparato repite lo justo: quién compra, cuánto lleva y cuánto suma.
+  const lc = $('lectura-cuenta');
+  const lp = $('lectura-packs');
+  const lt = $('lectura-total');
+  if (lc) lc.textContent = cesta.nombre() || 'sin entrar';
+  if (lp) {
+    const packs = lineas.reduce((n, p) => n + ((p.in_basket && p.in_basket.quantity) || 1), 0);
+    lp.textContent = `${packs} ${packs === 1 ? 'pack' : 'packs'}`;
+  }
+  if (lt) lt.textContent = lineas.length ? precio(c.total_price ?? 0, c.currency) : '—';
+
   const cuenta = document.querySelector('[data-cesta-cuenta]');
   if (cuenta) {
     const total = lineas.reduce((n, p) => n + ((p.in_basket && p.in_basket.quantity) || 1), 0);

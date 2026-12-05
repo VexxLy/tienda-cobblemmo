@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+<html lang="es" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,22 +12,19 @@
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/logo.png">
-<meta name="theme-color" content="#140f22">
+<meta name="theme-color" content="#0b0d12">
 <meta name="site-kind" content="gaming">
 <meta name="page-type" content="software">
 
 <link rel="stylesheet" href="assets/fonts/fuentes.css">
 <link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
 <style>
 :root {
-  --p-bg: #140f22; --p-surface: #1f1836; --p-ink: #f6f1e8; --p-muted: #a9a2bd;
-  --p-accent: #f8c000; --p-accent-ink: #140f22; --p-action: #f8c000; --p-action-ink: #140f22;
-  --p-inv-bg: #f6f1e8; --p-inv-surface: #e4dfd6; --p-inv-ink: #140f22; --p-inv-muted: #5e5954;
-  --p-inv-accent: #140f22; --p-inv-accent-ink: #f6f1e8; --p-inv-action: #140f22; --p-inv-action-ink: #f6f1e8;
+  --p-bg: #0b0d12; --p-surface: #141821; --p-ink: #e6ebf2; --p-muted: #9aa4b5;
+  --p-accent: #f8c000; --p-accent-ink: #0b0d12; --p-action: #f8c000; --p-action-ink: #0b0d12;
+  --p-inv-bg: #e6ebf2; --p-inv-surface: #d2d9e3; --p-inv-ink: #0b0d12; --p-inv-muted: #4a5260;
+  --p-inv-accent: #0b0d12; --p-inv-accent-ink: #e6ebf2; --p-inv-action: #0b0d12; --p-inv-action-ink: #e6ebf2;
   --font-display: "Sora", system-ui, sans-serif;
   --font-text: "Figtree", system-ui, sans-serif;
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -69,6 +66,15 @@
   </div>
 </header>
 
+<!-- La tira de lectura del aparato: lo que importa mientras compras, siempre a la vista. -->
+<div class="lectura">
+  <div class="wrap lectura__fila">
+    <p class="lectura__dato"><span>cuenta</span> <b id="lectura-cuenta">sin entrar</b></p>
+    <p class="lectura__dato"><span>carrito</span> <b id="lectura-packs">0 packs</b></p>
+    <p class="lectura__dato lectura__dato--fin"><span>total</span> <b id="lectura-total">—</b></p>
+  </div>
+</div>
+
 <main id="top" class="tienda-main">
   <section class="section section--tienda" id="tienda" aria-labelledby="tienda-h">
     <div class="wrap">
@@ -84,7 +90,6 @@
 
       <div class="catalogo">
         <nav class="catalogo__lado" aria-label="Categorías de la tienda">
-          <p class="t-label">Categorías</p>
           <ul id="categorias" class="familias__lista"></ul>
         </nav>
 

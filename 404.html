@@ -1,42 +1,60 @@
 <!doctype html>
-<html lang="es" data-tema="oscuro">
+<html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Página no encontrada · CobbleMMO</title>
-  <link rel="icon" href="/assets/img/logo.png">
-  <link rel="stylesheet" href="/assets/css/tienda.css">
-  <script src="/assets/js/tema.js"></script>
-  <script type="module" src="/assets/js/barra.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Página no encontrada · CobbleMMO</title>
+<meta name="description" content="Esa dirección no existe en la tienda de CobbleMMO.">
+<link rel="icon" href="/assets/img/logo.png">
+<meta name="theme-color" content="#120e0b">
+<link rel="stylesheet" href="/assets/fonts/fuentes.css">
+<style>
+:root {
+  --p-bg: #120e0b; --p-surface: #1d1713; --p-ink: #f6f1e8; --p-muted: #8e8982;
+  --p-accent: #f8c000; --p-accent-ink: #120e0b; --p-action: #f8c000; --p-action-ink: #120e0b;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+}
+</style>
+<link rel="stylesheet" href="/assets/css/pagina.css">
 </head>
 <body>
-  <header class="barra">
-    <nav class="menu" aria-label="Principal">
-      <a href="/index.html">Tienda</a>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="contenedor barra__fila">
+    <a class="marca" href="/index.html"><span class="marca__mancha" aria-hidden="true"></span>CobbleMMO</a>
+    <nav aria-label="Principal">
+      <a href="/tienda.html">Tienda</a>
       <a href="/ayuda.html">Ayuda</a>
-      <a data-discord href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a>
+      <a href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a>
     </nav>
-    <div class="ip">
+    <p class="ip">
       <span class="ip-etiqueta">Entra al servidor</span>
       <span id="ip-texto" class="ip-texto"></span>
       <button id="copiar-ip" class="ip-copiar" type="button" hidden>Copiar</button>
-    </div>
-  </header>
-  <button id="tema" class="boton-tema" type="button" aria-label="Cambiar tema">☀</button>
-  <div class="heroe heroe-compacto">
-    <a href="/index.html"><img class="logo" src="/assets/img/logo.png" alt="CobbleMMO, volver a la tienda" width="454" height="76"></a>
+    </p>
   </div>
-  <main class="texto">
+</header>
+
+<main id="contenido">
+  <div class="contenedor">
     <h1>Esta página no existe</h1>
-    <section>
-      <p>Revisa la dirección. La tienda oficial de CobbleMMO está en <strong>tienda-cobblemmo.pages.dev</strong>.</p>
-      <p><a class="boton" href="/index.html">Ir a la tienda</a></p>
-    </section>
-  </main>
-  <footer class="pie">
+    <p class="entradilla">Revisa la dirección. La tienda oficial de CobbleMMO está en tienda-cobblemmo.pages.dev.</p>
+    <p><a class="boton" href="/index.html">Ir a la tienda</a></p>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
     <p>Única dirección oficial: <strong>tienda-cobblemmo.pages.dev</strong>. Si te mandan otra, no compres ahí.</p>
     <p>Los pagos los procesa Tebex Limited, que se encarga del cobro, la facturación y los reembolsos.</p>
     <p><a href="/ayuda.html">Ayuda</a> · <a href="/legal.html">Términos y privacidad</a> · <a href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a></p>
-  </footer>
+  </div>
+</footer>
+<script type="module" src="/assets/js/barra.js"></script>
 </body>
 </html>

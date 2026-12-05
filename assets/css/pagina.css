@@ -1,0 +1,81 @@
+/* Páginas de texto (ayuda, gracias, legal, 404). Usan los mismos tokens que la portada,
+   con una barra y un pie más cortos. La portada no carga este archivo. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+
+:root {
+  --bg: var(--p-bg); --ink: var(--p-ink); --muted: var(--p-muted);
+  --surface: var(--p-surface); --action: var(--p-action); --action-ink: var(--p-action-ink);
+  --line: color-mix(in oklab, var(--p-ink) 14%, transparent);
+  --line-strong: color-mix(in oklab, var(--p-ink) 28%, transparent);
+  --gut: 24px; --ancho: 760px;
+}
+
+body {
+  background: var(--bg); color: var(--ink);
+  font: 400 17px/1.6 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.contenedor { width: min(100% - 2 * var(--gut), var(--ancho)); margin-inline: auto; }
+
+a { color: var(--ink); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+
+.saltar {
+  position: absolute; left: -9999px; top: 8px;
+  padding: 10px 16px; border-radius: 999px; background: var(--action); color: var(--action-ink);
+  font-weight: 500; text-decoration: none; z-index: 20;
+}
+.saltar:focus { left: 24px; }
+
+.barra { border-bottom: 1px solid var(--line); }
+.barra__fila { display: flex; align-items: center; gap: 24px; min-height: 72px; }
+.marca { display: inline-flex; align-items: center; gap: 10px; font: var(--display-weight) 20px/1 var(--font-display); letter-spacing: -0.02em; text-decoration: none; }
+.marca__mancha { width: 20px; height: 20px; flex: none; border-radius: 50% 50% 4px 4px; background: var(--action); }
+.barra nav { margin-left: auto; display: flex; gap: 20px; font-size: 15px; font-weight: 500; }
+.barra nav a { text-decoration: none; color: var(--muted); }
+.barra nav a:hover, .barra nav a[aria-current="page"] { color: var(--ink); }
+
+main { padding-block: clamp(48px, 9vw, 96px) clamp(48px, 9vw, 96px); }
+
+h1 { margin: 0 0 16px; font: var(--display-weight) clamp(34px, 6vw, 52px)/1.05 var(--font-display); letter-spacing: -0.035em; }
+h2 { margin: 48px 0 12px; font: 500 clamp(22px, 3vw, 28px)/1.25 var(--font-text); letter-spacing: -0.015em; }
+p, li { max-width: 62ch; }
+ul, ol { padding-left: 22px; display: grid; gap: 8px; }
+.entradilla { color: var(--muted); font-size: 19px; }
+
+.boton {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 24px;
+  border-radius: 999px; background: var(--action); color: var(--action-ink);
+  font-weight: 500; text-decoration: none;
+  transition: transform 150ms cubic-bezier(.2,.8,.2,1), filter 150ms cubic-bezier(.2,.8,.2,1);
+}
+.boton:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.boton:active { transform: translateY(1px) scale(.985); }
+
+.pie { border-top: 1px solid var(--line); padding-block: 32px 48px; color: var(--muted); font-size: 15px; }
+.pie p { margin: 0 0 8px; }
+.pie a { color: var(--muted); }
+.pie a:hover { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .boton { transition: filter 150ms linear; }
+  .boton:hover, .boton:active { transform: none; }
+}
+
+/* La dirección del servidor en la barra de arriba, igual que en la portada. */
+.barra .ip { margin: 0 0 0 auto; display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.barra nav { margin-left: 0; }
+.ip-etiqueta { color: var(--muted); }
+.ip-texto { font-family: ui-monospace, Consolas, monospace; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 2px; }
+.ip-copiar {
+  min-height: 32px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: none; color: var(--ink); font: 500 14px/1 var(--font-text); cursor: pointer;
+}
+.ip-copiar:hover { border-color: var(--ink); }
+.ip-copiar[hidden] { display: none; }
+@media (max-width: 639px) { .barra__fila { flex-wrap: wrap; padding-block: 12px; } .barra .ip { margin-left: 0; width: 100%; } }

@@ -40,10 +40,11 @@ export function crearCesta({ api, almacen, urls }) {
   const guardado = almacen.get(CLAVE);
   let nombre = guardado && esNombreValido(guardado.nombre) ? guardado.nombre : null;
   let ident = nombre && typeof guardado.ident === 'string' ? guardado.ident : null;
+  let tipo = guardado && guardado.tipo === 'no-premium' ? 'no-premium' : 'premium';
   let actual = null;
 
   function guardar() {
-    if (nombre) almacen.set(CLAVE, { nombre, ident });
+    if (nombre) almacen.set(CLAVE, { nombre, ident, tipo });
     else almacen.remove(CLAVE);
   }
 
@@ -59,6 +60,14 @@ export function crearCesta({ api, almacen, urls }) {
 
   return {
     nombre: () => nombre,
+    tipo: () => tipo,
+
+    // Premium o no premium. Solo cambia cómo se comprueba el nombre, no lo que cobra Tebex.
+    fijarTipo(t) {
+      tipo = t === 'no-premium' ? 'no-premium' : 'premium';
+      guardar();
+    },
+
     actual: () => actual,
     enlacePago: () => (actual && actual.links ? enlaceTebex(actual.links.checkout) : null),
 
@@ -71,6 +80,21 @@ export function crearCesta({ api, almacen, urls }) {
         actual = null;
       }
       guardar();
+    },
+
+    // Pagada: se suelta la cesta pero se conserva el nombre, para seguir comprando.
+    vaciar() {
+      ident = null;
+      actual = null;
+      guardar();
+    },
+
+    // Salir: se olvida el nombre y la cesta que iba con él.
+    salir() {
+      nombre = null;
+      ident = null;
+      actual = null;
+      almacen.remove(CLAVE);
     },
 
     // Recupera la cesta guardada. Si Tebex ya no la reconoce, se empieza de cero.
@@ -93,6 +117,17 @@ export function crearCesta({ api, almacen, urls }) {
       await api.agregar(id, paquete.id, cantidad);
       // La respuesta de agregar a veces llega sin el paquete recién puesto; la cesta se vuelve a leer.
       actual = await api.cesta(id);
+      return actual;
+    },
+
+    // Cambiar la cantidad sin sacar el pack y volver a meterlo a mano.
+    async cambiar(paquete, cantidad) {
+      if (!ident) return actual;
+      if (cantidad < 1) return this.quitar(paquete.id);
+      if (!cantidadValida(cantidad, !paquete.disable_quantity)) throw new Error('Esa cantidad no está permitida para este pack.');
+      await api.quitar(ident, paquete.id);
+      await api.agregar(ident, paquete.id, cantidad);
+      actual = await api.cesta(ident);
       return actual;
     },
 

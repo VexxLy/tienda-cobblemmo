@@ -1,8 +1,11 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self' https://headless.tebex.io; frame-src https://pay.tebex.io https://*.tebex.io; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self' https://headless.tebex.io https://playerdb.co; frame-src https://pay.tebex.io https://*.tebex.io; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), payment=(self "https://checkout.tebex.io" "https://pay.tebex.io")
   Cross-Origin-Opener-Policy: same-origin-allow-popups
+
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

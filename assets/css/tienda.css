@@ -597,3 +597,13 @@ body.sin-entrar .nav__links, body.sin-entrar #abrir-cesta { visibility: hidden; 
 
 /* El botón de añadir confirma lo que hizo. */
 .btn.es-anadido { background: color-mix(in oklab, var(--p-accent) 28%, transparent); border-color: var(--action); color: var(--ink); }
+
+/* El aviso de que cambiar de cuenta vacía el carrito. */
+.aviso-cambio {
+  margin: 0; padding: var(--s-3) var(--s-4);
+  border: 1px solid color-mix(in oklab, var(--p-accent) 45%, transparent);
+  border-radius: var(--r-sm);
+  background: color-mix(in oklab, var(--p-accent) 10%, transparent);
+  font-size: var(--t-small); color: var(--ink);
+}
+.aviso-cambio[hidden] { display: none; }

@@ -365,15 +365,68 @@ function pintarPorton() {
   document.body.classList.toggle('sin-entrar', portonCerrado());
 }
 
+// La misma ventana sirve para entrar y para cambiar de cuenta: cambian las palabras y el aviso.
+function vestirJugador() {
+  const n = cesta.nombre();
+  const titulo = $('dialogo-titulo');
+  const linea = $('dialogo-linea');
+  const boton = $('confirmar-nombre');
+  const salir = $('salir-jugador');
+  const aviso = $('jugador-aviso');
+
+  if (titulo) titulo.textContent = n ? 'Cambiar de cuenta' : 'Entra con tu usuario';
+  if (linea) {
+    linea.textContent = n
+      ? `Ahora estás comprando como ${n}. Escribe otro nombre para cambiar de cuenta.`
+      : 'Escribe tu nombre de usuario de Minecraft. Lo que compres entra en esa cuenta, así que tiene que estar igual que en el juego.';
+  }
+  if (boton) boton.textContent = n ? 'Cambiar de cuenta' : 'Entrar a la tienda';
+  if (salir) salir.hidden = !n;
+
+  // Cambiar de cuenta tira el carrito: en la pasarela, cada carrito es de un nombre.
+  const c = cesta.actual();
+  const cuantos = ((c && c.packages) || []).length;
+  if (aviso) {
+    const hay = Boolean(n) && cuantos > 0;
+    aviso.textContent = hay
+      ? `Si cambias de cuenta se vacía el carrito: lo que llevas (${cuantos} ${cuantos === 1 ? 'pack' : 'packs'}) va a nombre de ${n}.`
+      : '';
+    aviso.hidden = !hay;
+  }
+
+  // Nada del intento anterior se queda a la vista.
+  mostrar($('nombre-error'), '');
+  const estado = document.querySelector('[data-estado-jugador]');
+  if (estado) estado.textContent = '';
+  const marco = $('dialogo-skin');
+  if (marco) marco.hidden = true;
+  const campo = $('nombre');
+  if (campo) campo.removeAttribute('aria-invalid');
+}
+
 function abrirJugador() {
   const dlg = $('dialogo-jugador');
   if (!dlg) return;
   pintarPorton();
+  vestirJugador();
   if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   const campo = $('nombre');
-  const boton = $('confirmar-nombre');
-  if (boton && !cesta.nombre()) boton.textContent = 'Entrar a la tienda';
   if (campo) { campo.value = cesta.nombre() || campo.value; campo.focus(); campo.select(); }
+}
+
+// Salir: se olvida el nombre y vuelve el portón.
+function salirJugador() {
+  cesta.salir();
+  cara(null);
+  skin(null, 'La skin por defecto de Minecraft, de cuerpo entero');
+  $('dialogo-skin').hidden = true;
+  const campo = $('nombre');
+  if (campo) campo.value = '';
+  pintarJugador();
+  pintarCesta();
+  pintarPorton();
+  vestirJugador();
+  if (campo) campo.focus();
 }
 
 function abrirCesta() {
@@ -641,6 +694,7 @@ function pagar() {
 function iniciar() {
   $('form-jugador').addEventListener('submit', confirmarNombre);
   $('abrir-jugador').addEventListener('click', abrirJugador);
+  $('salir-jugador').addEventListener('click', salirJugador);
   for (const b of document.querySelectorAll('.tipo__uno')) {
     b.addEventListener('click', () => elegirTipo(b.dataset.tipo));
   }

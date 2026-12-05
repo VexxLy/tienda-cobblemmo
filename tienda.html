@@ -117,7 +117,8 @@
       <h2 class="t-card" id="dialogo-titulo">Entra con tu usuario</h2>
       <button class="dialogo__cerrar" id="cerrar-jugador" type="button" aria-label="Cerrar" hidden>&#10005;</button>
     </div>
-    <p>Escribe tu nombre de usuario de Minecraft. Lo que compres entra en esa cuenta, así que tiene que estar igual que en el juego.</p>
+    <p id="dialogo-linea">Escribe tu nombre de usuario de Minecraft. Lo que compres entra en esa cuenta, así que tiene que estar igual que en el juego.</p>
+    <p class="aviso-cambio" id="jugador-aviso" hidden></p>
     <div class="tipo" id="tipo-de-cuenta" role="group" aria-label="Tipo de cuenta de Minecraft">
       <button class="tipo__uno" type="button" data-tipo="premium" aria-pressed="true">Premium</button>
       <button class="tipo__uno" type="button" data-tipo="no-premium" aria-pressed="false">No premium</button>
@@ -133,6 +134,7 @@
     </figure>
     <p class="form__status" role="status" data-estado-jugador></p>
     <button class="btn btn--primary" type="submit" id="confirmar-nombre">Entrar a la tienda</button>
+    <button class="btn btn--secondary" type="button" id="salir-jugador" hidden>Salir de esta cuenta</button>
   </form>
 </dialog>
 

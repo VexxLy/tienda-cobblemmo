@@ -82,6 +82,14 @@ export function crearCesta({ api, almacen, urls }) {
       guardar();
     },
 
+    // Salir: se olvida el nombre y la cesta que iba con él.
+    salir() {
+      nombre = null;
+      ident = null;
+      actual = null;
+      almacen.remove(CLAVE);
+    },
+
     // Recupera la cesta guardada. Si Tebex ya no la reconoce, se empieza de cero.
     async cargar() {
       if (!ident) return null;

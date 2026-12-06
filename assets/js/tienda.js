@@ -42,6 +42,10 @@ const cesta = crearCesta({
 
 let categorias = [];
 let activa = null;
+// Banderas del pago: sin ellas, un segundo clic abría otra ventana de cobro.
+let pagando = false;
+let pagado = false;
+let escuchandoTebex = false;
 
 // ---------- el catálogo ----------
 
@@ -611,8 +615,6 @@ function pintarCesta() {
   $('cesta-vacia').hidden = lineas.length > 0;
   // El total lo calcula Tebex: incluye la diferencia de los rangos acumulativos y los impuestos.
   $('cesta-total').textContent = lineas.length ? precio(c.total_price ?? 0, c.currency) : '—';
-  const caja = document.querySelector('.cajon__caja');
-  const pagando = caja && caja.dataset.pago === 'esperando';
   $('pagar').disabled = pagando || !(lineas.length && cesta.enlacePago());
 
   recomendados();
@@ -680,25 +682,27 @@ async function quitarPaquete(id) {
 
 // ---------- el pago ----------
 
-// Mientras la ventana de pago está abierta, el cajón lo dice y no deja tocar nada: así nadie
-// cambia el carrito a medio pagar ni le da dos veces al botón.
+// Mientras la ventana de cobro está abierta, el cajón lo dice y no deja tocar nada: así nadie
+// cambia el carrito a medio pagar.
 function estadoPago(estado, texto) {
   const caja = document.querySelector('.cajon__caja');
   const aviso = $('pago-estado');
-  const pagar = $('pagar');
+  const boton = $('pagar');
   if (caja) caja.dataset.pago = estado;
   if (aviso) {
     aviso.textContent = texto || '';
     aviso.hidden = !texto;
   }
-  if (pagar) {
-    pagar.disabled = estado === 'esperando' || estado === 'pagado' || !(cesta.actual() && cesta.enlacePago());
-    pagar.textContent = estado === 'esperando' ? 'Esperando el pago…' : 'Pagar';
+  if (boton) {
+    boton.disabled = pagando || estado === 'pagado' || !(cesta.actual() && cesta.enlacePago());
+    boton.textContent = estado === 'esperando' ? 'Esperando el pago…' : 'Pagar';
   }
 }
 
 function pagoHecho() {
-  cesta.vaciar();
+  pagado = true;
+  // Una cesta pagada no se reutiliza: la siguiente compra arranca con una nueva.
+  cesta.olvidar();
   pintarCesta();
   estadoPago('pagado', 'Pago recibido. Lo que compraste entra en tu cuenta en cuanto el servidor lo reciba.');
   const pie = document.querySelector('.cajon__pie');
@@ -710,43 +714,55 @@ function pagoHecho() {
     a.textContent = 'Ver qué pasa ahora';
     pie.insertBefore(a, $('pagar'));
   }
-  const pagar = $('pagar');
-  if (pagar) pagar.hidden = true;
+  const boton = $('pagar');
+  if (boton) boton.hidden = true;
 }
 
-// Abre la ventana de pago. Si el script de la pasarela no cargó (bloqueado o alterado), se va al
-// enlace de pago de la cesta, que es del mismo sitio.
-function pagar() {
+// Los oyentes de la pasarela se registran una sola vez. Antes se ataban en cada intento, así
+// que al segundo pago los avisos salían por duplicado.
+function escucharTebex(checkout) {
+  if (escuchandoTebex) return;
+  escuchandoTebex = true;
+  const ev = (window.Tebex && window.Tebex.events) || {};
+  checkout.on(ev.PAYMENT_COMPLETE || 'payment:complete', pagoHecho);
+  checkout.on(ev.PAYMENT_ERROR || 'payment:error', () => {
+    pagando = false;
+    estadoPago('', '');
+    mostrar($('cesta-error'), 'El pago no se pudo completar. No se cobró nada: puedes intentarlo otra vez.');
+  });
+  checkout.on(ev.CLOSE || 'close', () => {
+    pagando = false;
+    if (pagado) { window.location.assign('gracias.html'); return; }
+    estadoPago('', 'Cerraste la ventana sin pagar. Tu carrito sigue aquí.');
+    cesta.cargar().then(pintarCesta);
+  });
+}
+
+// Abre la ventana de cobro. Si el script de la pasarela no cargó (bloqueado o alterado), se va
+// al enlace de pago de la cesta, que es del mismo sitio.
+async function pagar() {
   const c = cesta.actual();
   const enlace = cesta.enlacePago();
-  if (!c || !enlace) return;
+  if (pagando || !c || !enlace) return;
   mostrar($('cesta-error'), '');
+  pagando = true;
+  estadoPago('esperando', 'Termina el pago en la ventana que se abrió. No cierres esta página.');
 
   const tebex = window.Tebex;
   if (tebex && tebex.checkout && typeof tebex.checkout.launch === 'function') {
     try {
+      escucharTebex(tebex.checkout);
       tebex.checkout.init({
         ident: c.ident,
         locale: 'es_ES',
         theme: 'dark',
         colors: [{ name: 'primary', color: '#f8c000' }],
       });
-      const ev = tebex.events || {};
-      let cobrado = false;
-      tebex.checkout.on(ev.PAYMENT_COMPLETE || 'payment:complete', () => { cobrado = true; pagoHecho(); });
-      tebex.checkout.on(ev.PAYMENT_ERROR || 'payment:error', () => {
-        estadoPago('', '');
-        mostrar($('cesta-error'), 'El pago no se pudo completar. No se cobró nada: puedes intentarlo otra vez.');
-      });
-      tebex.checkout.on(ev.CLOSE || 'close', () => {
-        if (cobrado) return;
-        estadoPago('', 'Cerraste la ventana sin pagar. Tu carrito sigue aquí.');
-        cesta.cargar().then(pintarCesta);
-      });
-      estadoPago('esperando', 'Termina el pago en la ventana que se abrió. No cierres esta página.');
-      tebex.checkout.launch();
+      // launch() tarda hasta 10 s en abrir la ventana; sin esperarlo, un segundo clic abría otra.
+      await tebex.checkout.launch();
       return;
     } catch {
+      pagando = false;
       estadoPago('', '');
     }
   }
@@ -780,6 +796,8 @@ function iniciar() {
   }
   $('reintentar').addEventListener('click', cargarCatalogo);
   $('pagar').addEventListener('click', pagar);
+  // Al volver con "atrás" desde el pago de Tebex, la página sale de la caché con el botón bloqueado.
+  window.addEventListener('pageshow', (e) => { if (e.persisted) soltarPago(); });
 
   // Las tarjetas del menú llevan a su categoría dentro de #tienda.
   for (const a of document.querySelectorAll('[data-ir-categoria]')) {

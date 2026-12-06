@@ -82,13 +82,6 @@ export function crearCesta({ api, almacen, urls }) {
       guardar();
     },
 
-    // Pagada: se suelta la cesta pero se conserva el nombre, para seguir comprando.
-    vaciar() {
-      ident = null;
-      actual = null;
-      guardar();
-    },
-
     // Salir: se olvida el nombre y la cesta que iba con él.
     salir() {
       nombre = null;
@@ -129,6 +122,13 @@ export function crearCesta({ api, almacen, urls }) {
       await api.agregar(ident, paquete.id, cantidad);
       actual = await api.cesta(ident);
       return actual;
+    },
+
+    // Una cesta pagada no se reutiliza: la siguiente compra arranca con una nueva.
+    olvidar() {
+      ident = null;
+      actual = null;
+      guardar();
     },
 
     async quitar(packageId) {

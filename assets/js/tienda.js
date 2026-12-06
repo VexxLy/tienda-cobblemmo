@@ -37,6 +37,9 @@ const cesta = crearCesta({
 
 let categorias = [];
 let pendiente = null; // nombre esperando confirmación
+let pagando = false;
+let pagado = false;
+let escuchandoTebex = false;
 
 // ---------- Catálogo ----------
 
@@ -183,7 +186,7 @@ function pintarCesta() {
   $('cesta-vacia').hidden = lineas.length > 0;
   // El total lo calcula Tebex (incluye la diferencia de rangos acumulativos e impuestos).
   $('cesta-total').textContent = lineas.length ? precio(c.total_price ?? 0, c.currency) : '—';
-  $('pagar').disabled = !(lineas.length && cesta.enlacePago());
+  $('pagar').disabled = pagando || !(lineas.length && cesta.enlacePago());
 }
 
 async function agregar(paquete, cantidad, boton) {
@@ -216,15 +219,36 @@ async function quitarPaquete(id) {
 
 // ---------- Pago ----------
 
+function soltarPago() {
+  pagando = false;
+  pintarCesta();
+}
+
+function escucharTebex(checkout) {
+  if (escuchandoTebex) return;
+  escuchandoTebex = true;
+  checkout.on('payment:complete', () => {
+    pagado = true;
+    cesta.olvidar();
+  });
+  checkout.on('close', () => {
+    if (pagado) window.location.assign(`${CONFIG.sitio}/gracias.html`);
+    else soltarPago();
+  });
+}
+
 // Abre la ventana de pago de Tebex. Si Tebex.js no cargó (bloqueado o alterado), se va al
 // enlace de pago de la cesta, que también es de Tebex.
-function pagar() {
+async function pagar() {
   const c = cesta.actual();
   const enlace = cesta.enlacePago();
-  if (!c || !enlace) return;
+  if (pagando || !c || !enlace) return;
+  pagando = true;
+  $('pagar').disabled = true;
   const tebex = window.Tebex;
   if (tebex && tebex.checkout && typeof tebex.checkout.launch === 'function') {
     try {
+      escucharTebex(tebex.checkout);
       const claro = document.documentElement.getAttribute('data-tema') === 'claro';
       tebex.checkout.init({
         ident: c.ident,
@@ -232,7 +256,8 @@ function pagar() {
         theme: claro ? 'light' : 'dark',
         colors: [{ name: 'primary', color: claro ? '#b07a1c' : '#e8b84a' }],
       });
-      tebex.checkout.launch();
+      // launch() tarda hasta 10 s en abrir la ventana; sin esperarlo, un segundo clic abría otra.
+      await tebex.checkout.launch();
       return;
     } catch {
       // sigue con el enlace
@@ -250,6 +275,8 @@ function iniciar() {
   $('confirmar-no').addEventListener('click', () => { pendiente = null; $('dialogo-confirmar').close(); $('nombre').focus(); });
   $('reintentar').addEventListener('click', cargarCatalogo);
   $('pagar').addEventListener('click', pagar);
+  // Al volver con "atrás" desde el pago de Tebex, la página sale de la caché con el botón bloqueado.
+  window.addEventListener('pageshow', (e) => { if (e.persisted) soltarPago(); });
 
   pintarNombre();
   if (cesta.nombre()) {

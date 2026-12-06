@@ -96,6 +96,13 @@ export function crearCesta({ api, almacen, urls }) {
       return actual;
     },
 
+    // Una cesta pagada no se reutiliza: la siguiente compra arranca con una nueva.
+    olvidar() {
+      ident = null;
+      actual = null;
+      guardar();
+    },
+
     async quitar(packageId) {
       if (!ident) return actual;
       await api.quitar(ident, packageId);

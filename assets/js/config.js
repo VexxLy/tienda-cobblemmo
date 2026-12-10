@@ -1,8 +1,7 @@
 // Datos de la red. Todo lo que hay que cambiar está aquí: direcciones, Discord, modos y launcher.
 // El token es el PÚBLICO de la pasarela: se puede ver sin riesgo. La clave secreta nunca va aquí.
 //
-// TODO VEXX: casi todo lo de abajo son EJEMPLOS para que la página se vea entera.
-// Cambia los textos, las direcciones y los números por los de verdad.
+// TODO VEXX: el launcher todavía es de ejemplo.
 export const CONFIG = Object.freeze({
   token: '14ane-0e3e080cd6f84d5aaed930e34ec153976833302a',
   api: 'https://headless.tebex.io/api',
@@ -24,34 +23,26 @@ export const CONFIG = Object.freeze({
   // La wiki de la red.
   wiki: '',
 
-  // Los dos Discord, uno por servidor. Van juntos: quien entra a uno entra al otro.
+  // El Discord de la red.
   discords: Object.freeze([
-    { nombre: 'Glich Survival', enlace: 'https://discord.gg/5XY9MJxad', linea: 'El Discord del survival: soporte, avisos y eventos.' },
-    { nombre: 'Cobblemon', enlace: 'https://discord.gg/5XY9MJxad', linea: 'El Discord de Cobblemon: torneos, intercambios y ayuda.' },
+    { nombre: 'CobbleMMO', enlace: 'https://discord.gg/5XY9MJxad', linea: 'Soporte, avisos y eventos de la red.' },
   ]),
 
   // Los modos de la red. estado: 'abierto' o 'pronto'.
   modos: Object.freeze([
     {
-      clave: 'glich',
-      nombre: 'Glich Survival',
-      estado: 'abierto',
-      linea: 'Survival con claims, economía y eventos de temporada.',
-      puntos: ['Claims por bloques', 'Economía con tienda de jugadores', 'Eventos cada temporada'],
-    },
-    {
-      clave: 'cobblemon',
-      nombre: 'Cobblemon',
-      estado: 'abierto',
-      linea: 'Captura, cría y combate con Pokémon dentro de Minecraft.',
-      puntos: ['Gimnasios y Alto Mando', 'Gacha diario y cofres', 'Shinies con probabilidad mejorada'],
-    },
-    {
-      clave: 'cobblemmo',
-      nombre: 'CobbleMMO',
+      clave: 'legacy',
+      nombre: 'Legacy',
       estado: 'pronto',
-      linea: 'La red grande: todo lo de Cobblemon con progresión entre servidores.',
-      puntos: ['Progresión compartida', 'Rangos en toda la red', 'PokePad dentro del juego'],
+      linea: 'Cobblemon con todo lo de la red: regiones, PokePad y clasificatorias.',
+      puntos: ['Regiones que se desbloquean al vencer al campeón', 'PokePad dentro del juego', 'Clasificatorias por temporadas'],
+    },
+    {
+      clave: 'glitch',
+      nombre: 'Glitch',
+      estado: 'pronto',
+      linea: 'Servidor hardcore. Superarlo da objetos exclusivos para Legacy.',
+      puntos: ['Modo hardcore', 'Objetos exclusivos que llegan a Legacy', 'Rangos y ArceusCoins compartidos con Legacy'],
     },
   ]),
 

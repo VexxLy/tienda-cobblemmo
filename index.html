@@ -1,104 +1,109 @@
 <!doctype html>
-<html lang="es" data-tema="oscuro">
+<html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Tienda oficial de CobbleMMO</title>
-  <meta name="description" content="Tienda oficial de CobbleMMO: rangos, Pase de Batalla, ArceusCoins y Bendiciones. El pago lo procesa Tebex.">
-  <link rel="icon" href="assets/img/logo.png">
-  <link rel="stylesheet" href="assets/css/tienda.css">
-  <script src="assets/js/tema.js"></script>
-  <script src="assets/js/vendor/tebex-1.11.1.min.js" integrity="sha384-cHGABhx3z8xBjgHf9B+C/TGARrc7OXXEMQ2xyZkavhJJhRbLS0/YILbIVLpPF2u0" crossorigin="anonymous" defer></script>
-  <script type="module" src="assets/js/tienda.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>CobbleMMO: la red de Glich Survival y Cobblemon en español</title>
+<meta name="description" content="Survival con claims y economía, Cobblemon con gimnasios y gacha, y CobbleMMO en camino. Launcher propio, cuenta premium y no premium.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CobbleMMO: la red de Glich Survival y Cobblemon en español">
+<meta property="og:description" content="Survival con claims y economía, Cobblemon con gimnasios y gacha, y CobbleMMO en camino.">
+<meta property="og:image" content="assets/img/escena/vanilla-dia.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/logo.png">
+<meta name="theme-color" content="#0b0d12">
+<link rel="stylesheet" href="assets/fonts/fuentes.css">
+<link rel="stylesheet" href="assets/css/descenso.css">
+<link rel="preload" as="image" href="assets/img/escena/vanilla-dia.webp" fetchpriority="high">
 </head>
 <body>
-  <header class="barra">
-    <nav class="menu" aria-label="Principal">
-      <a href="index.html" aria-current="page">Tienda</a>
-      <a href="ayuda.html">Ayuda</a>
-      <a data-discord href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a>
-    </nav>
-    <div class="ip">
-      <span class="ip-etiqueta">Entra al servidor</span>
-      <span id="ip-texto" class="ip-texto"></span>
-      <button id="copiar-ip" class="ip-copiar" type="button" hidden>Copiar</button>
-    </div>
-  </header>
-  <button id="tema" class="boton-tema" type="button" aria-label="Cambiar tema">☀</button>
 
-  <section class="heroe">
-    <img class="logo" src="assets/img/logo.png" alt="CobbleMMO" width="454" height="76">
-    <h1>Tienda oficial</h1>
-    <p>Rangos, Pase de Batalla, ArceusCoins y Bendiciones para toda la red. Lo que compres te llega en el juego aunque no estés conectado.</p>
+<header class="barra">
+  <a class="barra__marca" href="#top">
+    <img src="assets/img/logo.png" alt="" width="26" height="26">
+    CobbleMMO
+  </a>
+  <nav class="barra__nav" aria-label="Principal">
+    <a href="ayuda.html">Dudas</a>
+  </nav>
+  <div class="barra__fin">
+    <a class="boton" href="tienda.html">Tienda</a>
+  </div>
+</header>
+
+<div id="rail">
+
+  <!-- 1. Cobblemon Vanilla: a plena luz, para quien viene a estar tranquilo. -->
+  <section class="escena escena--dia" id="top">
+    <div class="escena__arte">
+      <!-- La capa cubre exactamente lo que ocupa el fondo recortado, así todo cae en su sitio. -->
+      <div class="capa" data-capa data-ancho="1672" data-alto="941" data-foco="0.40">
+        <img class="escena__fondo" src="assets/img/escena/vanilla-dia.webp" alt="Un valle de Minecraft a pleno día, con árboles de bloques, un lago y una montaña al fondo" width="1672" height="941" fetchpriority="high">
+        <div class="poke" data-poke data-x="48.39" data-y="57.82" data-w="18.11">
+          <img src="assets/img/escena/poke-sprigatito.webp" alt="" width="1254" height="1254">
+        </div>
+        <div class="entrenadora">
+          <img class="entrenadora__cuerpo" src="assets/img/escena/entrenadora.webp" alt="" width="1136" height="1385">
+        </div>
+        <!-- El pasto y las flores, sembrados por todo el campo. -->
+        <div class="suelo" data-suelo aria-hidden="true"></div>
+      </div>
+    </div>
+    <h1 class="solo-lectores">Cobblemon Vanilla</h1>
   </section>
 
-  <main class="tienda">
-    <div class="lateral">
-      <section class="jugador" aria-labelledby="titulo-jugador">
-        <div class="jugador-cabeza">
-          <span class="pokebola" aria-hidden="true"></span>
-          <div>
-            <h2 id="titulo-jugador">Comprando como</h2>
-            <p id="nombre-actual" class="nombre-actual sin-nombre">Invitado</p>
-          </div>
+  <!-- 2. El mundo distorsionado: algo mira desde el otro lado del portal. -->
+  <section class="escena escena--distorsion" id="distorsion">
+    <div class="escena__arte">
+      <div class="capa" data-capa data-ancho="1671" data-alto="941" data-foco="0.62">
+        <!-- El fondo del todo: el vacio del portal, para que el agujero no quede vacio. -->
+        <img class="escena__fondo" src="assets/img/escena/distorsion-fondo.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+        <!-- La bestia va DETRAS del portal: solo se la ve por el agujero. -->
+        <div class="bestia">
+          <img src="assets/img/escena/giratina.webp" alt="" width="1335" height="1178" loading="lazy" decoding="async">
+          <span class="bestia__ojo bestia__ojo--izq"></span>
+          <span class="bestia__ojo bestia__ojo--der"></span>
         </div>
-        <label for="nombre">Tu nombre en Minecraft</label>
-        <div class="fila-nombre">
-          <input id="nombre" name="nombre" type="text" autocomplete="username" spellcheck="false" maxlength="16" placeholder="Steve_123">
-          <button id="confirmar-nombre" type="button" class="boton">Confirmar</button>
+        <img class="escena__fondo escena__fondo--encima" src="assets/img/escena/distorsion.webp" alt="Un mundo de Minecraft al reves, morado y roto, con un portal abierto en el centro" width="1671" height="941" loading="lazy" decoding="async">
+        <!-- El glitch: copias del portal que se desplazan y parpadean a ratos. -->
+        <div class="glich" aria-hidden="true">
+          <img class="glich__canal glich__canal--a" src="assets/img/escena/distorsion.webp" alt="" width="1671" height="941" loading="lazy" decoding="async">
+          <img class="glich__canal glich__canal--b" src="assets/img/escena/distorsion.webp" alt="" width="1671" height="941" loading="lazy" decoding="async">
+          <img class="glich__tajo glich__tajo--1" src="assets/img/escena/distorsion.webp" alt="" width="1671" height="941" loading="lazy" decoding="async">
+          <img class="glich__tajo glich__tajo--2" src="assets/img/escena/distorsion.webp" alt="" width="1671" height="941" loading="lazy" decoding="async">
+          <img class="glich__tajo glich__tajo--3" src="assets/img/escena/distorsion.webp" alt="" width="1671" height="941" loading="lazy" decoding="async">
+          <span class="glich__rayas"></span>
+          <span class="glich__chispa"></span>
         </div>
-        <p id="nombre-error" class="error" role="alert" hidden></p>
-      </section>
-
-      <nav class="menu-categorias" aria-label="Categorías">
-        <div id="categorias" class="categorias" role="tablist" aria-orientation="vertical"></div>
-      </nav>
-    </div>
-
-    <section class="catalogo" aria-label="Catálogo">
-      <div class="aviso-estafa" role="note">
-        <strong>Ojo con las estafas.</strong>
-        El staff nunca vende por mensaje privado ni te pide que pagues por fuera: ni transferencias, ni criptomonedas, ni tarjetas de regalo, ni apps de pago.
-        Solo se compra aquí o en el PokePad del juego, y el pago siempre se hace en la ventana de Tebex.
-        <a href="ayuda.html#staff">Saber más</a>
       </div>
-
-      <div id="aviso-error" class="aviso-error" role="alert" hidden>
-        <p id="aviso-texto">No pudimos cargar la tienda.</p>
-        <button id="reintentar" type="button" class="boton">Reintentar</button>
-      </div>
-
-      <p id="cargando" class="cargando">Cargando la tienda…</p>
-      <div id="categoria-descripcion" class="categoria-descripcion"></div>
-      <div id="paquetes" class="paquetes" role="tabpanel"></div>
-    </section>
-
-    <aside id="cesta" class="cesta" aria-labelledby="titulo-cesta">
-      <h2 id="titulo-cesta">Tu cesta</h2>
-      <p id="cesta-vacia" class="cesta-vacia">Todavía no agregaste nada.</p>
-      <ul id="cesta-lineas" class="cesta-lineas"></ul>
-      <p class="cesta-total">Total: <strong id="cesta-total">—</strong></p>
-      <p id="cesta-error" class="error" role="alert" hidden></p>
-      <button id="pagar" type="button" class="boton boton-grande" disabled>Pagar con Tebex</button>
-      <p class="nota">Se abre la ventana segura de Tebex. Nunca te pediremos datos de pago en esta página.</p>
-    </aside>
-  </main>
-
-  <dialog id="dialogo-confirmar" class="dialogo" aria-labelledby="dialogo-titulo">
-    <h2 id="dialogo-titulo">Confirma el nombre</h2>
-    <p>Vas a comprar para <strong id="dialogo-nombre"></strong>. Lo que pagues llega a esa cuenta y no se puede pasar a otra.</p>
-    <p>Si el nombre está mal escrito, la compra se entrega a otra persona.</p>
-    <div class="dialogo-botones">
-      <button id="confirmar-no" type="button" class="boton boton-secundario">Corregir</button>
-      <button id="confirmar-si" type="button" class="boton">Sí, es mi nombre</button>
     </div>
-  </dialog>
+  </section>
 
-  <footer class="pie">
-    <p>Única dirección oficial: <strong data-sitio>tienda-cobblemmo.pages.dev</strong>. Si te mandan otra, no compres ahí.</p>
-    <p>Los pagos los procesa Tebex Limited, que se encarga del cobro, la facturación y los reembolsos.</p>
-    <p><a href="ayuda.html">Ayuda</a> · <a href="legal.html">Términos y privacidad</a> · <a data-discord href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a></p>
-  </footer>
+  <!-- 3. El asedio: de noche, con todas las luces de la ilustracion encendidas de verdad. -->
+  <section class="escena escena--noche" id="asedio">
+    <div class="escena__arte">
+      <div class="capa" data-capa data-ancho="1672" data-alto="941" data-foco="0.55">
+        <img class="escena__fondo" src="assets/img/escena/aventura.webp" alt="De noche, un grupo de jugadores asalta un templo de piedra: una arquera, un guerrero con la espada encendida, faroles en los pilares y un Charizard al fondo" width="1672" height="941" loading="lazy" decoding="async">
+        <!-- El cielo: la aurora que ondea y la luna con su halo. -->
+        <span class="aurora" aria-hidden="true"></span>
+        <span class="luna" aria-hidden="true"></span>
+        <!-- Cada foco de luz de la imagen, medido uno a uno y encendido aqui. -->
+        <div class="luces" data-luces aria-hidden="true"></div>
+        <!-- Las brasas que suben de las llamas y las esporas de las setas. -->
+        <div class="motas" data-motas aria-hidden="true"></div>
+        <!-- La bruma de la escalera, que va y viene. -->
+        <span class="niebla niebla--a" aria-hidden="true"></span>
+        <span class="niebla niebla--b" aria-hidden="true"></span>
+      </div>
+    </div>
+    <h2 class="solo-lectores">El asedio al templo</h2>
+  </section>
+
+</div>
+
+<div class="farol" id="farol" aria-hidden="true"></div>
+
+<script type="module" src="assets/js/descenso.js"></script>
 </body>
 </html>

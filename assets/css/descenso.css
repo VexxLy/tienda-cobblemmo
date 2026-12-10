@@ -1,0 +1,506 @@
+/* El descenso: la portada es un solo viaje hacia abajo por cinco lugares, cosidos por islas
+   flotantes. Nada de esto usa el kit de diseño: es su propia pieza. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
+
+:root {
+  --noche: #0b0d12;
+  --tinta: #f3f0ff;
+  --suave: rgba(226, 222, 255, .78);
+  --oro: #f8c000;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  /* Cada escena mide lo que mide su ilustración: 1672 x 941. */
+  --alto: calc(100vw * 941 / 1672);
+}
+
+body {
+  background: var(--noche);
+  color: var(--tinta);
+  font: 400 15px/1.6 "Figtree", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--oro); color: var(--noche); }
+:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+
+/* ---------------------------------------------------------------- la barra */
+
+.barra {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  height: 64px; display: flex; align-items: center; gap: 2.2vw;
+  padding: 0 2.2vw;
+  /* El texto de una escena pasa por debajo al bajar: la barra necesita tapar de verdad. */
+  background: linear-gradient(rgba(11, 13, 18, .96) 40%, rgba(11, 13, 18, .7) 75%, transparent);
+}
+.barra__marca { display: flex; align-items: center; gap: 10px; color: var(--tinta); text-decoration: none; font: 600 17px/1 "Sora", system-ui, sans-serif; letter-spacing: -0.02em; }
+.barra__marca img { width: 26px; height: 26px; image-rendering: pixelated; }
+.barra__nav { display: flex; gap: 2vw; margin-left: 1.6vw; }
+.barra__nav a { color: rgba(243, 240, 255, .82); text-decoration: none; font-size: 13px; font-weight: 500; }
+.barra__nav a:hover { color: #fff; }
+.barra__fin { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.barra .boton { font-size: 13px; }
+@media (max-width: 767px) { .barra { height: 56px; } .barra__nav { display: none; } }
+
+/* ---------------------------------------------------------------- el raíl */
+
+/* El scroller va fijo y lo movemos nosotros: así el descenso tiene inercia. */
+#rail { position: fixed; top: 0; left: 0; width: 100%; will-change: transform; }
+
+/* El cielo de la propia imagen, por si en pantallas muy altas sobra sitio arriba. */
+.escena { position: relative; height: max(var(--alto), 100svh); overflow: clip; background: linear-gradient(#3f7fe0, #5f9bfa); }
+.escena__arte { position: absolute; inset: 0; width: 100%; height: 100%; }
+.escena__fondo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block;
+}
+
+/* ---------------------------------------------------------------- las islas que cosen */
+
+/* Cada isla se pone a caballo de la unión entre dos escenas y tapa el corte. */
+.union { position: relative; height: 0; z-index: 10; pointer-events: none; }
+.union__isla {
+  position: absolute; left: 0; top: 0; width: 100%;
+  transform: translateY(-50%);
+}
+.union__isla img { display: block; width: 100%; height: auto; }
+
+/* ---------------------------------------------------------------- la cascada */
+
+/* El chorro que baja por las escenas. Se dibuja en canvas y se funde con la luz pintada. */
+canvas.agua {
+  position: absolute; z-index: 4; pointer-events: none;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent),
+                      linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent),
+              linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* ---------------------------------------------------------------- los Pokémon */
+
+.poke {
+  position: absolute; z-index: 35; pointer-events: none;
+}
+.poke img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+
+/* ---------------------------------------------------------------- el texto */
+
+/* El arte es brillante de borde a borde, así que el texto va sobre su propia losa oscura:
+   encima de la ilustración no se leería. */
+.copia {
+  position: absolute; z-index: 8;
+  max-width: 460px;
+  padding: 26px 28px;
+  background: rgba(11, 13, 18, .82);
+  border-top: 2px solid var(--oro);
+  backdrop-filter: blur(3px);
+}
+.copia h2 {
+  margin: 0;
+  font: 600 clamp(28px, 3.2vw, 54px)/1.05 "Sora", system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+.copia .raya { width: 140px; height: 1px; background: rgba(243, 240, 255, .45); margin: 18px 0 20px; transform-origin: left; }
+.copia p { margin: 0 0 10px; color: var(--suave); max-width: 52ch; }
+.copia h3 { margin: 20px 0 6px; font: 600 15px/1.3 "Figtree", system-ui, sans-serif; }
+.copia .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.ln { display: block; overflow: hidden; }
+.ln > span { display: block; }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 40px; padding: 0 18px;
+  border: 0; border-radius: 2px;
+  background: var(--tinta); color: var(--noche);
+  font: 600 13px/1 "Figtree", system-ui, sans-serif; text-decoration: none; cursor: pointer;
+  transition: background-color .3s, color .3s, transform .3s var(--ease);
+}
+.boton:hover { background: var(--oro); color: #1a1205; transform: translateY(-2px); }
+.boton--hueco { background: none; color: var(--tinta); border: 1px solid rgba(243, 240, 255, .6); }
+.boton--hueco:hover { background: var(--oro); border-color: var(--oro); color: #1a1205; }
+.boton--apagado { opacity: .5; pointer-events: none; }
+
+/* ---------------------------------------------------------------- el héroe */
+
+.heroe__texto { position: absolute; z-index: 8; left: 50%; transform: translateX(-50%); top: calc(var(--alto) * .16); width: min(92vw, 820px); text-align: center; padding: 30px 32px; background: rgba(11, 13, 18, .72); border-top: 2px solid var(--oro); backdrop-filter: blur(3px); }
+.heroe__texto h1 {
+  margin: 0;
+  font: 500 clamp(44px, 7.2vw, 128px)/1 "Sora", system-ui, sans-serif;
+  letter-spacing: calc(var(--ls, .08em) + var(--lsx, 0em));
+  padding-left: var(--ls, .08em);
+  overflow: hidden;
+  text-shadow: 0 0 44px rgba(120, 90, 255, .45);
+}
+.heroe__texto h1 .letra { display: inline-block; }
+.heroe__sub { margin: 18px 0 0; font-size: clamp(14px, 1.3vw, 20px); color: var(--suave); }
+.heroe__acciones { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.heroe__ip { margin-top: 20px; display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 13px; color: var(--suave); }
+.ip-texto { font-family: "Martian Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: -0.03em; padding: 6px 12px; border: 1px solid rgba(243, 240, 255, .35); }
+.ip-copiar { height: 30px; padding: 0 12px; border: 1px solid rgba(243, 240, 255, .35); background: none; color: var(--tinta); font: 500 12px/1 "Figtree", system-ui, sans-serif; cursor: pointer; }
+.ip-copiar:hover { border-color: var(--tinta); }
+.ip-copiar[hidden] { display: none; }
+
+/* ---------------------------------------------------------------- las tarjetas de modo */
+
+.modos { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.modos > li { display: flex; align-items: baseline; gap: 10px; font-size: 14px; }
+.modos b { font-weight: 600; }
+.modos .pronto { font-size: 11px; padding: 2px 8px; border: 1px solid var(--oro); color: var(--oro); }
+
+/* ---------------------------------------------------------------- la luz del cursor */
+
+.farol {
+  position: fixed; z-index: 40; width: 520px; height: 520px; margin: -260px 0 0 -260px;
+  pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255, 190, 110, .15), rgba(255, 150, 70, .05) 55%, transparent);
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) { .farol { opacity: 1; } }
+
+/* ---------------------------------------------------------------- teléfono */
+
+@media (max-width: 767px) {
+  :root { --alto: max(calc(100vw * 941 / 1672), 86svh); }
+  .copia { left: 20px !important; right: 20px; width: auto; max-width: none; top: 22% !important;
+    transform: none !important; padding: 18px; }
+  .copia h2 { font-size: 28px; }
+  .copia p { font-size: 13.5px; }
+  .heroe__texto { top: calc(var(--alto) * .14); }
+  .heroe__texto h1 { --ls: .02em; font-size: 10.5vw; }
+}
+
+/* ---------------------------------------------------------------- menos movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+  .boton { transition: background-color .2s, color .2s; }
+  .boton:hover { transform: none; }
+  .farol { display: none; }
+}
+
+/* ---------------------------------------------------------------- la primera escena, de día */
+
+/* Sobre el cielo claro el texto blanco no se lee: la losa se vuelve más opaca aquí. */
+.escena--dia .heroe__texto { background: rgba(11, 13, 18, .86); }
+/* "Cobblemon Vanilla" es largo: con el espaciado del nombre corto se partía en dos líneas. */
+.escena--dia .heroe__texto h1 { --ls: .01em; font-size: clamp(32px, 5.4vw, 92px); }
+.letra--hueco { letter-spacing: 0; }
+
+/* La capa que calca el recorte del fondo: dentro de ella todo va en las
+   mismas coordenadas que la imagen de referencia, mida lo que mida la pantalla. */
+.capa { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+/* Si arriba sobra cielo, este degradado disimula el corte de la imagen. */
+.capa::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 90px; z-index: 1;
+  background: linear-gradient(rgb(95, 155, 250), rgba(95, 155, 250, 0));
+  pointer-events: none;
+}
+
+/* El pasto y las flores, sembrados por todo el campo. */
+.suelo { position: absolute; inset: 0; pointer-events: none; }
+.mata { position: absolute; height: auto; transform-origin: 50% 100%; will-change: transform; }
+
+/* La entrenadora, quieta y en el sitio exacto que ocupa en la referencia. */
+.entrenadora { position: absolute; left: 14.59%; bottom: 8.18%; width: 40.07%; z-index: 38; pointer-events: none; }
+.entrenadora__cuerpo { display: block; width: 100%; height: auto; }
+
+/* ---------------------------------------------------------------- el mundo distorsionado */
+
+.escena--distorsion { background: linear-gradient(#2a0330, #6c1259); }
+/* El fondo del portal va por encima de la bestia: asi solo asoma por el agujero. */
+.escena__fondo--encima { z-index: 2; }
+
+.bestia { position: absolute; left: 44.07%; top: 12.19%; width: 42.74%; z-index: 1; pointer-events: none;
+  filter: drop-shadow(0 0 40px rgba(190, 40, 220, .55)); }
+.bestia img { display: block; width: 100%; height: auto; }
+
+/* Los ojos: dos brasas rojas que laten. */
+.bestia__ojo {
+  position: absolute; width: 9%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255,90,60,.95) 0%, rgba(255,20,20,.6) 32%, rgba(255,0,0,0) 70%);
+  mix-blend-mode: screen;
+}
+.bestia__ojo--izq { left: 40.8%; top: 20.4%; }
+.bestia__ojo--der { left: 50.9%; top: 18.0%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes flota { 0%, 100% { transform: translateY(-1.4%); } 50% { transform: translateY(1.4%); } }
+  @keyframes brasa { 0%, 100% { opacity: .6; transform: translate(-50%, -50%) scale(.9); }
+                     50%      { opacity: 1;  transform: translate(-50%, -50%) scale(1.15); } }
+  .bestia { animation: flota 7s ease-in-out infinite; }
+  .bestia__ojo { animation: brasa 2.4s ease-in-out infinite; }
+  .bestia__ojo--der { animation-delay: .35s; }
+}
+
+/* ---------------------------------------------------------------- el glitch
+
+   Son copias del propio portal. Casi todo el rato no se ven; solo saltan en
+   pellizcos de milesimas, que es lo que hace que parezca una senal rota y no
+   un efecto encendido todo el rato. */
+
+.glich { position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
+.glich img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Los dos canales de color que se separan. */
+.glich__canal { opacity: 0; mix-blend-mode: screen; }
+.glich__canal--a { filter: hue-rotate(95deg) saturate(1.6); }
+.glich__canal--b { filter: hue-rotate(-85deg) saturate(1.6); }
+
+/* Las bandas que se desplazan: cada una ensena solo una franja del portal. */
+.glich__tajo { opacity: 0; }
+.glich__tajo--1 { clip-path: inset(17% 0 74% 0); }
+.glich__tajo--2 { clip-path: inset(46% 0 46% 0); }
+.glich__tajo--3 { clip-path: inset(71% 0 21% 0); }
+
+/* Lineas de barrido, muy flojas, siempre puestas. */
+.glich__rayas {
+  position: absolute; inset: -6px 0; mix-blend-mode: overlay; opacity: .5;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,.07) 0 1px, rgba(0,0,0,0) 1px 3px);
+}
+
+/* El fogonazo de color que acompana al salto. */
+.glich__chispa {
+  position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen;
+  background: linear-gradient(110deg, rgba(255,0,170,.5), rgba(90,0,255,.35) 45%, rgba(0,230,255,.45));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes glichCanalA {
+    0%, 30%, 100% { opacity: 0; transform: translate(0, 0); }
+    31% { opacity: .6; transform: translate(-13px, 2px); }
+    33% { opacity: 0; transform: translate(0, 0); }
+    76% { opacity: 0; transform: translate(0, 0); }
+    77% { opacity: .45; transform: translate(-7px, -3px); }
+    79% { opacity: 0; transform: translate(0, 0); }
+  }
+  @keyframes glichCanalB {
+    0%, 30%, 100% { opacity: 0; transform: translate(0, 0); }
+    31.5% { opacity: .6; transform: translate(12px, -2px); }
+    33.5% { opacity: 0; transform: translate(0, 0); }
+    77% { opacity: .45; transform: translate(8px, 3px); }
+    79.5% { opacity: 0; transform: translate(0, 0); }
+  }
+  @keyframes glichTajo1 {
+    0%, 29%, 100% { opacity: 0; transform: translateX(0); }
+    30% { opacity: 1; transform: translateX(-34px); }
+    32% { opacity: 1; transform: translateX(18px); }
+    33.5% { opacity: 0; transform: translateX(0); }
+    62% { opacity: 0; }
+    63% { opacity: 1; transform: translateX(22px); }
+    64.5% { opacity: 0; transform: translateX(0); }
+  }
+  @keyframes glichTajo2 {
+    0%, 30.5%, 100% { opacity: 0; transform: translateX(0); }
+    31.5% { opacity: 1; transform: translateX(26px); }
+    33% { opacity: 1; transform: translateX(-20px); }
+    34% { opacity: 0; transform: translateX(0); }
+    85% { opacity: 0; }
+    86% { opacity: 1; transform: translateX(-16px); }
+    87.5% { opacity: 0; transform: translateX(0); }
+  }
+  @keyframes glichTajo3 {
+    0%, 31%, 100% { opacity: 0; transform: translateX(0); }
+    32% { opacity: 1; transform: translateX(-24px); }
+    34% { opacity: 0; transform: translateX(0); }
+    63.5% { opacity: 1; transform: translateX(-30px); }
+    65% { opacity: 0; transform: translateX(0); }
+  }
+  @keyframes glichChispa {
+    0%, 30%, 100% { opacity: 0; }
+    31% { opacity: .35; }
+    33% { opacity: 0; }
+    63% { opacity: .22; }
+    64.5% { opacity: 0; }
+    86% { opacity: .18; }
+    87% { opacity: 0; }
+  }
+  @keyframes glichRayas { to { transform: translateY(3px); } }
+  /* La bestia tiembla en los mismos saltos: forma parte de la averia. */
+  @keyframes glichBestia {
+    0%, 29%, 100% { transform: translate(0, 0); filter: none; }
+    30% { transform: translate(9px, -2px); filter: brightness(1.5) saturate(.4); }
+    32% { transform: translate(-6px, 1px); filter: brightness(.8); }
+    33.5% { transform: translate(0, 0); filter: none; }
+    63% { transform: translate(-7px, 2px); filter: brightness(1.35); }
+    64.5% { transform: translate(0, 0); filter: none; }
+  }
+
+  .distorsion--activa .glich__canal--a { animation: glichCanalA 6.5s steps(1, end) infinite; }
+  .distorsion--activa .glich__canal--b { animation: glichCanalB 6.5s steps(1, end) infinite; }
+  .distorsion--activa .glich__tajo--1 { animation: glichTajo1 6.5s steps(1, end) infinite; }
+  .distorsion--activa .glich__tajo--2 { animation: glichTajo2 6.5s steps(1, end) infinite; }
+  .distorsion--activa .glich__tajo--3 { animation: glichTajo3 6.5s steps(1, end) infinite; }
+  .distorsion--activa .glich__chispa { animation: glichChispa 6.5s steps(1, end) infinite; }
+  .distorsion--activa .glich__rayas { animation: glichRayas 1.4s linear infinite; }
+  /* Flotar y temblar a la vez: uno en el contenedor, otro en la imagen. */
+  .distorsion--activa .bestia img { animation: glichBestia 6.5s steps(1, end) infinite; }
+}
+
+/* ---------------------------------------------------------------- la noche del asedio
+
+   La ilustracion ya viene pintada con sus luces. Aqui se enciende cada una de
+   verdad: un halo en el sitio exacto que ocupa en la imagen, latiendo a su
+   ritmo. Nada de esto se mueve si la escena no esta a la vista. */
+
+/* En pantallas altas sobra cielo por arriba: el degradado llega al azul exacto
+   del borde de la imagen, asi el corte no se ve. */
+.escena--noche { background: linear-gradient(rgb(14, 20, 46), rgb(36, 48, 84) 44%, rgb(36, 48, 84)); }
+/* El degradado de arriba es azul de dia: aqui tiene que ser el azul de la noche. */
+.escena--noche .capa::before { background: linear-gradient(rgb(36, 48, 84), rgba(36, 48, 84, 0)); }
+
+/* Las esquinas se apagan un poco, para que la vista caiga en la puerta. */
+.escena--noche .escena__arte::after {
+  content: ''; position: absolute; inset: 0; z-index: 9; pointer-events: none;
+  background: radial-gradient(118% 92% at 56% 50%, rgba(0,0,0,0) 46%, rgba(6,0,18,.58) 100%);
+}
+
+/* La aurora del cielo. */
+.aurora {
+  position: absolute; left: -10%; top: -8%; width: 120%; height: 44%;
+  z-index: 3; pointer-events: none; mix-blend-mode: screen; opacity: .5;
+  background:
+    radial-gradient(58% 100% at 20% 34%, rgba(130, 70, 255, .50), rgba(130, 70, 255, 0) 70%),
+    radial-gradient(42% 92% at 46% 20%, rgba(40, 230, 215, .42), rgba(40, 230, 215, 0) 70%),
+    radial-gradient(48% 100% at 68% 38%, rgba(180, 60, 255, .38), rgba(180, 60, 255, 0) 70%);
+  filter: blur(3px);
+}
+
+/* La luna, con su halo. */
+.luna {
+  position: absolute; left: 18%; top: 8.3%; width: 18%; aspect-ratio: 1; z-index: 3;
+  transform: translate(-50%, -50%); mix-blend-mode: screen; pointer-events: none;
+  background: radial-gradient(circle, rgba(228,241,255,.5) 0%, rgba(170,205,255,.26) 26%,
+                              rgba(120,170,255,.09) 48%, rgba(90,140,255,0) 70%);
+}
+
+/* Los focos de luz. Cada uno se coloca desde el JS, en las coordenadas de la imagen. */
+.luces, .motas { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.luz {
+  position: absolute; aspect-ratio: 1; border-radius: 50%;
+  transform: translate(-50%, -50%); mix-blend-mode: screen;
+}
+/* Los faroles: amarillo caliente. */
+.luz--calida {
+  background: radial-gradient(circle, rgba(255,226,158,.95) 0%, rgba(255,172,62,.52) 26%,
+                              rgba(255,120,20,.17) 52%, rgba(255,90,0,0) 72%);
+}
+/* El filo de la espada: mas apretado y mas dorado. */
+.luz--filo {
+  background: radial-gradient(circle, rgba(255,243,200,.9) 0%, rgba(255,196,70,.45) 22%,
+                              rgba(255,140,30,.14) 48%, rgba(255,110,0,0) 70%);
+}
+/* El fuego del Charizard: naranja tirando a rojo. */
+.luz--fuego {
+  background: radial-gradient(circle, rgba(255,232,165,.85) 0%, rgba(255,140,40,.55) 24%,
+                              rgba(255,70,10,.2) 50%, rgba(255,40,0,0) 74%);
+}
+/* Los cristales, las setas y la cruz del portal. */
+.luz--morada {
+  background: radial-gradient(circle, rgba(255,193,255,.9) 0%, rgba(214,80,255,.5) 26%,
+                              rgba(150,30,235,.18) 54%, rgba(120,0,200,0) 74%);
+}
+/* El hueco de la puerta: un halo grande y flojo, no un punto. */
+.luz--puerta {
+  background: radial-gradient(circle, rgba(206,110,255,.26) 0%, rgba(150,40,230,.14) 40%,
+                              rgba(110,0,200,0) 72%);
+}
+/* Lo azul: los bichos de hielo y las flores blancas. */
+.luz--fria {
+  background: radial-gradient(circle, rgba(205,246,255,.5) 0%, rgba(90,190,255,.26) 32%,
+                              rgba(40,120,255,0) 70%);
+}
+
+/* Las brasas que suben y las esporas que flotan. */
+.mota { position: absolute; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: screen; opacity: 0; }
+.mota--brasa  { background: radial-gradient(circle, rgba(255,246,214,1) 0%, rgba(255,186,70,.95) 24%, rgba(255,120,20,.45) 48%, rgba(255,80,0,0) 74%); }
+.mota--espora { background: radial-gradient(circle, rgba(255,232,255,1) 0%, rgba(232,150,255,.9) 24%, rgba(190,70,255,.4) 50%, rgba(160,30,255,0) 74%); }
+
+/* La bruma de la escalera. */
+.niebla {
+  position: absolute; left: -25%; width: 150%; z-index: 6; pointer-events: none; mix-blend-mode: screen;
+  background:
+    radial-gradient(58% 100% at 32% 62%, rgba(190,172,255,.26), rgba(190,172,255,0) 72%),
+    radial-gradient(48% 100% at 68% 48%, rgba(255,198,228,.18), rgba(255,198,228,0) 72%);
+}
+.niebla--a { bottom: 1%; height: 28%; opacity: .6; }
+.niebla--b { bottom: 11%; height: 20%; opacity: .34; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* El titileo de una llama no es un vaiven limpio: va a tirones. */
+  @keyframes titileo {
+    0%, 100% { opacity: .84; transform: translate(-50%, -50%) scale(1); }
+    8%  { opacity: 1;   transform: translate(-50%, -50%) scale(1.06); }
+    17% { opacity: .68; transform: translate(-50%, -50%) scale(.94); }
+    28% { opacity: .96; transform: translate(-50%, -50%) scale(1.03); }
+    41% { opacity: .76; transform: translate(-50%, -50%) scale(.97); }
+    55% { opacity: 1;   transform: translate(-50%, -50%) scale(1.07); }
+    63% { opacity: .64; transform: translate(-50%, -50%) scale(.91); }
+    76% { opacity: .93; transform: translate(-50%, -50%) scale(1.02); }
+    88% { opacity: .8;  transform: translate(-50%, -50%) scale(.98); }
+  }
+  /* El fuego grande respira mas despacio. */
+  @keyframes fuego {
+    0%, 100% { opacity: .8;  transform: translate(-50%, -50%) scale(.95); }
+    35%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.09); }
+    62%      { opacity: .86; transform: translate(-50%, -50%) scale(1.01); }
+  }
+  /* Los cristales no parpadean: laten. */
+  @keyframes latido {
+    0%, 100% { opacity: .74; transform: translate(-50%, -50%) scale(.93); }
+    50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.08); }
+  }
+  @keyframes respiro {
+    0%, 100% { opacity: .7;  transform: translate(-50%, -50%) scale(.97); }
+    50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.04); }
+  }
+  /* La brasa sale de la llama, sube y se apaga. */
+  @keyframes subir {
+    0%   { transform: translate3d(0, 0, 0) scale(.45); opacity: 0; }
+    14%  { opacity: 1; }
+    55%  { transform: translate3d(calc(var(--dx) * -.6), calc(var(--dy) * -.55), 0) scale(1); }
+    78%  { opacity: .6; }
+    100% { transform: translate3d(var(--dx), calc(var(--dy) * -1), 0) scale(.6); opacity: 0; }
+  }
+  /* La espora no sube: deriva y vuelve. */
+  @keyframes derivar {
+    0%   { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
+    18%  { opacity: .9; }
+    50%  { transform: translate3d(var(--dx), calc(var(--dy) * -1), 0) scale(1); opacity: .75; }
+    82%  { opacity: .45; }
+    100% { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
+  }
+  @keyframes auroraAnda {
+    0%, 100% { transform: translateX(-2.5%) scaleY(1);    opacity: .42; }
+    50%      { transform: translateX(3%)    scaleY(1.09); opacity: .68; }
+  }
+  @keyframes nieblaAnda {
+    0%, 100% { transform: translateX(-5%); }
+    50%      { transform: translateX(5%); }
+  }
+
+  /* Solo cuando la escena esta a la vista: si no, esto gastaria de balde. */
+  .noche--activa .luz,
+  .noche--activa .mota { animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  .noche--activa .luz--calida,
+  .noche--activa .luz--filo   { animation-name: titileo; }
+  .noche--activa .luz--fuego  { animation-name: fuego; }
+  .noche--activa .luz--morada { animation-name: latido; }
+  .noche--activa .luz--puerta,
+  .noche--activa .luz--fria   { animation-name: respiro; }
+  .noche--activa .mota--brasa  { animation-name: subir;   animation-timing-function: linear; }
+  .noche--activa .mota--espora { animation-name: derivar; }
+  .noche--activa .aurora { animation: auroraAnda 16s ease-in-out infinite; }
+  .noche--activa .niebla--a { animation: nieblaAnda 26s ease-in-out infinite; }
+  .noche--activa .niebla--b { animation: nieblaAnda 34s ease-in-out infinite reverse; }
+}
+
+/* Solo para lectores de pantalla: el titulo sigue ahi aunque no se vea. */
+.solo-lectores {
+  position: absolute; width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+}

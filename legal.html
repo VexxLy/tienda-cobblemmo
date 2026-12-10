@@ -1,53 +1,77 @@
 <!doctype html>
-<html lang="es" data-tema="oscuro">
+<html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Términos y privacidad · CobbleMMO</title>
-  <link rel="icon" href="assets/img/logo.png">
-  <link rel="stylesheet" href="assets/css/tienda.css">
-  <script src="assets/js/tema.js"></script>
-  <script type="module" src="assets/js/barra.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Términos y privacidad · CobbleMMO</title>
+<meta name="description" content="Quién vende, qué se compra, cuánto dura cada cosa y qué datos salen de este sitio.">
+<link rel="icon" href="assets/img/logo.png">
+<meta name="theme-color" content="#120e0b">
+<link rel="stylesheet" href="assets/fonts/fuentes.css">
+<style>
+:root {
+  --p-bg: #120e0b; --p-surface: #1d1713; --p-ink: #f6f1e8; --p-muted: #8e8982;
+  --p-accent: #f8c000; --p-accent-ink: #120e0b; --p-action: #f8c000; --p-action-ink: #120e0b;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+}
+</style>
+<link rel="stylesheet" href="assets/css/pagina.css">
 </head>
 <body>
-  <header class="barra">
-    <nav class="menu" aria-label="Principal">
-      <a href="index.html">Tienda</a>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="contenedor barra__fila">
+    <a class="marca" href="index.html"><span class="marca__mancha" aria-hidden="true"></span>CobbleMMO</a>
+    <nav aria-label="Principal">
+      <a href="tienda.html">Tienda</a>
       <a href="ayuda.html">Ayuda</a>
-      <a data-discord href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a>
+      <a href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a>
     </nav>
-    <div class="ip">
+    <p class="ip">
       <span class="ip-etiqueta">Entra al servidor</span>
       <span id="ip-texto" class="ip-texto"></span>
       <button id="copiar-ip" class="ip-copiar" type="button" hidden>Copiar</button>
-    </div>
-  </header>
-  <button id="tema" class="boton-tema" type="button" aria-label="Cambiar tema">☀</button>
-  <div class="heroe heroe-compacto">
-    <a href="index.html"><img class="logo" src="assets/img/logo.png" alt="CobbleMMO, volver a la tienda" width="454" height="76"></a>
+    </p>
   </div>
-  <main class="texto">
+</header>
+
+<main id="contenido">
+  <div class="contenedor">
     <h1>Términos y privacidad</h1>
+    <p class="entradilla">Quién vende, qué se compra y qué datos salen de este sitio.</p>
+
     <section>
       <h2>Quién vende</h2>
       <p>Las compras de esta tienda las vende y cobra Tebex Limited, que actúa como comerciante. Tebex procesa el pago, emite el recibo y gestiona la facturación y los reembolsos. Al pagar aceptas los <a href="https://checkout.tebex.io/terms" rel="noopener noreferrer" target="_blank">términos de Tebex</a> y su <a href="https://checkout.tebex.io/privacy" rel="noopener noreferrer" target="_blank">política de privacidad</a>, además de estos términos.</p>
     </section>
+
     <section>
       <h2>Lo que compras</h2>
       <p>Son beneficios digitales dentro de la red de Minecraft CobbleMMO: rangos, el Pase de Batalla de la temporada, ArceusCoins y Bendiciones. No tienen valor fuera del juego ni se pueden cambiar por dinero.</p>
       <p>La compra se entrega al nombre de usuario que confirmaste antes de pagar. Escribirlo bien es responsabilidad de quien compra: si el nombre es de otra persona, la compra le llega a ella.</p>
       <p>Las Bendiciones duran 30 días desde que se activan. Si compras una mientras tienes otra activa, la nueva empieza el día en que vence la actual.</p>
     </section>
+
     <section>
       <h2>Privacidad en este sitio</h2>
-      <p>Este sitio no usa cookies, analítica ni rastreadores. El nombre de usuario que escribes y el número de tu cesta se guardan solo en tu navegador mientras dura la visita, y el tema que elijas queda guardado en tu navegador para la próxima vez.</p>
+      <p>Este sitio no usa cookies, analítica ni rastreadores. El nombre de usuario que escribes y el número de tu cesta se guardan solo en tu navegador mientras dura la visita.</p>
+      <p>Para comprobar que la cuenta de Minecraft existe y enseñarte su skin, el nombre que escribes se manda a dos servicios de terceros: <a href="https://playerdb.co/" rel="noopener noreferrer" target="_blank">playerdb.co</a>, que devuelve el nombre y el identificador de la cuenta, y <a href="https://crafatar.com/" rel="noopener noreferrer" target="_blank">crafatar.com</a>, que dibuja la skin a partir de ese identificador. Si alguno no responde, la tienda sigue funcionando y te avisa de que el nombre va sin comprobar.</p>
       <p>Tu nombre de usuario se manda a Tebex para crear la cesta. Los datos de pago los recibe directamente Tebex; nosotros nunca los vemos.</p>
     </section>
-  </main>
-  <footer class="pie">
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
     <p>Única dirección oficial: <strong>tienda-cobblemmo.pages.dev</strong>. Si te mandan otra, no compres ahí.</p>
     <p>Los pagos los procesa Tebex Limited, que se encarga del cobro, la facturación y los reembolsos.</p>
-    <p><a href="ayuda.html">Ayuda</a> · <a href="legal.html">Términos y privacidad</a> · <a href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a></p>
-  </footer>
+    <p><a href="tienda.html">Tienda</a> · <a href="ayuda.html">Ayuda</a> · <a href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a></p>
+  </div>
+</footer>
+<script type="module" src="assets/js/barra.js"></script>
 </body>
 </html>

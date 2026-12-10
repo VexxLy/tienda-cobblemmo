@@ -1,52 +1,76 @@
 <!doctype html>
-<html lang="es" data-tema="oscuro">
+<html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gracias por tu compra · CobbleMMO</title>
-  <link rel="icon" href="assets/img/logo.png">
-  <link rel="stylesheet" href="assets/css/tienda.css">
-  <script src="assets/js/tema.js"></script>
-  <script type="module" src="assets/js/barra.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Gracias por tu compra · CobbleMMO</title>
+<meta name="description" content="Tu pago entró. Cuándo llega el pack al juego y qué guardar por si hace falta un reclamo.">
+<link rel="icon" href="assets/img/logo.png">
+<meta name="theme-color" content="#120e0b">
+<link rel="stylesheet" href="assets/fonts/fuentes.css">
+<style>
+:root {
+  --p-bg: #120e0b; --p-surface: #1d1713; --p-ink: #f6f1e8; --p-muted: #8e8982;
+  --p-accent: #f8c000; --p-accent-ink: #120e0b; --p-action: #f8c000; --p-action-ink: #120e0b;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+}
+</style>
+<link rel="stylesheet" href="assets/css/pagina.css">
 </head>
 <body>
-  <header class="barra">
-    <nav class="menu" aria-label="Principal">
-      <a href="index.html">Tienda</a>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="contenedor barra__fila">
+    <a class="marca" href="index.html"><span class="marca__mancha" aria-hidden="true"></span>CobbleMMO</a>
+    <nav aria-label="Principal">
+      <a href="tienda.html">Tienda</a>
       <a href="ayuda.html">Ayuda</a>
-      <a data-discord href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a>
+      <a href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a>
     </nav>
-    <div class="ip">
+    <p class="ip">
       <span class="ip-etiqueta">Entra al servidor</span>
       <span id="ip-texto" class="ip-texto"></span>
       <button id="copiar-ip" class="ip-copiar" type="button" hidden>Copiar</button>
-    </div>
-  </header>
-  <button id="tema" class="boton-tema" type="button" aria-label="Cambiar tema">☀</button>
-  <div class="heroe heroe-compacto">
-    <a href="index.html"><img class="logo" src="assets/img/logo.png" alt="CobbleMMO, volver a la tienda" width="454" height="76"></a>
+    </p>
   </div>
-  <main class="texto">
-    <h1>¡Gracias por tu compra!</h1>
+</header>
+
+<main id="contenido">
+  <div class="contenedor">
+    <h1>Gracias por tu compra</h1>
+    <p class="entradilla">El pago entró. Esto es lo que pasa ahora.</p>
+
     <section>
-      <h2>¿Cuándo me llega?</h2>
+      <h2>Cuándo llega</h2>
       <p>Tebex nos avisa del pago en uno o dos minutos. Lo que compraste se entrega la próxima vez que entres a la red, en cualquier servidor. Si ya estás conectado, te llega sin salir del juego.</p>
       <p>Los rangos se ven al instante en el tab y en el PokePad. Las ArceusCoins aparecen en tu saldo y las Bendiciones en Kits &gt; Bendiciones.</p>
     </section>
+
     <section>
       <h2>Guarda tu número de transacción</h2>
       <p>Tebex te mandó un correo con el recibo. Ahí está tu número de transacción, que empieza con <strong>tbx-</strong>. Sin ese número no podemos revisar un reclamo, así que no borres el correo.</p>
     </section>
+
     <section>
-      <h2>¿Pasaron 30 minutos y no te llegó?</h2>
-      <p>Entra a la red una vez más y espera un momento. Si sigue sin aparecer, revisa <a href="ayuda.html#reclamos">cómo hacer un reclamo</a> y escríbenos en el canal de soporte del <a href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a> con tu número tbx-.</p>
+      <h2>Pasaron 30 minutos y no llegó</h2>
+      <p>Entra a la red una vez más y espera un momento. Si sigue sin aparecer, mira <a href="ayuda.html#reclamos">cómo hacer un reclamo</a> y escríbenos en el canal de soporte del <a href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a> con tu número tbx-.</p>
       <p><a class="boton" href="index.html">Volver a la tienda</a></p>
     </section>
-  </main>
-  <footer class="pie">
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
     <p>Única dirección oficial: <strong>tienda-cobblemmo.pages.dev</strong>. Si te mandan otra, no compres ahí.</p>
     <p>Los pagos los procesa Tebex Limited, que se encarga del cobro, la facturación y los reembolsos.</p>
-    <p><a href="ayuda.html">Ayuda</a> · <a href="legal.html">Términos y privacidad</a> · <a href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Discord</a></p>
-  </footer>
+    <p><a href="tienda.html">Tienda</a> · <a href="ayuda.html">Ayuda</a> · <a href="legal.html">Términos y privacidad</a></p>
+  </div>
+</footer>
+<script type="module" src="assets/js/barra.js"></script>
 </body>
 </html>

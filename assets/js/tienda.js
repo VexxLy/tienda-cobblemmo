@@ -4,6 +4,7 @@ import { crearCesta, crearAlmacen } from './cesta.js';
 import { limpiarHtml } from './limpiar.js';
 import { esNombreValido } from './validar.js';
 import { buscarJugador } from './jugador.js';
+import { crearPuesto } from './puesto.js';
 // La IP y los datos oficiales (sitio y Discord) los pinta barra.js, igual que en las demás páginas.
 import './barra.js';
 
@@ -42,6 +43,8 @@ const cesta = crearCesta({
 
 let categorias = [];
 let activa = null;
+// El puesto: la pantalla de entrada. Se arma en iniciar().
+let puesto = null;
 // Banderas del pago: sin ellas, un segundo clic abría otra ventana de cobro.
 let pagando = false;
 let pagado = false;
@@ -200,6 +203,9 @@ function elegir(id, foco) {
   const d = $('categoria-descripcion');
   d.replaceChildren(limpiarHtml(cat.description || '', document));
   $('paquetes').replaceChildren(...(cat.packages || []).map(tarjeta));
+  // Venías de una zona del puesto que todavía no tiene categoría: ya no toca el aviso.
+  const vacio = document.getElementById('aviso-vacio');
+  if (vacio) vacio.hidden = true;
 }
 
 // El añadido de última hora: solo con el carrito empezado, justo encima del botón de pagar.
@@ -300,9 +306,12 @@ async function cargarCatalogo() {
     pintarFamilias();
     elegir(activa, false);
     pintarDesde();
+    if (puesto) puesto.conCategorias(categorias);
   } catch (e) {
     mostrar($('aviso-texto'), `No pudimos cargar los packs. ${mensaje(e)}`);
     $('aviso-error').hidden = false;
+    // Sin catálogo no hay a dónde llevar: las zonas del puesto se apagan.
+    if (puesto) puesto.conCategorias([]);
   } finally {
     $('cargando').hidden = true;
   }
@@ -772,6 +781,7 @@ async function pagar() {
 // ---------- arranque ----------
 
 function iniciar() {
+  puesto = crearPuesto({ alElegir: (id) => elegir(id, false) });
   $('form-jugador').addEventListener('submit', confirmarNombre);
   $('abrir-jugador').addEventListener('click', abrirJugador);
   $('salir-jugador').addEventListener('click', salirJugador);

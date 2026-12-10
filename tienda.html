@@ -35,6 +35,7 @@
 }
 </style>
 <link rel="stylesheet" href="assets/css/tienda.css">
+<link rel="stylesheet" href="assets/css/puesto.css">
 <script src="assets/js/arranque.js"></script>
 <script src="assets/js/vendor/tebex-1.11.1.min.js" integrity="sha384-cHGABhx3z8xBjgHf9B+C/TGARrc7OXXEMQ2xyZkavhJJhRbLS0/YILbIVLpPF2u0" crossorigin="anonymous" defer></script>
 </head>
@@ -70,16 +71,110 @@
 <div class="lectura">
   <div class="wrap lectura__fila">
     <p class="lectura__dato"><span>cuenta</span> <b id="lectura-cuenta">sin entrar</b></p>
-    <p class="lectura__dato"><span>carrito</span> <b id="lectura-packs">0 packs</b></p>
+    <p class="lectura__dato lectura__dato--carro"><span>carrito</span> <b id="lectura-packs">0 packs</b></p>
     <p class="lectura__dato lectura__dato--fin"><span>total</span> <b id="lectura-total">—</b></p>
   </div>
 </div>
 
 <main id="top" class="tienda-main">
-  <section class="section section--tienda" id="tienda" aria-labelledby="tienda-h">
+
+  <!-- El puesto: la tienda por la que se entra. Ocupa la pantalla entera.
+       La capa calca el recorte del dibujo, así cada zona cae donde cae en la imagen. -->
+  <section class="puesto" id="puesto" aria-labelledby="puesto-h">
+    <h1 class="puesto__titulo" id="puesto-h">El puesto</h1>
+
+    <div class="escenario" id="escenario">
+
+      <!-- Apaisado: la sala a lo ancho, el estante a un lado y el tablón al otro. -->
+      <div class="capa capa--ancha" data-capa data-ancho="1672" data-alto="941" data-banda="0.16,0.81">
+        <img class="escenario__sala" src="assets/img/puesto/sala.webp" alt="El interior de una tienda de madera con un ventanal a un cerezo en flor" width="1672" height="941" fetchpriority="high">
+
+        <!-- El estante de la izquierda. Cada zona lleva calcado su propio trozo del
+             mueble, medido sobre el dibujo, para que al encenderse coincida al pixel. -->
+        <div class="mueble mueble--estante">
+          <img src="assets/img/puesto/estante.webp" alt="" width="570" height="709">
+          <button class="zona zona--mueble" type="button" data-zona="manzanas" aria-label="Manzanas"
+                  style="left:21.23%; top:14.53%; width:59.30%; height:50.21%">
+            <img class="zona__luz" src="assets/img/puesto/zona-manzanas.png" alt="" width="338" height="356" aria-hidden="true">
+          </button>
+          <button class="zona zona--mueble" type="button" data-zona="dominios" aria-label="Dominios"
+                  style="left:21.23%; top:63.47%; width:59.30%; height:30.75%">
+            <img class="zona__luz" src="assets/img/puesto/zona-dominios.png" alt="" width="338" height="218" aria-hidden="true">
+          </button>
+        </div>
+
+        <!-- El tablón de la derecha. Los tres carteles son los mismos archivos que
+             encabezan luego su catálogo, puestos justo donde van en el tablón. -->
+        <div class="mueble mueble--tablon">
+          <img src="assets/img/puesto/tablon.webp" alt="" width="587" height="709">
+          <button class="zona" type="button" data-zona="promociones" aria-label="Promociones"
+                  style="left:13.80%; top:20.03%; width:71.89%; height:20.31%">
+            <img class="zona__luz" src="assets/img/puesto/cartel-promociones.png" alt="" width="422" height="144" aria-hidden="true">
+          </button>
+          <button class="zona" type="button" data-zona="rangos" aria-label="Rangos"
+                  style="left:13.80%; top:42.45%; width:71.89%; height:18.48%">
+            <img class="zona__luz" src="assets/img/puesto/cartel-rangos.png" alt="" width="422" height="131" aria-hidden="true">
+          </button>
+          <button class="zona" type="button" data-zona="arceuscoin" aria-label="Arceus Coin"
+                  style="left:13.80%; top:62.76%; width:71.89%; height:20.59%">
+            <img class="zona__luz" src="assets/img/puesto/cartel-arceuscoin.png" alt="" width="422" height="146" aria-hidden="true">
+          </button>
+        </div>
+
+        <!-- El tendero va DETRAS del mostrador: asoma de medio pecho para arriba. -->
+        <img class="vendedor" src="assets/img/puesto/vendedor.gif" alt="El tendero, dorado, saluda desde detrás del mostrador" width="421" height="415">
+        <img class="mostrador" src="assets/img/puesto/mostrador.png" alt="" width="941" height="368">
+      </div>
+
+      <!-- De pie: la misma tienda en vertical. El mostrador arriba y los dos muebles
+           abajo, uno al lado del otro, que es donde llega el pulgar. -->
+      <div class="capa capa--alta" data-capa data-ancho="1080" data-alto="1920" data-banda="0.26,0.94">
+        <img class="escenario__sala" src="assets/img/puesto/sala-movil.webp" alt="El interior de una tienda de madera con un ventanal a un cerezo en flor" width="1080" height="1920">
+
+        <img class="vendedor" src="assets/img/puesto/vendedor.gif" alt="El tendero, dorado, saluda desde detrás del mostrador" width="421" height="415">
+        <img class="mostrador" src="assets/img/puesto/mostrador.png" alt="" width="941" height="368">
+
+        <div class="mueble mueble--estante">
+          <img src="assets/img/puesto/estante.webp" alt="" width="570" height="709">
+          <button class="zona zona--mueble" type="button" data-zona="manzanas" aria-label="Manzanas"
+                  style="left:21.23%; top:14.53%; width:59.30%; height:50.21%">
+            <img class="zona__luz" src="assets/img/puesto/zona-manzanas.png" alt="" width="338" height="356" aria-hidden="true">
+          </button>
+          <button class="zona zona--mueble" type="button" data-zona="dominios" aria-label="Dominios"
+                  style="left:21.23%; top:63.47%; width:59.30%; height:30.75%">
+            <img class="zona__luz" src="assets/img/puesto/zona-dominios.png" alt="" width="338" height="218" aria-hidden="true">
+          </button>
+        </div>
+
+        <div class="mueble mueble--tablon">
+          <img src="assets/img/puesto/tablon.webp" alt="" width="587" height="709">
+          <button class="zona" type="button" data-zona="promociones" aria-label="Promociones"
+                  style="left:13.80%; top:20.03%; width:71.89%; height:20.31%">
+            <img class="zona__luz" src="assets/img/puesto/cartel-promociones.png" alt="" width="422" height="144" aria-hidden="true">
+          </button>
+          <button class="zona" type="button" data-zona="rangos" aria-label="Rangos"
+                  style="left:13.80%; top:42.45%; width:71.89%; height:18.48%">
+            <img class="zona__luz" src="assets/img/puesto/cartel-rangos.png" alt="" width="422" height="131" aria-hidden="true">
+          </button>
+          <button class="zona" type="button" data-zona="arceuscoin" aria-label="Arceus Coin"
+                  style="left:13.80%; top:62.76%; width:71.89%; height:20.59%">
+            <img class="zona__luz" src="assets/img/puesto/cartel-arceuscoin.png" alt="" width="422" height="146" aria-hidden="true">
+          </button>
+        </div>
+      </div>
+
+      <p class="puesto__pie">Elige en qué quieres mirar</p>
+    </div>
+  </section>
+
+  <section class="section section--tienda" id="tienda" aria-labelledby="tienda-h" hidden>
     <div class="wrap">
+      <div class="volver-fila">
+        <button class="btn btn--secondary btn--sm" type="button" id="volver-puesto">Volver al puesto</button>
+      </div>
+
       <div class="section-head">
-        <h1 id="tienda-h">Tienda</h1>
+        <h1 id="tienda-h"><img class="volver-cartel" id="volver-cartel" alt="" hidden><span id="tienda-h-texto">Tienda</span></h1>
         <p id="categoria-descripcion">Lo que compres entra en la cuenta de Minecraft con la que entraste. Precios y contenidos salen del panel de la red.</p>
         <ul class="sellos-fila">
           <li>Llega aunque no estés conectado</li>
@@ -100,6 +195,8 @@
             <button class="btn btn--secondary" type="button" id="reintentar">Reintentar</button>
           </div>
           <ul class="packs" id="paquetes"></ul>
+          <!-- Una zona del puesto que todavía no tiene categoría en el panel. -->
+          <p class="cargando" id="aviso-vacio" hidden>Aquí todavía no hay nada a la venta. Vuelve al puesto y mira en otra parte.</p>
 
         </div>
 

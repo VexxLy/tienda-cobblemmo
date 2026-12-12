@@ -1,0 +1,44 @@
+/* El botón de la música, abajo a la izquierda. Sirve igual en la portada y en la tienda. */
+.musica {
+  position: fixed; z-index: 60; left: 20px; bottom: 22px;
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 48px; padding: 0 18px 0 14px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .26);
+  background: rgba(14, 16, 30, .45); color: #fff;
+  -webkit-backdrop-filter: blur(16px) saturate(1.35); backdrop-filter: blur(16px) saturate(1.35);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .3);
+  font: 700 14px/1 "Figtree", system-ui, sans-serif; cursor: pointer;
+  transition: background-color 180ms cubic-bezier(.2, .8, .2, 1), transform 180ms cubic-bezier(.2, .8, .2, 1), border-color 180ms;
+}
+.musica:hover { background: rgba(255, 255, 255, .2); transform: translateY(-2px); }
+.musica:active { transform: scale(.96); transition-duration: 80ms; }
+.musica:focus-visible { outline: 2px solid #ffcb45; outline-offset: 3px; }
+.musica--suena { border-color: rgba(255, 203, 69, .7); color: #ffcb45; }
+
+/* Las barritas que bailan mientras suena. */
+.musica__ola { display: none; align-items: flex-end; gap: 2px; height: 16px; }
+.musica__ola i { display: block; width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; }
+.musica--suena .musica__ola { display: inline-flex; }
+.musica--suena .musica__nota { display: none; }
+
+/* La primera visita: un latido suave para que se vea que hay música. */
+.musica--invita::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit;
+  border: 2px solid rgba(255, 203, 69, .8); pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .musica--suena .musica__ola i { animation: ola 900ms ease-in-out infinite; }
+  .musica--suena .musica__ola i:nth-child(2) { animation-delay: -300ms; }
+  .musica--suena .musica__ola i:nth-child(3) { animation-delay: -600ms; }
+  .musica--suena .musica__ola i:nth-child(4) { animation-delay: -150ms; }
+  .musica--invita::after { animation: latido 2.4s ease-out infinite; }
+}
+@keyframes ola { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+@keyframes latido { 0% { transform: scale(1); opacity: .9; } 80%, 100% { transform: scale(1.35, 1.6); opacity: 0; } }
+
+/* En el teléfono queda solo el icono, para no tapar nada. */
+@media (max-width: 767px) {
+  .musica { left: 14px; bottom: 18px; width: 48px; padding: 0; justify-content: center; }
+  .musica__texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

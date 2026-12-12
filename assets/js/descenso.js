@@ -238,6 +238,9 @@ function sembrar() {
   if (!suelo) return { mecer() {} };
   const matas = PLANTAS.map(([img, x, y, w, abajo], i) => {
     const el = document.createElement('img');
+    // La escena del campo ya no es la primera: su pasto puede esperar a que se acerque.
+    el.loading = 'lazy';
+    el.decoding = 'async';
     el.src = 'assets/img/escena/' + img;
     el.alt = '';
     el.decoding = 'async';
@@ -412,55 +415,60 @@ function partirTitulo() {
 function entrada(letras) {
   if (quieto) return;
   letras.forEach((s, i) => {
-    s.animate(
-      [{ transform: 'translateY(110%)' }, { transform: 'translateY(0)' }],
-      { duration: 1200, delay: 250 + i * 70, easing: EASE, fill: 'backwards' },
-    );
+    s.animate([
+      { transform: 'translateY(.45em) scale(.55) rotate(-10deg)', opacity: 0 },
+      { transform: 'translateY(-.06em) scale(1.06) rotate(1.5deg)', opacity: 1, offset: .62 },
+      { transform: 'none', opacity: 1 },
+    ], { duration: 820, delay: 180 + i * 55, easing: 'cubic-bezier(.25, .7, .3, 1)', fill: 'backwards' });
   });
+  const red = document.querySelector('.portada__red');
+  if (red) {
+    red.animate([{ letterSpacing: '.9em', opacity: 0 }, { letterSpacing: '.32em', opacity: 1 }],
+      { duration: 1100, delay: 520, easing: EASE, fill: 'backwards' });
+  }
   const resto = document.querySelectorAll('.heroe__sub, .heroe__acciones, .heroe__ip');
   resto.forEach((el, i) => {
     el.animate(
-      [{ transform: 'translateY(14px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
-      { duration: 900, delay: 900 + i * 90, easing: EASE, fill: 'backwards' },
+      [{ transform: 'translateY(16px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+      { duration: 800, delay: 760 + i * 80, easing: EASE, fill: 'backwards' },
     );
   });
 }
 
-// Cada bloque de texto sube línea a línea la primera vez que entra en pantalla.
-function prepararLineas() {
-  const bloques = [...document.querySelectorAll('.copia')];
-  for (const b of bloques) {
+// Cada cristal de texto entra cada vez que llega su escena: primero el cristal, luego sus líneas.
+function prepararRevelado() {
+  for (const b of document.querySelectorAll('.copia')) {
     for (const el of b.querySelectorAll('[data-lineas]')) {
       const s = document.createElement('span');
       s.innerHTML = el.innerHTML;
       el.textContent = '';
       el.classList.add('ln');
       el.appendChild(s);
-      if (!quieto) s.style.transform = 'translateY(105%)';
     }
-    const raya = b.querySelector('[data-raya]');
-    if (raya && !quieto) raya.style.transform = 'scaleX(0)';
   }
-
-  const vistos = new WeakSet();
-  return function revisar() {
-    if (quieto) return;
-    for (const b of bloques) {
-      if (vistos.has(b)) continue;
-      const r = b.getBoundingClientRect();
-      if (r.top > window.innerHeight * .8) continue;
-      vistos.add(b);
-      b.querySelectorAll('.ln > span').forEach((s, i) => {
-        s.style.transform = '';
+  return function revelar(sec, retraso) {
+    if (quieto || !sec) return;
+    const d = retraso || 0;
+    const caja = sec.querySelector('.copia');
+    if (caja) {
+      caja.animate([
+        { transform: 'translateY(34px) scale(.97)', opacity: 0, filter: 'blur(6px)' },
+        { transform: 'none', opacity: 1, filter: 'blur(0)' },
+      ], { duration: 900, delay: d, easing: EASE, fill: 'backwards' });
+      caja.querySelectorAll('.ln > span').forEach((s, i) => {
         s.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }],
-          { duration: 1000, delay: i * 80, easing: EASE, fill: 'backwards' });
+          { duration: 900, delay: d + 160 + i * 90, easing: EASE, fill: 'backwards' });
       });
-      const raya = b.querySelector('[data-raya]');
-      if (raya) {
-        raya.style.transform = '';
-        raya.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
-          { duration: 1100, delay: 160, easing: EASE, fill: 'backwards' });
-      }
+      caja.querySelectorAll('.tipo, .copia__lista li').forEach((el, i) => {
+        el.animate([{ transform: 'translateY(10px) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+          { duration: 600, delay: d + 260 + i * 60, easing: 'cubic-bezier(.3, 1.4, .5, 1)', fill: 'backwards' });
+      });
+    }
+    // El dibujo se asienta: llega un poco grande y se coloca en su sitio.
+    const arte = sec.querySelector('.capa') || sec.querySelector('.portada__video');
+    if (arte) {
+      arte.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }],
+        { duration: 1700, delay: Math.max(0, d - 300), easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' });
     }
   };
 }
@@ -501,7 +509,10 @@ function arrancar() {
       x = Math.max(Math.min(x, 0), Math.min(0, w - cw));
       // Se redondea hacia arriba: si no, queda una raya de un pixel en el borde.
       capa.style.left = Math.floor(x) + 'px';
-      capa.style.top = Math.floor(h - ch) + 'px';
+      // De qué altura se recorta lo que sobra: 1 apoya el suelo abajo, 0.5 corta igual arriba y abajo.
+      const focoY = capa.dataset.focoY ? Number(capa.dataset.focoY) : 1;
+      const sobra = h - ch;
+      capa.style.top = Math.floor(sobra < 0 ? sobra * focoY : sobra) + 'px';
       capa.style.width = Math.ceil(cw) + 1 + 'px';
       capa.style.height = Math.ceil(ch) + 1 + 'px';
     }
@@ -511,7 +522,7 @@ function arrancar() {
   encender();
   motear();
   const letras = partirTitulo();
-  const revisarLineas = prepararLineas();
+  const revelar = prepararRevelado();
   const heroe = document.querySelector('.escena');
   const heroeTexto = document.querySelector('.heroe__texto');
   const heroeArte = heroe && heroe.querySelector('.escena__arte');
@@ -523,14 +534,32 @@ function arrancar() {
   const noche = document.querySelector('.escena--noche');
   let nocheVisible = null;
 
+  // Asoma por la pantalla si alguna parte suya cae dentro de lo que se ve.
+  function aLaVista(sec) {
+    return actual + window.innerHeight > sec.offsetTop && actual < sec.offsetTop + sec.offsetHeight;
+  }
+  // El viaje de una escena a otra: un deslizamiento con su curva, no un tirón.
+  let tween = null;
+  function mover(y, suave) {
+    if (suave && !quieto) tween = { de: actual, a: y, t0: performance.now(), dur: 1050 };
+    else { tween = null; actual = y; }
+  }
+  const viaje = prepararViaje(rail, mover, (sec, i) => {
+    revelar(sec, 420);
+    if (i === 0) entrada(letras);
+  });
+  nevar();
+  burbujear();
+
   function medir() {
     document.body.style.height = rail.offsetHeight + 'px';
+    if (viaje) viaje.alinear();
     alturaEscena = heroe ? heroe.offsetHeight : window.innerHeight;
     agua.medir();
     ajustarCapa();
   }
 
-  let actual = 0;
+  let actual = window.scrollY;
   let ultimo = performance.now();
 
   function paso(ahora) {
@@ -540,7 +569,12 @@ function arrancar() {
 
     const destino = window.scrollY;
     if (quieto) actual = destino;
-    else {
+    else if (tween) {
+      const p = Math.min((ahora - tween.t0) / tween.dur, 1);
+      const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      actual = tween.de + (tween.a - tween.de) * e;
+      if (p >= 1) tween = null;
+    } else {
       actual += (destino - actual) * (1 - Math.exp(-7.5 * dt));
       if (Math.abs(destino - actual) < .05) actual = destino;
     }
@@ -554,26 +588,26 @@ function arrancar() {
       heroeTexto.style.setProperty('--lsx', (p * .14).toFixed(4) + 'em');
     }
 
+    // Cada escena con efectos trabaja solo mientras asoma por la pantalla.
     if (distorsion) {
-      const verse = actual > alturaEscena * 0.35 && actual < alturaEscena * 2.1;
+      const verse = aLaVista(distorsion);
       if (verse !== distorsionVisible) {
         distorsionVisible = verse;
         distorsion.classList.toggle('distorsion--activa', verse);
       }
     }
-
     if (noche) {
-      const verse = actual > alturaEscena * 1.35;
+      const verse = aLaVista(noche);
       if (verse !== nocheVisible) {
         nocheVisible = verse;
         noche.classList.toggle('noche--activa', verse);
       }
     }
+    viaje.mirar(actual);
 
     agua.dibujar(t);
     pokes.mover(t, dt);
     suelo.mecer(t);
-    revisarLineas();
     requestAnimationFrame(paso);
   }
 
@@ -593,9 +627,242 @@ function arrancar() {
   window.addEventListener('load', medir);
 
   medir();
-  entrada(letras);
   requestAnimationFrame(paso);
+  // Si se llega con una escena en la dirección (index.html#nosotros), se va directo a ella.
+  viaje.irAHash();
+  // Un enlace a otra escena de esta misma página (index.html#glich) también viaja.
+  window.addEventListener('hashchange', () => viaje.irAHash(true));
 }
+
+// ---------------------------------------------------------------- el viaje entre escenas
+
+// Una escena por gesto: la rueda, el dedo, el teclado, las flechas y los puntos
+// llevan siempre a una escena entera, nunca a medio camino entre dos.
+function prepararViaje(rail, mover, alLlegar) {
+  // El navegador no repone por su cuenta dónde estabas: la escena la decide la dirección.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const escenas = [...rail.children].filter((el) => el.matches('section'));
+  const arriba = $('flecha-arriba');
+  const abajo = $('flecha-abajo');
+  const puntos = [...document.querySelectorAll('#puntos [data-ir]')];
+  const barra = $('barra');
+  const menu = $('barra-menu');
+  const nav = $('barra-nav');
+  const ULTIMA = escenas.length - 1;
+  let indice = -1;      // la escena que se ve
+  let destino = 0;      // la escena a la que se va
+  let esperado = 0;     // el scroll que pusimos nosotros
+  let bloqueo = 0;      // hasta cuándo se ignoran los gestos
+  let abajoBarra = null;
+
+  function cual(y) {
+    let i = 0;
+    escenas.forEach((sec, k) => { if (sec.offsetTop <= y + window.innerHeight * .35) i = k; });
+    return i;
+  }
+  function cercana(y) {
+    let i = 0;
+    escenas.forEach((sec, k) => { if (Math.abs(sec.offsetTop - y) < Math.abs(escenas[i].offsetTop - y)) i = k; });
+    return i;
+  }
+  function alto(i) {
+    const tope = document.documentElement.scrollHeight - window.innerHeight;
+    return Math.max(0, Math.min(escenas[i].offsetTop, tope));
+  }
+
+  function ir(i, suave = true) {
+    i = Math.max(0, Math.min(i, ULTIMA));
+    const cambia = i !== destino;
+    destino = i;
+    esperado = alto(i);
+    window.scrollTo({ top: esperado, behavior: 'instant' });
+    mover(esperado, suave);
+    bloqueo = performance.now() + (suave ? 1000 : 0);
+    if (cambia || !suave) alLlegar(escenas[i], i);
+  }
+  const saltar = (dir) => { if (destino + dir >= 0 && destino + dir <= ULTIMA) ir(destino + dir); };
+
+  function irA(id) {
+    const i = escenas.findIndex((sec) => sec.id === id);
+    if (i >= 0) ir(i);
+    return i >= 0;
+  }
+
+  arriba && arriba.addEventListener('click', () => saltar(-1));
+  abajo && abajo.addEventListener('click', () => saltar(1));
+
+  // La rueda: un gesto, una escena. Un trackpad suelta decenas de eventos que se van
+  // apagando; solo cuenta como gesto nuevo el que llega tras una pausa o empuja más fuerte.
+  let ultimaRueda = 0;
+  let ultimoEmpuje = 0;
+  window.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    const ahora = performance.now();
+    const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : 0;
+    const fuerza = Math.abs(d);
+    const nuevo = ahora - ultimaRueda > 200 || fuerza > ultimoEmpuje * 1.4 + 2 || (fuerza >= 100 && fuerza >= ultimoEmpuje);
+    ultimaRueda = ahora;
+    ultimoEmpuje = fuerza;
+    if (!d || fuerza < 3 || ahora < bloqueo || !nuevo) return;
+    saltar(d > 0 ? 1 : -1);
+  }, { passive: false });
+
+  // El dedo: se desliza y suelta.
+  let y0 = null;
+  let x0 = 0;
+  window.addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; }, { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    if (nav && nav.classList.contains('barra__nav--abierta') && e.target.closest('#barra-nav')) return;
+    e.preventDefault();
+  }, { passive: false });
+  window.addEventListener('touchend', (e) => {
+    if (y0 === null) return;
+    const dy = y0 - e.changedTouches[0].clientY;
+    const dx = x0 - e.changedTouches[0].clientX;
+    y0 = null;
+    if (Math.abs(dy) < 40 || Math.abs(dy) < Math.abs(dx) || performance.now() < bloqueo) return;
+    saltar(dy > 0 ? 1 : -1);
+  }, { passive: true });
+
+  // El teclado, salvo si se está escribiendo o pulsando un botón.
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target;
+    if (t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]')) return;
+    const sobreControl = t && t.closest && t.closest('button, a, summary');
+    let dir = 0;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') dir = 1;
+    else if (e.key === 'ArrowUp' || e.key === 'PageUp') dir = -1;
+    else if (e.key === ' ' && !sobreControl) dir = e.shiftKey ? -1 : 1;
+    else if (e.key === 'Home') { e.preventDefault(); ir(0); return; }
+    else if (e.key === 'End') { e.preventDefault(); ir(ULTIMA); return; }
+    if (!dir) return;
+    e.preventDefault();
+    if (performance.now() >= bloqueo) saltar(dir);
+  });
+
+  // Si algo mueve la página por su cuenta (buscar en la página, por ejemplo),
+  // al pararse se acomoda en la escena más cercana.
+  let reposo;
+  window.addEventListener('scroll', () => {
+    if (Math.abs(window.scrollY - esperado) < 2) return;
+    clearTimeout(reposo);
+    reposo = setTimeout(() => ir(cercana(window.scrollY)), 160);
+  }, { passive: true });
+
+  for (const a of document.querySelectorAll('[data-ir]')) {
+    a.addEventListener('click', (e) => {
+      if (!irA(a.dataset.ir)) return;
+      e.preventDefault();
+      history.replaceState(null, '', a.dataset.ir === 'top' ? location.pathname : '#' + a.dataset.ir);
+      cerrarMenu();
+    });
+  }
+
+  function cerrarMenu() {
+    if (!menu || !nav) return;
+    nav.classList.remove('barra__nav--abierta');
+    menu.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-label', 'Abrir el menú');
+  }
+  if (menu && nav) {
+    menu.addEventListener('click', () => {
+      const abierto = nav.classList.toggle('barra__nav--abierta');
+      menu.setAttribute('aria-expanded', String(abierto));
+      menu.setAttribute('aria-label', abierto ? 'Cerrar el menú' : 'Abrir el menú');
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarMenu(); });
+  }
+
+  return {
+    mirar(y) {
+      const i = cual(y);
+      if (i !== indice) {
+        indice = i;
+        puntos.forEach((p) => p.setAttribute('aria-current', String(p.dataset.ir === escenas[i].id)));
+      }
+      if (arriba) arriba.hidden = destino === 0;
+      if (abajo) abajo.hidden = destino === ULTIMA;
+      const bajo = y > 30;
+      if (barra && bajo !== abajoBarra) {
+        abajoBarra = bajo;
+        barra.classList.toggle('barra--abajo', bajo);
+      }
+    },
+    // Tras cambiar el tamaño de la ventana, la escena vuelve a quedar justa.
+    alinear() {
+      esperado = alto(destino);
+      window.scrollTo({ top: esperado, behavior: 'instant' });
+      mover(esperado, false);
+    },
+    irAHash(suave = false) {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const i = id ? escenas.findIndex((sec) => sec.id === id) : -1;
+      ir(i >= 0 ? i : cercana(window.scrollY), suave);
+    },
+  };
+}
+
+// ---------------------------------------------------------------- nieve y burbujas
+
+// Copos que caen sobre el vídeo de la portada: el mundo del vuelo está nevado.
+function nevar() {
+  const caja = document.querySelector('[data-copos]');
+  if (!caja || quieto) return;
+  const n = window.innerWidth < 768 ? 22 : 46;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('span');
+    c.className = 'copo';
+    const t = 2 + Math.random() * 4;
+    c.style.cssText = `left:${Math.random() * 100}%;width:${t}px;height:${t}px;` +
+      `opacity:${.35 + Math.random() * .55};--deriva:${(Math.random() * 120 - 40).toFixed(0)}px;` +
+      `animation-duration:${(7 + Math.random() * 9).toFixed(1)}s;animation-delay:${(-Math.random() * 16).toFixed(1)}s`;
+    caja.appendChild(c);
+  }
+}
+
+// Burbujas que suben en Quiénes somos, como las de un Ditto contento.
+function burbujear() {
+  const caja = document.querySelector('[data-burbujas]');
+  if (!caja || quieto) return;
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement('span');
+    b.className = 'burbuja';
+    const t = 10 + Math.random() * 46;
+    b.style.cssText = `left:${Math.random() * 100}%;width:${t}px;height:${t}px;` +
+      `--deriva:${(Math.random() * 80 - 40).toFixed(0)}px;` +
+      `animation-duration:${(12 + Math.random() * 14).toFixed(1)}s;animation-delay:${(-Math.random() * 26).toFixed(1)}s`;
+    caja.appendChild(b);
+  }
+}
+
+// ---------------------------------------------------------------- el vídeo de la portada
+
+// Se pausa con su botón, y también solo cuando no se ve, para no gastar batería de balde.
+function prepararVideo() {
+  const v = $('portada-video');
+  const b = $('pausar-fondo');
+  if (!v || !b) return;
+  let pausadoAMano = quieto;
+  const texto = b.querySelector('span');
+  function pintar() {
+    b.setAttribute('aria-pressed', String(pausadoAMano));
+    texto.textContent = pausadoAMano ? 'Reanudar fondo' : 'Pausar fondo';
+  }
+  if (quieto) { v.removeAttribute('autoplay'); v.pause(); }
+  pintar();
+  b.addEventListener('click', () => {
+    pausadoAMano = !pausadoAMano;
+    if (pausadoAMano) v.pause(); else v.play().catch(() => {});
+    pintar();
+  });
+  new IntersectionObserver(([e]) => {
+    if (pausadoAMano) return;
+    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }, { threshold: .05 }).observe(v);
+}
+prepararVideo();
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrancar);
 else arrancar();

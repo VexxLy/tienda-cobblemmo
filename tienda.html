@@ -36,6 +36,7 @@
 </style>
 <link rel="stylesheet" href="assets/css/tienda.css">
 <link rel="stylesheet" href="assets/css/puesto.css">
+<link rel="stylesheet" href="assets/css/musica.css">
 <script src="assets/js/arranque.js"></script>
 <script src="assets/js/vendor/tebex-1.11.1.min.js" integrity="sha384-cHGABhx3z8xBjgHf9B+C/TGARrc7OXXEMQ2xyZkavhJJhRbLS0/YILbIVLpPF2u0" crossorigin="anonymous" defer></script>
 </head>
@@ -46,10 +47,8 @@
     <a class="skip-link" href="#top">Ir al contenido</a>
     <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>CobbleMMO</a>
     <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item"><a class="nav__link" href="index.html">Inicio</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html#modos">Modos</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html">Volver al inicio</a></div>
       <div class="nav__item"><a class="nav__link" href="tienda.html" aria-current="page">Tienda</a></div>
-      <div class="nav__item"><a class="nav__link" href="ayuda.html">Dudas</a></div>
     </nav>
     <div class="nav__actions">
       <button class="cuenta-boton" id="abrir-jugador" type="button" aria-haspopup="dialog" aria-label="Entrar con tu usuario de Minecraft">
@@ -212,6 +211,13 @@
   </div>
 </footer>
 
+<!-- La música de la tienda: el tema del Pokémart. -->
+<button class="musica" id="musica" type="button" aria-pressed="false" data-src="assets/audio/tienda.mp3" data-tema="Pokémart">
+  <span class="musica__ola" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <svg class="musica__nota" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 18.5a3 3 0 1 1-2-2.83V5.5l12-2.5v12a3 3 0 1 1-2-2.83V7.4l-8 1.7v9.4Z"/></svg>
+  <span class="musica__texto">Música</span>
+</button>
+
 <!-- El portón: sin nombre no se entra a la tienda. -->
 <dialog class="dialogo" id="dialogo-jugador" aria-labelledby="dialogo-titulo">
   <form class="dialogo__caja" id="form-jugador" method="dialog" novalidate>
@@ -271,5 +277,6 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/js/tienda.js"></script>
+<script type="module" src="assets/js/musica.js"></script>
 </body>
 </html>

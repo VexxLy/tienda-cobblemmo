@@ -209,15 +209,53 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .tipo--fuego { background: #ee8130; }
 .tipo--dragon { background: #6f35fc; }
 
-/* En la Zona Glich el cristal también falla un poco: tiembla con el resto. */
+/* En la Zona Glitch el cristal también falla un poco: tiembla con el resto. */
 .copia--glich { border-color: rgba(255, 90, 220, .3); box-shadow: var(--sombra), 0 0 40px rgba(220, 60, 255, .18); }
-.distorsion--activa .copia--glich h2 { animation: titubeo 6.5s steps(1) infinite; }
+/* El título también está roto: se parte en franjas, se le separan los colores y salta.
+   Dos copias del texto (cian y magenta) van encima, cada una recortada a una franja que cambia. */
+.copia--glich h2 { position: relative; }
+.copia--glich h2::before, .copia--glich h2::after {
+  content: attr(data-texto); position: absolute; left: 0; top: 0; right: 0;
+  pointer-events: none; opacity: 0; mix-blend-mode: screen;
+}
+.copia--glich h2::before { color: #22f4ff; }
+.copia--glich h2::after { color: #ff2fae; }
+@media (prefers-reduced-motion: no-preference) {
+  .distorsion--activa .copia--glich h2 { animation: titubeo 3.2s steps(1) infinite; }
+  .distorsion--activa .copia--glich h2::before { animation: rasgaA 3.2s steps(1) infinite; }
+  .distorsion--activa .copia--glich h2::after { animation: rasgaB 3.2s steps(1) infinite; }
+  .copia--glich:hover h2, .copia--glich:hover h2::before, .copia--glich:hover h2::after { animation-duration: 1.1s; }
+}
 @keyframes titubeo {
-  0%, 91%, 100% { transform: none; text-shadow: none; }
-  92% { transform: translateX(-3px); text-shadow: 3px 0 #2ff, -3px 0 #f3a; }
-  93% { transform: translateX(2px); text-shadow: -2px 0 #2ff, 2px 0 #f3a; }
-  94% { transform: none; text-shadow: none; }
-  96% { transform: translateX(1px); text-shadow: 2px 0 #2ff; }
+  0%, 31%, 36%, 71%, 100% { transform: none; text-shadow: none; opacity: 1; }
+  32% { transform: translateX(-4px) skewX(-8deg); text-shadow: 3px 0 #22f4ff, -3px 0 #ff2fae; }
+  33% { transform: translateX(3px); text-shadow: -2px 0 #22f4ff, 2px 0 #ff2fae; opacity: .82; }
+  34% { transform: translateX(-1px) skewX(4deg); text-shadow: 1px 0 #22f4ff; }
+  72% { transform: translateX(2px); text-shadow: -3px 0 #ff2fae, 2px 0 #22f4ff; }
+  73% { transform: translateX(-3px) skewX(6deg); opacity: .7; }
+  74% { transform: none; text-shadow: none; opacity: 1; }
+  88% { transform: translateX(1px); text-shadow: 2px 0 #22f4ff; }
+  89% { transform: none; text-shadow: none; }
+}
+@keyframes rasgaA {
+  0%, 31%, 36%, 71%, 76%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 100% 0); }
+  32% { opacity: .95; transform: translateX(-7px); clip-path: inset(8% 0 58% 0); }
+  33% { opacity: .95; transform: translateX(5px); clip-path: inset(62% 0 12% 0); }
+  34% { opacity: .9; transform: translateX(-3px); clip-path: inset(30% 0 44% 0); }
+  35% { opacity: .9; transform: translateX(9px); clip-path: inset(78% 0 4% 0); }
+  72% { opacity: .95; transform: translateX(6px); clip-path: inset(18% 0 60% 0); }
+  73% { opacity: .9; transform: translateX(-8px); clip-path: inset(50% 0 22% 0); }
+  74% { opacity: .9; transform: translateX(3px); clip-path: inset(4% 0 84% 0); }
+}
+@keyframes rasgaB {
+  0%, 31%, 36%, 71%, 76%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 100% 0); }
+  32% { opacity: .95; transform: translateX(6px); clip-path: inset(48% 0 26% 0); }
+  33% { opacity: .9; transform: translateX(-9px); clip-path: inset(12% 0 70% 0); }
+  34% { opacity: .95; transform: translateX(4px); clip-path: inset(70% 0 8% 0); }
+  35% { opacity: .9; transform: translateX(-4px); clip-path: inset(24% 0 52% 0); }
+  72% { opacity: .9; transform: translateX(-6px); clip-path: inset(66% 0 10% 0); }
+  73% { opacity: .95; transform: translateX(8px); clip-path: inset(2% 0 74% 0); }
+  75% { opacity: .9; transform: translateX(-2px); clip-path: inset(40% 0 40% 0); }
 }
 
 /* ---------------------------------------------------------------- quiénes somos */

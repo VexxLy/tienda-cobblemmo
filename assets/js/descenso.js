@@ -630,7 +630,7 @@ function arrancar() {
   requestAnimationFrame(paso);
   // Si se llega con una escena en la dirección (index.html#nosotros), se va directo a ella.
   viaje.irAHash();
-  // Un enlace a otra escena de esta misma página (index.html#glich) también viaja.
+  // Un enlace a otra escena de esta misma página (index.html#glitch) también viaja.
   window.addEventListener('hashchange', () => viaje.irAHash(true));
 }
 

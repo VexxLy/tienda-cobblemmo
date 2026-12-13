@@ -21,7 +21,7 @@
 </head>
 <body>
 
-<a class="saltar" href="#chill">Ir al contenido</a>
+<a class="saltar" href="#legacy">Ir al contenido</a>
 
 <header class="barra" id="barra">
   <a class="barra__marca" href="#top">
@@ -50,7 +50,7 @@
 
 <div id="rail">
 
-  <!-- 0. La portada: el vuelo por el mundo, de fondo. -->
+  <!-- 0. La portada: el paseo por el pueblo, de fondo. -->
   <section class="escena escena--video" id="top" aria-labelledby="portada-h">
     <div class="escena__arte">
       <video class="portada__video" id="portada-video" autoplay muted loop playsinline preload="auto" poster="assets/video/portada.webp" aria-hidden="true">
@@ -64,7 +64,7 @@
     <div class="portada">
       <p class="portada__antes heroe__sub">Servidores de Cobblemon en español</p>
       <h1 class="portada__nombre" id="portada-h"><span class="portada__marca" data-titulo>CobbleMMO</span> <span class="portada__red">Network</span></h1>
-      <p class="portada__sub heroe__sub">Pokémon dentro de Minecraft, en una red hecha en español. Juega tranquilo, arriésgate en la zona rota o sal de caza en equipo: tú eliges cómo.</p>
+      <p class="portada__sub heroe__sub">Pokémon dentro de Minecraft, en una red hecha en español. Dos servidores: Legacy, para jugar a tu ritmo, y Glitch, para quien quiere arriesgarlo todo.</p>
       <div class="portada__acciones heroe__acciones">
         <a class="pastilla pastilla--oro pastilla--grande" href="tienda.html">Ir a la tienda</a>
         <a class="pastilla pastilla--vidrio pastilla--grande" href="https://discord.gg/5XY9MJxad" rel="noopener noreferrer" target="_blank">Entrar al Discord</a>
@@ -86,8 +86,8 @@
     </button>
   </section>
 
-  <!-- 1. Cobblemon Vanilla: a plena luz, para quien viene a estar tranquilo. -->
-  <section class="escena escena--dia" id="chill" aria-labelledby="chill-h">
+  <!-- 1. Cobblemon Legacy: a plena luz, la entrenadora con su compañero. -->
+  <section class="escena escena--dia" id="legacy" aria-labelledby="legacy-h">
     <div class="escena__arte">
       <!-- La capa cubre exactamente lo que ocupa el fondo recortado, así todo cae en su sitio. -->
       <div class="capa" data-capa data-ancho="1672" data-alto="941" data-foco="0.40" data-foco-y="0.42">
@@ -104,15 +104,15 @@
     </div>
     <article class="copia copia--der">
       <ul class="tipos" aria-label="Tipos">
-        <li class="tipo tipo--planta">Planta</li>
         <li class="tipo tipo--normal">Normal</li>
+        <li class="tipo tipo--planta">Planta</li>
       </ul>
-      <h2 id="chill-h" data-lineas>Cobblemon Chill</h2>
-      <p data-lineas>El Cobblemon de siempre, a tu ritmo. Sales con tu primer compañero, capturas lo que te cruzas por el camino y levantas tu casa donde más te guste el paisaje.</p>
+      <h2 id="legacy-h" data-lineas>Cobblemon Legacy</h2>
+      <p data-lineas>El servidor principal de la red. Sales con tu primer compañero, capturas lo que te cruzas y vas abriendo regiones nuevas a medida que vences a sus campeones.</p>
       <ul class="copia__lista">
-        <li>Captura y entrena por todo el mapa</li>
-        <li>Construye y explora como en Minecraft</li>
-        <li>Sin prisas: aquí nadie te corre</li>
+        <li>Regiones que se desbloquean al vencer al campeón</li>
+        <li>PokePad dentro del juego</li>
+        <li>Clasificatorias por temporadas</li>
       </ul>
     </article>
   </section>
@@ -211,7 +211,7 @@
 <!-- Dónde estás: una Poké Ball por escena. -->
 <nav class="puntos" id="puntos" aria-label="Escenas">
   <a href="#top" data-ir="top"><span class="solo-lectores">Portada</span></a>
-  <a href="#chill" data-ir="chill"><span class="solo-lectores">Cobblemon Chill</span></a>
+  <a href="#legacy" data-ir="legacy"><span class="solo-lectores">Cobblemon Legacy</span></a>
   <a href="#glitch" data-ir="glitch"><span class="solo-lectores">Zona Glitch</span></a>
   <a href="#raids" data-ir="raids"><span class="solo-lectores">Dungeons y Raids</span></a>
 </nav>

@@ -722,6 +722,9 @@ input, button, select, textarea { caret-color: var(--p-accent); }
    es ancha y baja (18 px de alto): se estira a lo ancho del marco y se queda pixelada. */
 .arte--placa > img { width: 92%; height: auto; aspect-ratio: auto; image-rendering: pixelated; }
 .arte--bendicion > img { height: 72%; image-rendering: pixelated; }
+/* Packs de AC: el dibujo del PokePad es liso, no pixel art. Manzanas y sellos: texturas de 16 px. */
+.arte--pack > img { height: 86%; image-rendering: auto; }
+.arte--objeto > img { height: 60%; image-rendering: pixelated; }
 
 /* El boleto del Pase Premium: la imagen va sin número y la temporada se escribe encima, en la
    placa morada. Las medidas van en % del boleto (es cuadrado) y la letra en cqw, así el texto

@@ -154,6 +154,18 @@ const PLACAS_RANGO = [
   ['entrenador', 'articuno', 'regirock'],
 ];
 const BENDICIONES = ['cresselia', 'celebi', 'arceus'];
+// Los packs de AC llevan el mismo dibujo que en la Tienda del PokePad (icono de tienda.json).
+const PACKS_AC = [
+  ['pizca', 'pequeno'], ['bolsa', 'pequeno'], ['saco', 'mediano'],
+  ['cofre', 'grande'], ['baul', 'grande'], ['tesoro', 'mega'],
+];
+// Las manzanas del gacha y los Sellos de Dominio, con su textura del juego (cobblemmo_variantes).
+const MANZANAS = ['rara', 'epica', 'legendaria', 'mitica', 'trascendente', 'negra'];
+const SELLOS = ['abyssgaze', 'astralorrery', 'clockwork', 'cybercore', 'dawnmind', 'dragonlair',
+  'dreamnebula', 'eternalbloom', 'eventhorizon', 'finalverdict', 'glacialthrone', 'grandmaster',
+  'hauntedshrine', 'infernocrown', 'infinitum', 'knotmind', 'leviathan', 'mirage', 'mirrorrealm',
+  'moonhowl', 'neondominion', 'nocturne', 'primeval', 'prismvault', 'scarletcourt', 'solaris',
+  'soulgrave', 'starterstadium', 'stormsovereign', 'velocityzone'];
 function arteLocal(nombre, categoria = '') {
   const n = llano(nombre).replace(/[-_]/g, ' ');
   const todo = `${n} ${llano(categoria)}`;
@@ -170,6 +182,20 @@ function arteLocal(nombre, categoria = '') {
     const t = n.match(/\b(?:season|temporada)\s*(\d+)/);
     const temporada = t ? Number(t[1]) : CONFIG.pase.temporada;
     return { src: 'assets/img/pase/boleto.webp', clase: 'arte--pase', temporada };
+  }
+  if (/arceus ?coins?|\bac\b/.test(todo)) {
+    const p = PACKS_AC.find(([clave]) => new RegExp(`\\b${clave}\\b`).test(n));
+    if (p) return { src: `assets/img/packs/${p[1]}.webp`, clase: 'arte--pack' };
+  }
+  if (todo.includes('manzana')) {
+    const m = MANZANAS.find((x) => new RegExp(`\\b${x}s?\\b`).test(n));
+    if (m) return { src: `assets/img/manzanas/${m}.png`, clase: 'arte--objeto' };
+  }
+  if (/\b(sellos?|dominios?)\b/.test(todo)) {
+    // "Sello Abyss Gaze" -> abyssgaze: el nombre del dominio va sin espacios en el id.
+    const junto = n.replace(/\s+/g, '');
+    const d = SELLOS.find((x) => junto.includes(x));
+    if (d) return { src: `assets/img/sellos/${d}.png`, clase: 'arte--objeto' };
   }
   return null;
 }

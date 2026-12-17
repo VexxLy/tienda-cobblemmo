@@ -36,6 +36,7 @@ a:hover { text-decoration-color: currentColor; }
 .barra__fila { display: flex; align-items: center; gap: 24px; min-height: 72px; }
 .marca { display: inline-flex; align-items: center; gap: 10px; font: var(--display-weight) 20px/1 var(--font-display); letter-spacing: -0.02em; text-decoration: none; }
 .marca__mancha { width: 20px; height: 20px; flex: none; border-radius: 50% 50% 4px 4px; background: var(--action); }
+.marca__logo { height: 40px; width: auto; flex: none; }
 .barra nav { margin-left: auto; display: flex; gap: 20px; font-size: 15px; font-weight: 500; }
 .barra nav a { text-decoration: none; color: var(--muted); }
 .barra nav a:hover, .barra nav a[aria-current="page"] { color: var(--ink); }

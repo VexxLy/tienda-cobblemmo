@@ -36,7 +36,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   box-shadow: 0 1px 0 rgba(255, 255, 255, .08);
 }
 .barra__marca { gap: 12px; font: 700 18px/1 "Sora", system-ui, sans-serif; text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
-.barra__marca img { width: auto; height: 30px; image-rendering: auto; }
+.barra__marca img { width: auto; height: 44px; image-rendering: auto; }
 .barra__marca em { font-style: normal; font-weight: 400; color: var(--oro); }
 .barra__nav { gap: 6px; margin-left: 8px; }
 .barra__nav a {

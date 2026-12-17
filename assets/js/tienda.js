@@ -109,15 +109,17 @@ function claveGuia(nombre) {
   if (n.includes('manzana')) return 'manzanas';
   if (n.includes('dominio') || n.includes('sello')) return 'dominios';
   if (n.includes('arceus') || n.includes('coin')) return 'arceuscoin';
+  if (n.includes('rango')) return 'rangos';
   return null;
 }
 
-// Enseña la guía de esa zona y esconde las demás. Las manzanas y los sellos se entregan
-// dentro del juego, así que ahí no vale el "llega aunque no estés conectado".
+// Enseña la guía de esa zona y esconde las demás. Las manzanas, los sellos y los rangos se
+// entregan dentro del juego (los rangos, en un servidor de su modo), así que ahí no vale el
+// "llega aunque no estés conectado".
 function mostrarGuia(clave) {
   for (const g of document.querySelectorAll('[data-guia]')) g.hidden = g.dataset.guia !== clave;
   const sello = $('sello-entrega');
-  if (sello) sello.hidden = clave === 'manzanas' || clave === 'dominios';
+  if (sello) sello.hidden = clave === 'manzanas' || clave === 'dominios' || clave === 'rangos';
 }
 
 // La rareza de un pack por su nombre, con su color de la guía de precios.

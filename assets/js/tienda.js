@@ -442,11 +442,18 @@ function pintarDesde() {
   if (min !== Infinity) el.textContent = precio(min, moneda);
 }
 
+// "Bendiciones Glitch" -> true; "Bendiciones" o "Bendiciones Legacy" -> false.
+function soloLegacyEnOtroModo(nombre) {
+  const n = llano(nombre);
+  return n.includes('bendicion') && /\bglitch\b/.test(n);
+}
+
 async function cargarCatalogo() {
   $('aviso-error').hidden = true;
   $('cargando').hidden = false;
   try {
-    categorias = await api.categorias();
+    // Las Bendiciones son solo de Legacy: una categoría de Bendiciones de otro modo no se enseña.
+    categorias = (await api.categorias()).filter((c) => !soloLegacyEnOtroModo(c.name));
     if (!categorias.length) throw new Error('La tienda no tiene packs publicados ahora mismo.');
     activa = categorias[0].id;
     pintarFamilias();

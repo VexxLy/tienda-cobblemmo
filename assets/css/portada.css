@@ -36,7 +36,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   box-shadow: 0 1px 0 rgba(255, 255, 255, .08);
 }
 .barra__marca { gap: 12px; font: 700 18px/1 "Sora", system-ui, sans-serif; text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
-.barra__marca img { width: 30px; height: 30px; }
+.barra__marca img { width: auto; height: 30px; image-rendering: auto; }
 .barra__marca em { font-style: normal; font-weight: 400; color: var(--oro); }
 .barra__nav { gap: 6px; margin-left: 8px; }
 .barra__nav a {
@@ -288,7 +288,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 }
 .nosotros__estudio { width: auto; max-width: none; }
 .nosotros__logo {
-  display: block; width: 150px; height: auto; margin: 0 0 6px -6px;
+  display: block; width: clamp(200px, 22vw, 300px); height: auto; margin: 0 0 10px -10px;
   filter: drop-shadow(0 10px 30px rgba(170, 90, 255, .55));
   animation: flotar 5s ease-in-out infinite;
 }
@@ -474,3 +474,12 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .pagina-nosotros { background: #0d0a1e; }
 .pagina-nosotros .nosotros { min-height: 100svh; }
 .nosotros__inc { color: #ffcb45; }
+
+/* Zona Glitch: el cristal va pequeño a la izquierda, sobre la ciudad oscura, para que
+   Giratina se vea entero. La lista sobra aquí: los puntos están en la página de Modos. */
+@media (min-width: 768px) {
+  .copia--glich { width: min(390px, 34vw); padding: 22px 24px 20px; }
+  .copia--glich h2 { font-size: clamp(30px, 3vw, 46px); margin-bottom: 10px; }
+  .copia--glich p { font-size: 15px; line-height: 1.55; }
+  .copia--glich .copia__lista { display: none; }
+}

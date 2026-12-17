@@ -176,7 +176,7 @@
         <h1 id="tienda-h"><img class="volver-cartel" id="volver-cartel" alt="" hidden><span id="tienda-h-texto">Tienda</span></h1>
         <p id="categoria-descripcion">Lo que compres entra en la cuenta de Minecraft con la que entraste. Precios y contenidos salen del panel de la red.</p>
         <ul class="sellos-fila">
-          <li>Llega aunque no estés conectado</li>
+          <li id="sello-entrega">Llega aunque no estés conectado</li>
           <li>Los rangos pagan solo la diferencia</li>
           <li><button class="sello-enlace" type="button" id="abrir-tipo">Sin cuenta premium también puedes comprar</button></li>
         </ul>
@@ -193,9 +193,77 @@
             <p id="aviso-texto">No pudimos cargar los packs.</p>
             <button class="btn btn--secondary" type="button" id="reintentar">Reintentar</button>
           </div>
+          <!-- Las guías de cada zona: qué es lo que se vende y lo que cuesta dentro del juego.
+               Los precios en ArceusCoin son los de la tienda del PokePad: si cambian allí, cambian aquí. -->
+          <aside class="guia" data-guia="manzanas" aria-labelledby="guia-manzanas-h" hidden>
+            <h2 class="guia__titulo" id="guia-manzanas-h">Cómo funcionan las manzanas</h2>
+            <p>Haz clic derecho sobre tu Pokémon con la manzana. Salen tres ruletas con auras de su rareza y tú eliges una: no es una caja a ciegas. El aura cambia cómo se ve, no da ventaja en combate.</p>
+            <p class="guia__pie-tabla">Dentro del juego, en la tienda del PokePad, cuestan:</p>
+            <ul class="guia__precios">
+              <li style="--rareza:#55AAFF"><span>Manzana Rara</span><strong>20 AC</strong></li>
+              <li style="--rareza:#C061FF"><span>Manzana Épica</span><strong>50 AC</strong></li>
+              <li style="--rareza:#FFAA00"><span>Manzana Legendaria</span><strong>125 AC</strong></li>
+              <li style="--rareza:#BFF4FF"><span>Manzana Trascendente</span><strong>275 AC</strong></li>
+              <li style="--rareza:#FF4FA0"><span>Manzana Mítica</span><strong>Solo en eventos</strong></li>
+            </ul>
+          <p class="guia__entrega">Llega cuando entres al juego, en el servidor donde estés jugando. Legacy y Glitch tienen inventarios separados.</p>
+          </aside>
+          <aside class="guia" data-guia="dominios" aria-labelledby="guia-dominios-h" hidden>
+            <h2 class="guia__titulo" id="guia-dominios-h">Cómo funcionan los Sellos de Dominio</h2>
+            <p>Haz clic derecho sobre tu Pokémon con el sello y le pone ese dominio exacto, sin ruletas. Hay un sello por cada uno de los 30 dominios. Es lo más alto que hay: en la naturaleza sale una vez entre 999 millones.</p>
+            <p class="guia__pie-tabla">Dentro del juego, en la tienda del PokePad, cuesta:</p>
+            <ul class="guia__precios">
+              <li style="--rareza:#E040FF"><span>Sello de Dominio, el que elijas</span><strong>600 AC</strong></li>
+            </ul>
+            <p class="guia__pie-tabla">Los 30 dominios:</p>
+            <ul class="guia__dominios">
+              <li>Neon Dominion</li>
+              <li>Abyss Gaze</li>
+              <li>Solaris Sanctum</li>
+              <li>Nocturne Throne</li>
+              <li>Infinitum</li>
+              <li>Leviathan Deep</li>
+              <li>Inferno Crown</li>
+              <li>Glacial Throne</li>
+              <li>Storm Sovereign</li>
+              <li>Eternal Bloom</li>
+              <li>Clockwork Eternity</li>
+              <li>Prism Vault</li>
+              <li>Scarlet Court</li>
+              <li>Astral Orrery</li>
+              <li>Primeval Wild</li>
+              <li>Desert Mirage</li>
+              <li>Cyber Core</li>
+              <li>Dream Nebula</li>
+              <li>Soul Graveyard</li>
+              <li>Dragon Lair</li>
+              <li>Event Horizon</li>
+              <li>Moonhowl Tundra</li>
+              <li>Grandmaster Board</li>
+              <li>Mirror Realm</li>
+              <li>Haunted Shrine</li>
+              <li>Starter Stadium</li>
+              <li>Dawn Mind</li>
+              <li>Knot Mind</li>
+              <li>Velocity Zone</li>
+              <li>Final Verdict</li>
+            </ul>
+          <p class="guia__entrega">Llega cuando entres al juego, en el servidor donde estés jugando. Legacy y Glitch tienen inventarios separados.</p>
+          </aside>
+          <aside class="guia" data-guia="arceuscoin" aria-labelledby="guia-arceuscoin-h" hidden>
+            <h2 class="guia__titulo" id="guia-arceuscoin-h">Qué te alcanza con cada pack</h2>
+            <p>Cada pack da justo para algo de la tienda del PokePad, así no te quedan monedas sueltas.</p>
+            <ul class="guia__precios">
+              <li style="--rareza:#C061FF"><span>Bolsa, 50 AC</span><strong>1 Manzana Épica o 2 Raras</strong></li>
+              <li style="--rareza:#FFAA00"><span>Saco, 125 AC</span><strong>1 Manzana Legendaria</strong></li>
+              <li style="--rareza:#BFF4FF"><span>Cofre, 275 AC</span><strong>1 Manzana Trascendente</strong></li>
+              <li style="--rareza:#E040FF"><span>Baúl, 600 AC</span><strong>1 Sello de Dominio</strong></li>
+              <li style="--rareza:#E040FF"><span>Tesoro, 1600 AC</span><strong>2 Sellos, 1 Trascendente y 1 Legendaria</strong></li>
+            </ul>
+          </aside>
           <ul class="packs" id="paquetes"></ul>
           <!-- Una zona del puesto que todavía no tiene categoría en el panel. -->
-          <p class="cargando" id="aviso-vacio" hidden>Aquí todavía no hay nada a la venta. Vuelve al puesto y mira en otra parte.</p>
+          <p class="cargando" id="aviso-vacio" hidden>Todavía no hay packs de esta zona a la venta en la web. Vuelve al puesto y mira en otra parte.</p>
 
         </div>
 

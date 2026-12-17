@@ -1,4 +1,4 @@
-import { CONFIG } from './config.js';
+import { CONFIG, llano } from './config.js';
 import { crearApi, ErrorTebex } from './api.js';
 import { crearCesta, crearAlmacen } from './cesta.js';
 import { limpiarHtml } from './limpiar.js';
@@ -103,6 +103,38 @@ function pintarFamilias() {
   }
 }
 
+// La guía que acompaña a cada zona, por el nombre de la categoría o de la zona del puesto.
+function claveGuia(nombre) {
+  const n = llano(nombre);
+  if (n.includes('manzana')) return 'manzanas';
+  if (n.includes('dominio') || n.includes('sello')) return 'dominios';
+  if (n.includes('arceus') || n.includes('coin')) return 'arceuscoin';
+  return null;
+}
+
+// Enseña la guía de esa zona y esconde las demás. Las manzanas y los sellos se entregan
+// dentro del juego, así que ahí no vale el "llega aunque no estés conectado".
+function mostrarGuia(clave) {
+  for (const g of document.querySelectorAll('[data-guia]')) g.hidden = g.dataset.guia !== clave;
+  const sello = $('sello-entrega');
+  if (sello) sello.hidden = clave === 'manzanas' || clave === 'dominios';
+}
+
+// La rareza de un pack por su nombre, con su color de la guía de precios.
+const RAREZAS = [
+  [/\btrascendentes?\b/, 'Trascendente', '#BFF4FF'],
+  [/\bmiticas?\b/, 'Mítica', '#FF4FA0'],
+  [/\blegendari[ao]s?\b/, 'Legendaria', '#FFAA00'],
+  [/\bepic[ao]s?\b/, 'Épica', '#C061FF'],
+  [/\b(sellos?|dominios?)\b/, 'Dominio', '#E040FF'],
+  [/\brar[ao]s?\b/, 'Rara', '#55AAFF'],
+];
+function rarezaDe(nombre) {
+  const n = llano(nombre);
+  const r = RAREZAS.find(([re]) => re.test(n));
+  return r ? { nombre: r[1], color: r[2] } : null;
+}
+
 // Una tarjeta por pack: el dibujo del artículo, el nombre, el precio en grande y lo que trae.
 function tarjeta(paquete) {
   const li = document.createElement('li');
@@ -128,6 +160,16 @@ function tarjeta(paquete) {
   }
   li.appendChild(marco);
 
+  const rareza = rarezaDe(paquete.name);
+  if (rareza) {
+    li.classList.add('pack--rareza');
+    li.style.setProperty('--rareza', rareza.color);
+    const chapa = document.createElement('p');
+    chapa.className = 'pack__rareza';
+    chapa.textContent = rareza.nombre;
+    li.appendChild(chapa);
+  }
+
   const titulo = document.createElement('h3');
   titulo.className = 't-card';
   titulo.textContent = paquete.name;
@@ -135,11 +177,24 @@ function tarjeta(paquete) {
 
   const precioEl = document.createElement('p');
   precioEl.className = 'pack__precio';
+  const final = Number(paquete.total_price ?? paquete.base_price);
   const cifra = document.createElement('strong');
   cifra.textContent = importe(paquete.total_price ?? paquete.base_price);
   const moneda = document.createElement('span');
   moneda.textContent = paquete.currency || 'USD';
   precioEl.append(cifra, ' ', moneda);
+  // En oferta, Tebex descuenta el importe de "discount": el precio normal va tachado al lado.
+  const rebaja = Number(paquete.discount);
+  if (Number.isFinite(final) && rebaja > 0) {
+    const antes = document.createElement('s');
+    antes.className = 'pack__antes';
+    antes.textContent = importe(final + rebaja);
+    const voz = document.createElement('span');
+    voz.className = 'solo-voz';
+    voz.textContent = 'Antes ';
+    precioEl.prepend(voz, antes, ' ');
+    li.classList.add('pack--oferta');
+  }
   li.appendChild(precioEl);
 
   const puntos = detalles(paquete.description);
@@ -203,6 +258,7 @@ function elegir(id, foco) {
   const d = $('categoria-descripcion');
   d.replaceChildren(limpiarHtml(cat.description || '', document));
   $('paquetes').replaceChildren(...(cat.packages || []).map(tarjeta));
+  mostrarGuia(claveGuia(cat.name));
   // Venías de una zona del puesto que todavía no tiene categoría: ya no toca el aviso.
   const vacio = document.getElementById('aviso-vacio');
   if (vacio) vacio.hidden = true;
@@ -781,7 +837,7 @@ async function pagar() {
 // ---------- arranque ----------
 
 function iniciar() {
-  puesto = crearPuesto({ alElegir: (id) => elegir(id, false) });
+  puesto = crearPuesto({ alElegir: (id) => elegir(id, false), alVacio: (zona) => mostrarGuia(claveGuia(zona)) });
   $('form-jugador').addEventListener('submit', confirmarNombre);
   $('abrir-jugador').addEventListener('click', abrirJugador);
   $('salir-jugador').addEventListener('click', salirJugador);

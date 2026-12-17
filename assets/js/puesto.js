@@ -9,7 +9,7 @@ import { llano } from './config.js';
 // Cada zona, con las palabras por las que reconoce a su categoría.
 const ZONAS = [
   { zona: 'manzanas', nombre: 'Manzanas', claves: ['manzana'] },
-  { zona: 'dominios', nombre: 'Dominios', claves: ['dominio', 'pergamino'] },
+  { zona: 'dominios', nombre: 'Dominios', claves: ['dominio', 'sello', 'pergamino'] },
   { zona: 'promociones', nombre: 'Promociones', claves: ['promo', 'oferta', 'descuento'] },
   { zona: 'rangos', nombre: 'Rangos', claves: ['rango'] },
   { zona: 'arceuscoin', nombre: 'Arceus Coin', claves: ['arceuscoin', 'arceus coin', 'arceus', 'moneda', 'coin'] },
@@ -48,7 +48,7 @@ function categoriaDe(claves, categorias) {
   return null;
 }
 
-export function crearPuesto({ alElegir }) {
+export function crearPuesto({ alElegir, alVacio = () => {} }) {
   const seccionPuesto = document.getElementById('puesto');
   const seccionTienda = document.getElementById('tienda');
   const volver = document.getElementById('volver-puesto');
@@ -158,6 +158,7 @@ export function crearPuesto({ alElegir }) {
         b.setAttribute('aria-current', 'false');
       }
       if (vacio) vacio.hidden = false;
+      alVacio(zona);
     }
     seccionPuesto.hidden = true;
     seccionTienda.hidden = false;

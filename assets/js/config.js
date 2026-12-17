@@ -58,7 +58,8 @@ export const CONFIG = Object.freeze({
 
   // El Pase Premium: el boleto de la tienda enseña "Season N". Si el nombre del paquete en Tebex
   // lleva la temporada ("Pase de Batalla Premium Season 2" o "Temporada 2"), manda esa; si no,
-  // sale este número. Al empezar una temporada nueva basta con cambiar uno de los dos.
+  // sale este número. El número va dibujado en assets/img/pase/boleto-sN.webp (hay del 1 al 5); para
+  // una temporada mayor hay que agregar su imagen, o sale el boleto sin número.
   pase: Object.freeze({ temporada: 1 }),
 
   // El orden en que se muestran las categorías, por palabra en el nombre que llega del panel,

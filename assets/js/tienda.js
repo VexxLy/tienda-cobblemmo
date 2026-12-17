@@ -181,7 +181,7 @@ function arteLocal(nombre, categoria = '') {
   if (/\bpase\b/.test(todo)) {
     const t = n.match(/\b(?:season|temporada)\s*(\d+)/);
     const temporada = t ? Number(t[1]) : CONFIG.pase.temporada;
-    return { src: 'assets/img/pase/boleto.webp', clase: 'arte--pase', temporada };
+    return { src: `assets/img/pase/boleto-s${temporada}.webp`, respaldo: 'assets/img/pase/boleto.webp', clase: 'arte--pase' };
   }
   if (/arceus ?coins?|\bac\b/.test(todo)) {
     const p = PACKS_AC.find(([clave]) => new RegExp(`\\b${clave}\\b`).test(n));
@@ -200,23 +200,17 @@ function arteLocal(nombre, categoria = '') {
   return null;
 }
 
-// Pone el dibujo propio en el marco. El boleto del Pase lleva encima su temporada en texto, así
-// el número no queda fijo en la imagen. En las tarjetas chicas no cabe y se omite.
-function pintarArte(marco, local, alt, conTemporada) {
+// Pone el dibujo propio en el marco. El boleto del Pase trae la temporada dibujada en la imagen
+// (boleto-sN.webp); si esa temporada todavía no tiene su imagen, sale el boleto sin número.
+function pintarArte(marco, local, alt) {
   marco.classList.add(local.clase);
   const img = document.createElement('img');
   img.src = local.src;
+  if (local.respaldo) img.addEventListener('error', () => { img.src = local.respaldo; }, { once: true });
   img.alt = alt;
   img.loading = 'lazy';
   img.decoding = 'async';
-  if (!(conTemporada && local.temporada)) { marco.appendChild(img); return; }
-  const boleto = document.createElement('div');
-  boleto.className = 'boleto';
-  const placa = document.createElement('span');
-  placa.className = 'boleto__temporada';
-  placa.textContent = `Season ${local.temporada}`;
-  boleto.append(img, placa);
-  marco.appendChild(boleto);
+  marco.appendChild(img);
 }
 
 // Una tarjeta por pack: el dibujo del artículo, el nombre, el precio en grande y lo que trae.
@@ -239,7 +233,7 @@ function tarjeta(paquete, categoria = '') {
     arte.decoding = 'async';
     marco.appendChild(arte);
   } else if (local) {
-    pintarArte(marco, local, paquete.name, true);
+    pintarArte(marco, local, paquete.name);
   } else {
     // Sin imagen en Tebex, el marco queda en blanco y dice qué va dentro.
     marco.dataset.hueco = 'Aquí producto';
@@ -395,7 +389,7 @@ function recomendados() {
       img.src = propia; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
       marco.appendChild(img);
     } else if (local) {
-      pintarArte(marco, local, '', false);
+      pintarArte(marco, local, '');
     } else {
       marco.dataset.hueco = 'Aquí producto';
       marco.setAttribute('aria-hidden', 'true');

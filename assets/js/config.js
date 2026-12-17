@@ -56,6 +56,11 @@ export const CONFIG = Object.freeze({
 
   maxCantidad: 10,
 
+  // El Pase Premium: el boleto de la tienda enseña "Season N". Si el nombre del paquete en Tebex
+  // lleva la temporada ("Pase de Batalla Premium Season 2" o "Temporada 2"), manda esa; si no,
+  // sale este número. Al empezar una temporada nueva basta con cambiar uno de los dos.
+  pase: Object.freeze({ temporada: 1 }),
+
   // El orden en que se muestran las categorías, por palabra en el nombre que llega del panel,
   // no por id: así una categoría nueva sale sola y en su sitio.
   orden: Object.freeze(['kit', 'llave', 'manzana', 'dominio', 'sello', 'arceuscoin', 'moneda', 'rango', 'pase', 'bendicion']),

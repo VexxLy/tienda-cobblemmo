@@ -137,8 +137,64 @@ function rarezaDe(nombre) {
   return r ? { nombre: r[1], color: r[2] } : null;
 }
 
+// El dibujo propio de los rangos y las bendiciones, el mismo del juego: cada rango de pago lleva
+// la placa de su prefix (la que sale junto al nombre del jugador), con la de su modo, y cada
+// bendición su Pokémon. Se busca por el nombre del paquete y de su categoría: los paquetes de
+// Glitch se llaman igual que los de Legacy y el modo lo dice la categoría ("Rangos Glitch").
+// Si Tebex trae imagen, manda la de Tebex. Las placas son las de insignias.json del servidor.
+const PLACAS_RANGO = [
+  // [rango, placa en Legacy, placa en Glitch]
+  ['leyenda', 'darkrai', 'zygarde'],
+  ['campeon', 'cresselia', 'ho_oh'],
+  ['alto mando', 'shaymin_cielo', 'lugia'],
+  ['lider', 'magearna', 'latios'],
+  ['ranger', 'keldeo', 'latias'],
+  ['investigador', 'moltres', 'regice'],
+  ['criador', 'zapdos', 'registeel'],
+  ['entrenador', 'articuno', 'regirock'],
+];
+const BENDICIONES = ['cresselia', 'celebi', 'arceus'];
+function arteLocal(nombre, categoria = '') {
+  const n = llano(nombre).replace(/[-_]/g, ' ');
+  const todo = `${n} ${llano(categoria)}`;
+  if (todo.includes('bendicion')) {
+    const b = BENDICIONES.find((x) => new RegExp(`\\b${x}\\b`).test(n));
+    if (b) return { src: `assets/img/bendiciones/${b}.png`, clase: 'arte--bendicion' };
+  }
+  if (todo.includes('rango')) {
+    const r = PLACAS_RANGO.find(([clave]) => new RegExp(`\\b${clave}\\b`).test(n));
+    const glitch = /\bglitch\b/.test(todo);
+    if (r) return { src: `assets/img/placas/${glitch ? r[2] : r[1]}.png`, clase: 'arte--placa' };
+  }
+  if (/\bpase\b/.test(todo)) {
+    const t = n.match(/\b(?:season|temporada)\s*(\d+)/);
+    const temporada = t ? Number(t[1]) : CONFIG.pase.temporada;
+    return { src: 'assets/img/pase/boleto.webp', clase: 'arte--pase', temporada };
+  }
+  return null;
+}
+
+// Pone el dibujo propio en el marco. El boleto del Pase lleva encima su temporada en texto, así
+// el número no queda fijo en la imagen. En las tarjetas chicas no cabe y se omite.
+function pintarArte(marco, local, alt, conTemporada) {
+  marco.classList.add(local.clase);
+  const img = document.createElement('img');
+  img.src = local.src;
+  img.alt = alt;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  if (!(conTemporada && local.temporada)) { marco.appendChild(img); return; }
+  const boleto = document.createElement('div');
+  boleto.className = 'boleto';
+  const placa = document.createElement('span');
+  placa.className = 'boleto__temporada';
+  placa.textContent = `Season ${local.temporada}`;
+  boleto.append(img, placa);
+  marco.appendChild(boleto);
+}
+
 // Una tarjeta por pack: el dibujo del artículo, el nombre, el precio en grande y lo que trae.
-function tarjeta(paquete) {
+function tarjeta(paquete, categoria = '') {
   const li = document.createElement('li');
   li.className = 'pack card m-nolift';
 
@@ -147,6 +203,7 @@ function tarjeta(paquete) {
   const marco = document.createElement('div');
   marco.className = 'arte';
   const propia = typeof paquete.image === 'string' && /^https:\/\//.test(paquete.image) ? paquete.image : null;
+  const local = propia ? null : arteLocal(paquete.name, categoria);
   if (propia) {
     marco.classList.add('arte--propia');
     const arte = document.createElement('img');
@@ -155,6 +212,8 @@ function tarjeta(paquete) {
     arte.loading = 'lazy';
     arte.decoding = 'async';
     marco.appendChild(arte);
+  } else if (local) {
+    pintarArte(marco, local, paquete.name, true);
   } else {
     // Sin imagen en Tebex, el marco queda en blanco y dice qué va dentro.
     marco.dataset.hueco = 'Aquí producto';
@@ -259,7 +318,7 @@ function elegir(id, foco) {
   }
   const d = $('categoria-descripcion');
   d.replaceChildren(limpiarHtml(cat.description || '', document));
-  $('paquetes').replaceChildren(...(cat.packages || []).map(tarjeta));
+  $('paquetes').replaceChildren(...(cat.packages || []).map((p) => tarjeta(p, cat.name)));
   mostrarGuia(claveGuia(cat.name));
   // Venías de una zona del puesto que todavía no tiene categoría: ya no toca el aviso.
   const vacio = document.getElementById('aviso-vacio');
@@ -303,11 +362,14 @@ function recomendados() {
     const marco = document.createElement('div');
     marco.className = 'arte arte--chico';
     const propia = typeof p.image === 'string' && /^https:\/\//.test(p.image) ? p.image : null;
+    const local = propia ? null : arteLocal(p.name, categoria);
     if (propia) {
       marco.classList.add('arte--propia');
       const img = document.createElement('img');
       img.src = propia; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
       marco.appendChild(img);
+    } else if (local) {
+      pintarArte(marco, local, '', false);
     } else {
       marco.dataset.hueco = 'Aquí producto';
       marco.setAttribute('aria-hidden', 'true');

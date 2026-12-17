@@ -42,7 +42,7 @@ export const CONFIG = Object.freeze({
       nombre: 'Glitch',
       estado: 'pronto',
       linea: 'Servidor hardcore. Superarlo da objetos exclusivos para Legacy.',
-      puntos: ['Modo hardcore', 'Objetos exclusivos que llegan a Legacy', 'Rangos y ArceusCoins compartidos con Legacy'],
+      puntos: ['Modo hardcore', 'Objetos exclusivos que llegan a Legacy', 'ArceusCoins compartidas con Legacy; los rangos son de cada modo'],
     },
   ]),
 

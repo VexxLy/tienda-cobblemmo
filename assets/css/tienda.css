@@ -726,20 +726,5 @@ input, button, select, textarea { caret-color: var(--p-accent); }
 .arte--pack > img { height: 86%; image-rendering: auto; }
 .arte--objeto > img { height: 60%; image-rendering: pixelated; }
 
-/* El boleto del Pase Premium: la imagen va sin número y la temporada se escribe encima, en la
-   placa morada. Las medidas van en % del boleto (es cuadrado) y la letra en cqw, así el texto
-   cae en la placa a cualquier tamaño. El giro es el mismo que el del boleto. */
+/* El boleto del Pase Premium: la temporada viene dibujada en la imagen (boleto-sN.webp). */
 .arte--pase > img { image-rendering: auto; }
-.boleto { position: relative; height: 100%; aspect-ratio: 1; max-width: 100%; container-type: size; }
-.boleto > img { width: 100%; height: 100%; object-fit: contain; image-rendering: auto; display: block; }
-.boleto__temporada {
-  position: absolute; left: 41.4%; top: 60%;
-  transform: translate(-50%, -50%) rotate(12deg);
-  font: 400 9.5cqw/1 Silkscreen, monospace;
-  letter-spacing: -0.12em; text-transform: uppercase; white-space: nowrap;
-  -webkit-font-smoothing: none; font-smooth: never;
-  color: #FFE078;
-  text-shadow:
-    0 0.45cqw 0 #3C1450, 0 -0.45cqw 0 #3C1450, 0.45cqw 0 0 #3C1450, -0.45cqw 0 0 #3C1450,
-    0.45cqw 0.45cqw 0 #3C1450, -0.45cqw 0.45cqw 0 #3C1450, 0.45cqw -0.45cqw 0 #3C1450, -0.45cqw -0.45cqw 0 #3C1450;
-}

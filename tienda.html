@@ -84,7 +84,18 @@
   <section class="puesto" id="puesto" aria-labelledby="puesto-h">
     <h1 class="puesto__titulo" id="puesto-h">El puesto</h1>
 
-    <div class="escenario" id="escenario">
+    <!-- Cada modo tiene su tienda: la de Legacy, de día, y el Bazar Nocturno de Glitch.
+         Los rangos son de cada modo, así que el de la tienda que miras es el que compras. -->
+    <div class="modos-puesto" role="group" aria-label="Elige el modo de la tienda">
+      <button class="modos-puesto__boton" type="button" data-ir-modo="legacy" aria-pressed="true">
+        <span class="modos-puesto__modo">Legacy</span><span class="modos-puesto__sitio">La tienda</span>
+      </button>
+      <button class="modos-puesto__boton" type="button" data-ir-modo="glitch" aria-pressed="false">
+        <span class="modos-puesto__modo">Glitch</span><span class="modos-puesto__sitio">Bazar Nocturno</span>
+      </button>
+    </div>
+
+    <div class="escenario" id="escenario" data-modo="legacy">
 
       <!-- Apaisado: la sala a lo ancho, el estante a un lado y el tablón al otro. -->
       <div class="capa capa--ancha" data-capa data-ancho="1672" data-alto="941" data-banda="0.16,0.81">
@@ -160,6 +171,98 @@
           <button class="zona" type="button" data-zona="arceuscoin" aria-label="Arceus Coin"
                   style="left:13.80%; top:62.76%; width:71.89%; height:20.59%">
             <img class="zona__luz" src="assets/img/puesto/cartel-arceuscoin.png" alt="" width="422" height="146" aria-hidden="true">
+          </button>
+        </div>
+      </div>
+
+      <p class="puesto__pie">Elige en qué quieres mirar</p>
+    </div>
+
+    <!-- El Bazar Nocturno, la tienda de Glitch. Las mismas cosas y dos más: lo que revive
+         y lo que protege, que en Glitch vienen con los rangos altos. -->
+    <div class="escenario escenario--noche" data-modo="glitch" hidden>
+      <div class="capa capa--ancha" data-capa data-ancho="1672" data-alto="941" data-banda="0.07,0.91">
+        <img class="escenario__sala" src="assets/img/bazar/sala.webp" alt="Un bazar de noche, con farolillos y una luna sobre los cerezos" width="1672" height="941" loading="lazy">
+
+        <div class="mueble mueble--estante">
+          <img src="assets/img/bazar/estante.webp" alt="" width="544" height="996" loading="lazy">
+          <button class="zona zona--mueble" type="button" data-zona="manzanas" aria-label="Manzanas"
+                  style="left:7.90%; top:8.23%; width:84.01%; height:47.19%">
+            <img class="zona__luz" src="assets/img/bazar/zona-manzanas.webp" alt="" width="457" height="470" aria-hidden="true" loading="lazy">
+          </button>
+          <button class="zona zona--mueble" type="button" data-zona="dominios" aria-label="Dominios"
+                  style="left:7.90%; top:55.22%; width:84.01%; height:32.23%">
+            <img class="zona__luz" src="assets/img/bazar/zona-dominios.webp" alt="" width="457" height="321" aria-hidden="true" loading="lazy">
+          </button>
+        </div>
+
+        <div class="mueble mueble--letreros">
+          <img src="assets/img/bazar/letreros.webp" alt="" width="488" height="721" loading="lazy">
+          <button class="zona" type="button" data-zona="promociones" aria-label="Promociones"
+                  style="left:2.05%; top:9.71%; width:95.90%; height:13.73%">
+            <img class="zona__luz" src="assets/img/bazar/cartel-promociones.png" alt="" width="468" height="99" aria-hidden="true" loading="lazy">
+          </button>
+          <button class="zona" type="button" data-zona="rangos" aria-label="Rangos"
+                  style="left:2.05%; top:28.16%; width:95.90%; height:13.73%">
+            <img class="zona__luz" src="assets/img/bazar/cartel-rangos.png" alt="" width="468" height="99" aria-hidden="true" loading="lazy">
+          </button>
+          <button class="zona" type="button" data-zona="arceuscoin" aria-label="Arceus Coin"
+                  style="left:2.05%; top:46.60%; width:95.90%; height:13.73%">
+            <img class="zona__luz" src="assets/img/bazar/cartel-arceuscoin.png" alt="" width="468" height="99" aria-hidden="true" loading="lazy">
+          </button>
+          <button class="zona" type="button" data-zona="revivir" aria-label="Revivir"
+                  style="left:2.05%; top:65.05%; width:95.90%; height:13.73%">
+            <img class="zona__luz" src="assets/img/bazar/cartel-revivir.png" alt="" width="468" height="99" aria-hidden="true" loading="lazy">
+          </button>
+          <button class="zona" type="button" data-zona="protecciones" aria-label="Protecciones"
+                  style="left:2.05%; top:83.50%; width:95.90%; height:13.73%">
+            <img class="zona__luz" src="assets/img/bazar/cartel-protecciones.png" alt="" width="468" height="99" aria-hidden="true" loading="lazy">
+          </button>
+        </div>
+
+        <img class="vendedor" src="assets/img/bazar/vendedor.webp" alt="El mercader del bazar lanza una moneda al aire desde detrás del mostrador" width="360" height="474" loading="lazy">
+        <img class="mostrador" src="assets/img/bazar/mostrador.webp" alt="" width="989" height="474" loading="lazy">
+      </div>
+
+      <div class="capa capa--alta" data-capa data-ancho="1080" data-alto="1920" data-banda="0.15,0.95">
+        <img class="escenario__sala" src="assets/img/bazar/sala-movil.webp" alt="Un bazar de noche, con farolillos y una luna sobre los cerezos" width="1080" height="1920" loading="lazy">
+
+        <img class="vendedor" src="assets/img/bazar/vendedor.webp" alt="El mercader del bazar lanza una moneda al aire desde detrás del mostrador" width="360" height="474" loading="lazy">
+        <img class="mostrador" src="assets/img/bazar/mostrador.webp" alt="" width="989" height="474" loading="lazy">
+
+        <div class="mueble mueble--estante">
+          <img src="assets/img/bazar/estante.webp" alt="" width="544" height="996" loading="lazy">
+          <button class="zona zona--mueble" type="button" data-zona="manzanas" aria-label="Manzanas"
+                  style="left:7.90%; top:8.23%; width:84.01%; height:47.19%">
+            <img class="zona__luz" src="assets/img/bazar/zona-manzanas.webp" alt="" width="457" height="470" aria-hidden="true" loading="lazy">
+          </button>
+          <button class="zona zona--mueble" type="button" data-zona="dominios" aria-label="Dominios"
+                  style="left:7.90%; top:55.22%; width:84.01%; height:32.23%">
+            <img class="zona__luz" src="assets/img/bazar/zona-dominios.webp" alt="" width="457" height="321" aria-hidden="true" loading="lazy">
+          </button>
+        </div>
+
+        <div class="mueble mueble--letreros">
+          <img src="assets/img/bazar/letreros.webp" alt="" width="488" height="721" loading="lazy">
+          <button class="zona" type="button" data-zona="promociones" aria-label="Promociones"
+                  style="left:2.05%; top:9.71%; width:95.90%; height:13.73%">
+            <img class="zona__luz" src="assets/img/bazar/cartel-promociones.png" alt="" width="468" height="99" aria-hidden="true" loading="lazy">
+          </button>
+          <button class="zona" type="button" data-zona="rangos" aria-label="Rangos"
+                  style="left:2.05%; top:28.16%; width:95.90%; height:13.73%">
+            <img class="zona__luz" src="assets/img/bazar/cartel-rangos.png" alt="" width="468" height="99" aria-hidden="true" loading="lazy">
+          </button>
+          <button class="zona" type="button" data-zona="arceuscoin" aria-label="Arceus Coin"
+                  style="left:2.05%; top:46.60%; width:95.90%; height:13.73%">
+            <img class="zona__luz" src="assets/img/bazar/cartel-arceuscoin.png" alt="" width="468" height="99" aria-hidden="true" loading="lazy">
+          </button>
+          <button class="zona" type="button" data-zona="revivir" aria-label="Revivir"
+                  style="left:2.05%; top:65.05%; width:95.90%; height:13.73%">
+            <img class="zona__luz" src="assets/img/bazar/cartel-revivir.png" alt="" width="468" height="99" aria-hidden="true" loading="lazy">
+          </button>
+          <button class="zona" type="button" data-zona="protecciones" aria-label="Protecciones"
+                  style="left:2.05%; top:83.50%; width:95.90%; height:13.73%">
+            <img class="zona__luz" src="assets/img/bazar/cartel-protecciones.png" alt="" width="468" height="99" aria-hidden="true" loading="lazy">
           </button>
         </div>
       </div>
@@ -258,6 +361,21 @@
             <p>Al comprarlo te llegan una sola vez sus objetos de compra inicial. Líder, Alto Mando, Campeón y Leyenda traen además 75, 150, 300 y 600 ArceusCoins.</p>
             <p>En Glitch, Alto Mando, Campeón y Leyenda traen también Plumas de revivir y Cenizas (1 y 2, 2 y 4, 3 y 6) y un Huevo de protección x100.</p>
             <p class="guia__entrega">Llega cuando entres a un servidor de ese modo. Si ya tenías un rango menor en ese modo, de la compra inicial te llega solo lo que falta.</p>
+          </aside>
+          <aside class="guia" data-guia="revivir" aria-labelledby="guia-revivir-h" hidden>
+            <h2 class="guia__titulo" id="guia-revivir-h">Plumas de revivir y Cenizas</h2>
+            <p>En Glitch no se venden sueltas: vienen con los rangos altos de Glitch, una sola vez al comprarlos.</p>
+            <ul class="guia__precios">
+              <li style="--rareza:#FFAA00"><span>Alto Mando</span><strong>1 Pluma y 2 Cenizas</strong></li>
+              <li style="--rareza:#FFAA00"><span>Campeón</span><strong>2 Plumas y 4 Cenizas</strong></li>
+              <li style="--rareza:#FFAA00"><span>Leyenda</span><strong>3 Plumas y 6 Cenizas</strong></li>
+            </ul>
+            <p class="guia__entrega">Debajo tienes los rangos de Glitch. Llegan cuando entres a un servidor de Glitch.</p>
+          </aside>
+          <aside class="guia" data-guia="protecciones" aria-labelledby="guia-protecciones-h" hidden>
+            <h2 class="guia__titulo" id="guia-protecciones-h">Huevo de protección x100</h2>
+            <p>Protege tu terreno en Glitch. No se vende suelto: viene con los rangos Alto Mando, Campeón y Leyenda de Glitch, una sola vez al comprarlos.</p>
+            <p class="guia__entrega">Debajo tienes los rangos de Glitch. Llegan cuando entres a un servidor de Glitch.</p>
           </aside>
           <aside class="guia" data-guia="arceuscoin" aria-labelledby="guia-arceuscoin-h" hidden>
             <h2 class="guia__titulo" id="guia-arceuscoin-h">Qué te alcanza con cada pack</h2>

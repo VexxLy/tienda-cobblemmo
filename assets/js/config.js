@@ -58,7 +58,7 @@ export const CONFIG = Object.freeze({
 
   // El orden en que se muestran las categorías, por palabra en el nombre que llega del panel,
   // no por id: así una categoría nueva sale sola y en su sitio.
-  orden: Object.freeze(['kit', 'llave', 'manzana', 'arceuscoin', 'moneda', 'rango', 'pase', 'bendicion']),
+  orden: Object.freeze(['kit', 'llave', 'manzana', 'dominio', 'sello', 'arceuscoin', 'moneda', 'rango', 'pase', 'bendicion']),
 });
 
 // "Bendición de Arceus" -> "bendicion de arceus": para buscar sin depender de tildes ni mayúsculas.

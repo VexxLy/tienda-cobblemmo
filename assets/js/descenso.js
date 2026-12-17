@@ -494,7 +494,7 @@ function arrancar() {
       const h = caja.clientHeight;
       const razon = (Number(capa.dataset.ancho) || 1672) / (Number(capa.dataset.alto) || 941);
       // Punto de la imagen que no se quiere perder nunca.
-      const foco = Number(capa.dataset.foco) || 0.5;
+      const foco = Number((w < 768 && capa.dataset.focoMovil) || capa.dataset.foco) || 0.5;
       let cw = w;
       let ch = w / razon;
       if (ch < h) {
@@ -512,6 +512,7 @@ function arrancar() {
       // De qué altura se recorta lo que sobra: 1 apoya el suelo abajo, 0.5 corta igual arriba y abajo.
       const focoY = capa.dataset.focoY ? Number(capa.dataset.focoY) : 1;
       const sobra = h - ch;
+      capa.classList.toggle('capa--sobra', sobra > 1);
       capa.style.top = Math.floor(sobra < 0 ? sobra * focoY : sobra) + 'px';
       capa.style.width = Math.ceil(cw) + 1 + 'px';
       capa.style.height = Math.ceil(ch) + 1 + 'px';
@@ -524,8 +525,6 @@ function arrancar() {
   const letras = partirTitulo();
   const revelar = prepararRevelado();
   const heroe = document.querySelector('.escena');
-  const heroeTexto = document.querySelector('.heroe__texto');
-  const heroeArte = heroe && heroe.querySelector('.escena__arte');
   // El glitch solo trabaja cuando su escena esta a la vista; si no, gasta de balde.
   const distorsion = document.querySelector('.escena--distorsion');
   let distorsionVisible = null;
@@ -533,18 +532,79 @@ function arrancar() {
   // estar encendidos mientras estas tres pantallas mas arriba.
   const noche = document.querySelector('.escena--noche');
   let nocheVisible = null;
+  // Y Latios y Latias solo vuelan mientras su escena asoma.
+  const dia = document.querySelector('.escena--dia');
+  let diaVisible = null;
 
   // Asoma por la pantalla si alguna parte suya cae dentro de lo que se ve.
   function aLaVista(sec) {
+    if (cruce && cruce.b === sec) return true;
     return actual + window.innerHeight > sec.offsetTop && actual < sec.offsetTop + sec.offsetHeight;
   }
-  // El viaje de una escena a otra: un deslizamiento con su curva, no un tirón.
+
+  // El viaje de una escena a otra. No se desliza la tira entera, que dejaba ver la
+  // costura entre dos dibujos: la escena nueva aparece encima de la que se va, fundiéndose
+  // mientras se asienta, y la de atrás se acerca un poco. Al terminar, la tira salta a la
+  // escena nueva, que ya estaba en ese mismo sitio, así que el salto no se ve.
+  const escenas = [...rail.children].filter((el) => el.matches('section'));
+  const CRUCE_MS = 950;
+  const CRUCE_CURVA = 'cubic-bezier(.65, 0, .35, 1)';
   let tween = null;
+  let cruce = null;
+  function escenaEn(y) {
+    let e = null;
+    for (const sec of escenas) if (sec.offsetTop <= y + 1) e = sec;
+    return e;
+  }
+  function terminarCruce() {
+    if (!cruce) return;
+    const c = cruce;
+    cruce = null;
+    c.anims.forEach((an) => an.cancel());
+    for (const el of [c.a, c.b]) { el.style.transform = ''; el.style.zIndex = ''; }
+    actual = c.y;
+  }
   function mover(y, suave) {
-    if (suave && !quieto) tween = { de: actual, a: y, t0: performance.now(), dur: 1050 };
-    else { tween = null; actual = y; }
+    terminarCruce();
+    tween = null;
+    if (!suave || quieto) { actual = y; return; }
+    const a = escenaEn(actual);
+    const b = escenaEn(y);
+    // Un reajuste dentro de la misma escena se desliza, como antes.
+    if (!a || !b || a === b) { tween = { de: actual, a: y, t0: performance.now(), dur: 700 }; return; }
+    const encima = actual - b.offsetTop;
+    const dir = y > actual ? 1 : -1;
+    b.style.zIndex = '2';
+    a.style.zIndex = '1';
+    b.style.transform = `translate3d(0, ${encima}px, 0)`;
+    const anims = [
+      b.animate([
+        { opacity: 0, transform: `translate3d(0, ${encima + dir * 48}px, 0) scale(1.06)` },
+        { opacity: 1, transform: `translate3d(0, ${encima}px, 0) scale(1)` },
+      ], { duration: CRUCE_MS, easing: CRUCE_CURVA }),
+      a.animate([
+        { transform: 'scale(1)' },
+        { transform: `translate3d(0, ${-dir * 24}px, 0) scale(1.05)` },
+      ], { duration: CRUCE_MS, easing: CRUCE_CURVA }),
+      // El texto de la escena que se va se apaga antes, para que no asome a traves de la nueva.
+      ...[...a.querySelectorAll('.copia, .portada, .pausa, .pie-escena')].map((t) => t.animate(
+        [{ opacity: 1 }, { opacity: 0 }],
+        { duration: CRUCE_MS * .45, easing: 'ease-out', fill: 'forwards' })),
+    ];
+    cruce = { a, b, y, anims };
+    anims[0].finished.then(() => { if (cruce && cruce.anims === anims) terminarCruce(); }).catch(() => {});
+  }
+  // Las escenas vecinas cargan su dibujo antes de hacer falta: con el fundido aparecen de
+  // golpe en pantalla, y una imagen a medio bajar se veria vacia.
+  function precargar(i) {
+    for (const k of [i - 1, i + 1]) {
+      const sec = escenas[k];
+      if (!sec) continue;
+      for (const img of sec.querySelectorAll('img[loading="lazy"]')) img.loading = 'eager';
+    }
   }
   const viaje = prepararViaje(rail, mover, (sec, i) => {
+    precargar(i);
     revelar(sec, 420);
     if (i === 0) entrada(letras);
   });
@@ -569,6 +629,7 @@ function arrancar() {
 
     const destino = window.scrollY;
     if (quieto) actual = destino;
+    else if (cruce) { /* la tira se queda quieta mientras la escena nueva se funde encima */ }
     else if (tween) {
       const p = Math.min((ahora - tween.t0) / tween.dur, 1);
       const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
@@ -580,13 +641,8 @@ function arrancar() {
     }
     rail.style.transform = `translate3d(0, ${-actual}px, 0)`;
 
-    // El héroe se queda un poco atrás y su título se abre al bajar.
-    if (heroeArte && !quieto) heroeArte.style.transform = `translate3d(0, ${actual * .3}px, 0)`;
-    if (heroeTexto && !quieto) {
-      heroeTexto.style.transform = `translateX(-50%) translateY(${actual * .5}px)`;
-      const p = Math.max(0, Math.min(actual / Math.max(alturaEscena, 1), 1));
-      heroeTexto.style.setProperty('--lsx', (p * .14).toFixed(4) + 'em');
-    }
+    // (El fondo de la portada ya no se queda atrás al bajar: con el fundido entre escenas
+    // no hay deslizamiento, y al volver arriba el video aparecía corrido y luego saltaba.)
 
     // Cada escena con efectos trabaja solo mientras asoma por la pantalla.
     if (distorsion) {
@@ -594,6 +650,13 @@ function arrancar() {
       if (verse !== distorsionVisible) {
         distorsionVisible = verse;
         distorsion.classList.toggle('distorsion--activa', verse);
+      }
+    }
+    if (dia) {
+      const verse = aLaVista(dia);
+      if (verse !== diaVisible) {
+        diaVisible = verse;
+        dia.classList.toggle('dia--activa', verse);
       }
     }
     if (noche) {
@@ -670,8 +733,19 @@ function prepararViaje(rail, mover, alLlegar) {
     return Math.max(0, Math.min(escenas[i].offsetTop, tope));
   }
 
+  // Un cambio a la vez. Si llega otro mientras una escena todavía se está fundiendo
+  // (un clic rápido en las flechas o en los puntos), espera a que termine en vez de
+  // cortarla a medias, que era lo que hacía saltar la imagen.
+  let pendiente = null;
   function ir(i, suave = true) {
     i = Math.max(0, Math.min(i, ULTIMA));
+    const ahora = performance.now();
+    if (suave && ahora < bloqueo) {
+      if (pendiente) clearTimeout(pendiente.t);
+      pendiente = { i, t: setTimeout(() => { const p = pendiente; pendiente = null; if (p) ir(p.i); }, bloqueo - ahora + 20) };
+      return;
+    }
+    if (pendiente) { clearTimeout(pendiente.t); pendiente = null; }
     const cambia = i !== destino;
     destino = i;
     esperado = alto(i);
@@ -680,7 +754,8 @@ function prepararViaje(rail, mover, alLlegar) {
     bloqueo = performance.now() + (suave ? 1000 : 0);
     if (cambia || !suave) alLlegar(escenas[i], i);
   }
-  const saltar = (dir) => { if (destino + dir >= 0 && destino + dir <= ULTIMA) ir(destino + dir); };
+  // Con un cambio en espera, el siguiente salto cuenta desde ese, no desde el que se ve.
+  const saltar = (dir) => { const base = pendiente ? pendiente.i : destino; if (base + dir >= 0 && base + dir <= ULTIMA) ir(base + dir); };
 
   function irA(id) {
     const i = escenas.findIndex((sec) => sec.id === id);

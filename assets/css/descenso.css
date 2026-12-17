@@ -50,7 +50,7 @@ body {
 #rail { position: fixed; top: 0; left: 0; width: 100%; will-change: transform; }
 
 /* El cielo de la propia imagen, por si en pantallas muy altas sobra sitio arriba. */
-.escena { position: relative; height: max(var(--alto), 100svh); overflow: clip; background: linear-gradient(#3f7fe0, #5f9bfa); }
+.escena { position: relative; isolation: isolate; height: max(var(--alto), 100svh); overflow: clip; background: linear-gradient(#3f7fe0, #5f9bfa); }
 .escena__arte { position: absolute; inset: 0; width: 100%; height: 100%; }
 .escena__fondo {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -198,7 +198,11 @@ canvas.agua {
   content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 90px; z-index: 1;
   background: linear-gradient(rgb(95, 155, 250), rgba(95, 155, 250, 0));
   pointer-events: none;
+  display: none;
 }
+/* Solo cuando de verdad sobra cielo: si no, era una franja azul que brillaba arriba
+   al pasar de la portada a la escena. */
+.capa.capa--sobra::before { display: block; }
 
 /* El pasto y las flores, sembrados por todo el campo. */
 .suelo { position: absolute; inset: 0; pointer-events: none; }
@@ -503,4 +507,41 @@ canvas.agua {
   position: absolute; width: 1px; height: 1px;
   margin: -1px; padding: 0; border: 0;
   clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- Latios y Latias */
+
+/* Al fondo, sobre el río: van por detrás de la entrenadora y del gatito (z 35 y 38) y
+   flotan en su sitio, subiendo y bajando despacio, cada uno a su ritmo. */
+.poke--flota { z-index: 30; }
+.poke--flota img { image-rendering: auto; filter: drop-shadow(0 10px 10px rgba(20, 40, 90, .22)); }
+@media (prefers-reduced-motion: no-preference) {
+  .poke--latias img { animation: flota 4.2s ease-in-out infinite; }
+  .poke--latios img { animation: flota 4.8s ease-in-out -1.6s infinite; }
+  /* Mientras la escena no se ve, quietos: no gastan de balde. */
+  .escena--dia:not(.dia--activa) .poke--flota img { animation-play-state: paused; }
+}
+@keyframes flota {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14%) rotate(-1.5deg); }
+}
+/* En el teléfono la entrenadora tapa el centro: van al trozo de río que queda a su
+   derecha, encima del gatito. Ganan a la posición que pone el script. */
+@media (max-width: 767px) {
+  .poke--latias { left: 54.2% !important; top: 43.1% !important; }
+  .poke--latios { left: 58.2% !important; top: 38.7% !important; }
+}
+/* En pantallas medianas el cuadro de texto cubre el río: flotan justo debajo de él,
+   donde quede hueco entre el gatito y el borde. */
+@media (min-width: 768px) and (max-width: 1099px) and (orientation: landscape) {
+  .poke--latias { left: 61.1% !important; top: 63.7% !important; }
+  .poke--latios { left: 69.6% !important; top: 62.2% !important; }
+}
+@media (min-width: 1100px) and (max-width: 1199px) {
+  .poke--latias { left: 66.8% !important; top: 65.8% !important; }
+  .poke--latios { left: 74.2% !important; top: 64.3% !important; }
+}
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .poke--latias { left: 55.0% !important; top: 52.7% !important; width: 4.6% !important; }
+  .poke--latios { left: 60.2% !important; top: 51.0% !important; width: 4.6% !important; }
 }

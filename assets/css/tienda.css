@@ -717,3 +717,23 @@ input, button, select, textarea { caret-color: var(--p-accent); }
   .guia__precios > li > strong { text-align: left; }
 }
 .guia[data-guia="arceuscoin"] .guia__precios > li > strong { font-family: var(--font-text); font-weight: 600; }
+
+/* Los rangos llevan la placa de su prefix y las bendiciones su Pokémon, en pixel art. La placa
+   es ancha y baja (18 px de alto): se estira a lo ancho del marco y se queda pixelada. */
+.arte--placa > img { width: 92%; height: auto; aspect-ratio: auto; image-rendering: pixelated; }
+.arte--bendicion > img { height: 72%; image-rendering: pixelated; }
+
+/* El boleto del Pase Premium: la imagen va sin número y la temporada se escribe encima, en la
+   placa morada. Las medidas van en % del boleto (es cuadrado) y la letra en cqw, así el texto
+   cae en la placa a cualquier tamaño. El giro es el mismo que el del boleto. */
+.arte--pase > img { image-rendering: auto; }
+.boleto { position: relative; height: 100%; aspect-ratio: 1; max-width: 100%; container-type: size; }
+.boleto > img { width: 100%; height: 100%; object-fit: contain; image-rendering: auto; display: block; }
+.boleto__temporada {
+  position: absolute; left: 41.4%; top: 60%;
+  transform: translate(-50%, -50%) rotate(12deg);
+  font: 700 7.5cqw/1 var(--font-display, Sora), sans-serif;
+  letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap;
+  color: #FFE078;
+  text-shadow: 0 0.15cqw 0 #3C1450, 0 -0.15cqw 0 #3C1450, 0.15cqw 0 0 #3C1450, -0.15cqw 0 0 #3C1450;
+}

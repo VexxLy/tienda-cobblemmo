@@ -110,6 +110,7 @@ function claveGuia(nombre) {
   if (n.includes('dominio') || n.includes('sello')) return 'dominios';
   if (n.includes('arceus') || n.includes('coin')) return 'arceuscoin';
   if (n.includes('rango')) return 'rangos';
+  if (n === 'revivir' || n === 'protecciones') return n;
   return null;
 }
 
@@ -119,7 +120,7 @@ function claveGuia(nombre) {
 function mostrarGuia(clave) {
   for (const g of document.querySelectorAll('[data-guia]')) g.hidden = g.dataset.guia !== clave;
   const sello = $('sello-entrega');
-  if (sello) sello.hidden = clave === 'manzanas' || clave === 'dominios' || clave === 'rangos';
+  if (sello) sello.hidden = ['manzanas', 'dominios', 'rangos', 'revivir', 'protecciones'].includes(clave);
 }
 
 // La rareza de un pack por su nombre, con su color de la guía de precios.
@@ -343,6 +344,26 @@ function elegir(id, foco) {
   // Venías de una zona del puesto que todavía no tiene categoría: ya no toca el aviso.
   const vacio = document.getElementById('aviso-vacio');
   if (vacio) vacio.hidden = true;
+}
+
+// Una zona del puesto sin categoría propia en el panel. Promociones junta lo que tenga
+// descuento ahora mismo, sea de la categoría que sea; las demás lo dicen y enseñan su guía.
+const AVISO_VACIO = 'Todavía no hay packs de esta zona a la venta en la web. Vuelve al puesto y mira en otra parte.';
+function zonaSinCategoria(zona) {
+  const vacio = document.getElementById('aviso-vacio');
+  if (vacio) vacio.textContent = AVISO_VACIO;
+  mostrarGuia(claveGuia(zona));
+  if (zona !== 'promociones') return;
+  const ofertas = [];
+  for (const c of categorias) {
+    for (const p of c.packages || []) if (Number(p.discount) > 0) ofertas.push(tarjeta(p, c.name));
+  }
+  if (ofertas.length) {
+    $('paquetes').replaceChildren(...ofertas);
+    if (vacio) vacio.hidden = true;
+  } else if (vacio) {
+    vacio.textContent = 'Ahora mismo no hay ninguna promoción. Cuando un pack tenga descuento, sale aquí.';
+  }
 }
 
 // El añadido de última hora: solo con el carrito empezado, justo encima del botón de pagar.
@@ -928,7 +949,7 @@ async function pagar() {
 // ---------- arranque ----------
 
 function iniciar() {
-  puesto = crearPuesto({ alElegir: (id) => elegir(id, false), alVacio: (zona) => mostrarGuia(claveGuia(zona)) });
+  puesto = crearPuesto({ alElegir: (id) => elegir(id, false), alVacio: zonaSinCategoria, alGuia: mostrarGuia });
   $('form-jugador').addEventListener('submit', confirmarNombre);
   $('abrir-jugador').addEventListener('click', abrirJugador);
   $('salir-jugador').addEventListener('click', salirJugador);

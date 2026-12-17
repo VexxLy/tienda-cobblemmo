@@ -6,21 +6,47 @@
 // pulsándose y el catálogo lo dice; apagarla dejaba media tienda muerta sin explicar por qué.
 import { llano } from './config.js';
 
-// Cada zona, con las palabras por las que reconoce a su categoría.
-const ZONAS = [
-  { zona: 'manzanas', nombre: 'Manzanas', claves: ['manzana'] },
-  { zona: 'dominios', nombre: 'Dominios', claves: ['dominio', 'sello', 'pergamino'] },
-  { zona: 'promociones', nombre: 'Promociones', claves: ['promo', 'oferta', 'descuento'] },
-  { zona: 'rangos', nombre: 'Rangos', claves: ['rango'] },
-  { zona: 'arceuscoin', nombre: 'Arceus Coin', claves: ['arceuscoin', 'arceus coin', 'arceus', 'moneda', 'coin'] },
-];
+// Cada modo tiene su tienda: la de Legacy, de día, y el Bazar Nocturno de Glitch.
+// Cada zona, con las palabras por las que reconoce a su categoría en ese modo. Los rangos
+// son de cada modo ("Rangos Legacy", "Rangos Glitch"); las ArceusCoins, de los dos.
+// Revivir y Protecciones no se venden sueltos en Glitch: vienen con sus rangos altos, así
+// que llevan a los rangos de Glitch con su propia guía encima.
+const ZONAS = {
+  legacy: [
+    { zona: 'manzanas', nombre: 'Manzanas', claves: ['manzana'] },
+    { zona: 'dominios', nombre: 'Dominios', claves: ['dominio', 'sello', 'pergamino'] },
+    { zona: 'promociones', nombre: 'Promociones', claves: ['promo', 'oferta', 'descuento'] },
+    { zona: 'rangos', nombre: 'Rangos de Legacy', claves: ['rangos legacy', 'rango legacy', 'rango'] },
+    { zona: 'arceuscoin', nombre: 'Arceus Coin', claves: ['arceuscoin', 'arceus coin', 'arceus', 'moneda', 'coin'] },
+  ],
+  glitch: [
+    { zona: 'manzanas', nombre: 'Manzanas', claves: ['manzana'] },
+    { zona: 'dominios', nombre: 'Dominios', claves: ['dominio', 'sello', 'pergamino'] },
+    { zona: 'promociones', nombre: 'Promociones', claves: ['promo', 'oferta', 'descuento'] },
+    { zona: 'rangos', nombre: 'Rangos de Glitch', claves: ['rangos glitch', 'rango glitch'] },
+    { zona: 'arceuscoin', nombre: 'Arceus Coin', claves: ['arceuscoin', 'arceus coin', 'arceus', 'moneda', 'coin'] },
+    { zona: 'revivir', nombre: 'Revivir', claves: ['rangos glitch', 'rango glitch'], guia: 'revivir' },
+    { zona: 'protecciones', nombre: 'Protecciones', claves: ['rangos glitch', 'rango glitch'], guia: 'protecciones' },
+  ],
+};
+const MODOS = Object.keys(ZONAS);
 
 // Los carteles que ya están dibujados: encabezan su catálogo.
 const CARTELES = {
-  promociones: 'assets/img/puesto/cartel-promociones.png',
-  rangos: 'assets/img/puesto/cartel-rangos.png',
-  arceuscoin: 'assets/img/puesto/cartel-arceuscoin.png',
+  legacy: {
+    promociones: 'assets/img/puesto/cartel-promociones.png',
+    rangos: 'assets/img/puesto/cartel-rangos.png',
+    arceuscoin: 'assets/img/puesto/cartel-arceuscoin.png',
+  },
+  glitch: {
+    promociones: 'assets/img/bazar/cartel-promociones.png',
+    rangos: 'assets/img/bazar/cartel-rangos.png',
+    arceuscoin: 'assets/img/bazar/cartel-arceuscoin.png',
+    revivir: 'assets/img/bazar/cartel-revivir.png',
+    protecciones: 'assets/img/bazar/cartel-protecciones.png',
+  },
 };
+const GUARDA = 'cobblemmo-modo-tienda';
 
 // Qué punto del dibujo no se quiere perder nunca al recortar de lado. 0.5 = el centro.
 const FOCO_X = 0.5;
@@ -48,20 +74,36 @@ function categoriaDe(claves, categorias) {
   return null;
 }
 
-export function crearPuesto({ alElegir, alVacio = () => {} }) {
+export function crearPuesto({ alElegir, alVacio = () => {}, alGuia = () => {} }) {
   const seccionPuesto = document.getElementById('puesto');
   const seccionTienda = document.getElementById('tienda');
   const volver = document.getElementById('volver-puesto');
   const cartel = document.getElementById('volver-cartel');
   if (!seccionPuesto || !seccionTienda) return { conCategorias() {}, alPuesto() {} };
 
-  // zona -> categoría encontrada. Vacío mientras el catálogo no haya cargado.
+  // "modo:zona" -> categoría encontrada. Vacío mientras el catálogo no haya cargado.
   const encontradas = new Map();
-  const capas = [...seccionPuesto.querySelectorAll('[data-capa]')];
+  const escenarios = [...seccionPuesto.querySelectorAll('.escenario[data-modo]')];
+  const llaves = [...seccionPuesto.querySelectorAll('[data-ir-modo]')];
+  let modo = 'legacy';
+  try { const g = localStorage.getItem(GUARDA); if (MODOS.includes(g)) modo = g; } catch { /* sin almacenamiento */ }
 
-  // La que esté puesta para esta pantalla: la apaisada o la de pie.
+  // La que esté puesta para esta pantalla, en la tienda del modo: la apaisada o la de pie.
   function capaViva() {
-    return capas.find((c) => c.offsetParent !== null || getComputedStyle(c).display !== 'none');
+    const esc = escenarios.find((e) => e.dataset.modo === modo);
+    if (!esc) return null;
+    return [...esc.querySelectorAll('[data-capa]')].find((c) => getComputedStyle(c).display !== 'none');
+  }
+
+  // Cambia de tienda: se ve una sola, la del modo, y se recuerda para la próxima vez.
+  function ponerModo(nuevo, guardar) {
+    if (!MODOS.includes(nuevo)) return;
+    modo = nuevo;
+    seccionPuesto.dataset.modo = modo;
+    for (const e of escenarios) e.hidden = e.dataset.modo !== modo;
+    for (const b of llaves) b.setAttribute('aria-pressed', String(b.dataset.irModo === modo));
+    if (guardar) { try { localStorage.setItem(GUARDA, modo); } catch { /* sin almacenamiento */ } }
+    medir();
   }
 
   // El puesto ocupa lo que queda de pantalla por debajo de la barra, y el dibujo
@@ -123,7 +165,7 @@ export function crearPuesto({ alElegir, alVacio = () => {} }) {
   }
 
   function botones(zona) {
-    return document.querySelectorAll(`[data-zona="${zona}"]`);
+    return seccionPuesto.querySelectorAll(`[data-zona="${zona}"]`);
   }
 
   function alPuesto(empujar) {
@@ -140,12 +182,16 @@ export function crearPuesto({ alElegir, alVacio = () => {} }) {
     medir();
   }
 
-  function alCatalogo(zona, empujar) {
-    const cat = encontradas.get(zona);
+  function alCatalogo(zona, empujar, modoZona = modo) {
+    if (modoZona !== modo) ponerModo(modoZona, false);
+    const info = (ZONAS[modo] || []).find((z) => z.zona === zona) || {};
+    const cat = encontradas.get(`${modo}:${zona}`);
     const vacio = document.getElementById('aviso-vacio');
     if (cat) {
       alElegir(cat.id);
       if (vacio) vacio.hidden = true;
+      // Revivir y Protecciones caen en los rangos de Glitch: su guía va encima de la de rangos.
+      if (info.guia) alGuia(info.guia);
     } else {
       // La zona existe en el dibujo pero su categoría todavía no está en el panel.
       // Se entra igual y se dice, en vez de dejar el botón muerto sin explicación.
@@ -165,16 +211,16 @@ export function crearPuesto({ alElegir, alVacio = () => {} }) {
     document.body.classList.remove('en-puesto');
     // El título del catálogo es la zona de la que vienes. Las tres que tienen
     // cartel dibujado lo llevan de rótulo; las otras, su nombre escrito.
-    const nombre = (ZONAS.find((z) => z.zona === zona) || {}).nombre || (cat && cat.name) || 'Tienda';
+    const nombre = info.nombre || (cat && cat.name) || 'Tienda';
     const texto = document.getElementById('tienda-h-texto');
     if (texto) texto.textContent = nombre;
     if (cartel) {
-      const src = CARTELES[zona];
+      const src = (CARTELES[modo] || {})[zona];
       if (src) { cartel.src = src; cartel.alt = nombre; cartel.hidden = false; }
       else { cartel.hidden = true; cartel.removeAttribute('src'); }
       if (texto) texto.classList.toggle('solo-voz', Boolean(src));
     }
-    if (empujar) history.pushState({ puesto: false, zona }, '');
+    if (empujar) history.pushState({ puesto: false, zona, modo }, '');
     window.scrollTo(0, 0);
     if (volver) volver.focus();
   }
@@ -183,10 +229,11 @@ export function crearPuesto({ alElegir, alVacio = () => {} }) {
   // tienen categoría dicen cuántos packs llevan; las que no, que todavía no hay nada.
   function conCategorias(categorias) {
     encontradas.clear();
-    for (const { zona, nombre, claves } of ZONAS) {
+    for (const m of MODOS) for (const { zona, nombre, claves } of ZONAS[m]) {
       const cat = categoriaDe(claves, categorias || []);
-      if (cat) encontradas.set(zona, cat);
+      if (cat) encontradas.set(`${m}:${zona}`, cat);
       for (const el of botones(zona)) {
+        if (el.closest('[data-modo]')?.dataset.modo !== m) continue;
         if (cat) {
           el.removeAttribute('title');
           const n = (cat.packages || []).length;
@@ -199,9 +246,10 @@ export function crearPuesto({ alElegir, alVacio = () => {} }) {
     }
   }
 
-  for (const el of document.querySelectorAll('[data-zona]')) {
-    el.addEventListener('click', () => alCatalogo(el.dataset.zona, true));
+  for (const el of seccionPuesto.querySelectorAll('[data-zona]')) {
+    el.addEventListener('click', () => alCatalogo(el.dataset.zona, true, el.closest('[data-modo]').dataset.modo));
   }
+  for (const b of llaves) b.addEventListener('click', () => ponerModo(b.dataset.irModo, true));
 
   if (volver) volver.addEventListener('click', () => alPuesto(true));
 
@@ -209,13 +257,14 @@ export function crearPuesto({ alElegir, alVacio = () => {} }) {
   window.addEventListener('popstate', (e) => {
     const s = e.state;
     if (!s || s.puesto !== false) alPuesto(false);
-    else alCatalogo(s.zona, false);
+    else alCatalogo(s.zona, false, s.modo || modo);
   });
 
   history.replaceState({ puesto: true }, '');
+  ponerModo(modo, false);
   if (!seccionPuesto.hidden) document.body.classList.add('en-puesto');
   window.addEventListener('resize', medir);
   window.addEventListener('load', medir);
   medir();
-  return { conCategorias, alPuesto: () => alPuesto(false), medir };
+  return { conCategorias, alPuesto: () => alPuesto(false), medir, modo: () => modo };
 }

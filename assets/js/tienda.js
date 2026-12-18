@@ -2,7 +2,7 @@ import { CONFIG, llano } from './config.js';
 import { crearApi, ErrorTebex } from './api.js';
 import { crearCesta, crearAlmacen } from './cesta.js';
 import { limpiarHtml } from './limpiar.js';
-import { esNombreValido } from './validar.js';
+import { esNombreValido, permiteCantidad } from './validar.js';
 import { buscarJugador } from './jugador.js';
 import { crearPuesto } from './puesto.js';
 // La IP y los datos oficiales (sitio y Discord) los pinta barra.js, igual que en las demás páginas.
@@ -295,7 +295,7 @@ function tarjeta(paquete, categoria = '') {
   accion.className = 'pack__accion';
 
   let cantidad = null;
-  if (!paquete.disable_quantity) {
+  if (permiteCantidad(paquete)) {
     const caja = document.createElement('div');
     caja.className = 'pack__campo';
     const etiqueta = document.createElement('label');
@@ -764,7 +764,7 @@ function pintarCesta() {
 
     // Los packs que admiten varios se suben y bajan desde aquí, sin volver al catálogo.
     const original = paqueteDe(p.id);
-    if (original && !original.disable_quantity) {
+    if (original && permiteCantidad(original)) {
       const pie = document.createElement('div');
       pie.className = 'cesta__linea-pie';
       const menos = document.createElement('button');

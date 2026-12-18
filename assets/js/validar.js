@@ -7,7 +7,13 @@ export function esNombreValido(nombre) {
   return typeof nombre === 'string' && NOMBRE.test(nombre);
 }
 
-// Los paquetes sin cantidad (rangos, pase, bendiciones) solo se compran de a uno.
+// Ningún pack se vende de a varios. Tebex manda una entrega por unidad con el mismo número de
+// pago, y el servidor guarda cada pago y pack una sola vez: la segunda unidad se perdería. Quien
+// quiera más ArceusCoins elige un pack más grande.
+export function permiteCantidad() {
+  return false;
+}
+
 export function cantidadValida(cantidad, permiteCantidad) {
   if (!Number.isInteger(cantidad) || cantidad < 1) return false;
   return permiteCantidad ? cantidad <= CONFIG.maxCantidad : cantidad === 1;

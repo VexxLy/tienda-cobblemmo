@@ -135,6 +135,13 @@ export function crearCesta({ api, almacen, urls }) {
       return actual;
     },
 
+    // Pregunta a Tebex si la cesta de ahora ya se pagó, sin cambiar nada.
+    async pagada() {
+      if (!ident) return false;
+      const c = await api.cesta(ident);
+      return Boolean(c && c.complete);
+    },
+
     // Una cesta pagada no se reutiliza: la siguiente compra arranca con una nueva.
     olvidar() {
       ident = null;

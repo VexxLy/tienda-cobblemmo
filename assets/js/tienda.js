@@ -730,6 +730,17 @@ function paqueteDe(id) {
   return null;
 }
 
+// En la cesta, un pack cuyo nombre se repite en otra categoría (Entrenador de Legacy y de
+// Glitch) lleva al lado su categoría, para que se vea cuál es antes de pagar.
+function nombreEnCesta(p) {
+  const original = paqueteDe(p.id);
+  const cat = original && original.category && original.category.name;
+  if (!cat) return p.name;
+  let veces = 0;
+  for (const c of categorias) for (const x of c.packages || []) if (x.name === p.name) veces++;
+  return veces > 1 ? `${p.name} · ${cat}` : p.name;
+}
+
 async function cambiarCantidad(paquete, cantidad, boton) {
   mostrar($('cesta-error'), '');
   boton.disabled = true;
@@ -750,14 +761,15 @@ function pintarCesta() {
     const li = document.createElement('li');
     const q = (p.in_basket && p.in_basket.quantity) || 1;
     const nombre = document.createElement('span');
-    nombre.textContent = q > 1 ? `${p.name} × ${q}` : p.name;
+    const etiqueta = nombreEnCesta(p);
+    nombre.textContent = q > 1 ? `${etiqueta} × ${q}` : etiqueta;
     const monto = document.createElement('span');
     monto.className = 'cesta__monto';
     monto.textContent = precio(((p.in_basket && p.in_basket.price) ?? 0) * q, c.currency);
     const quitar = document.createElement('button');
     quitar.type = 'button';
     quitar.className = 'cesta__quitar';
-    quitar.setAttribute('aria-label', `Quitar ${p.name} del carrito`);
+    quitar.setAttribute('aria-label', `Quitar ${etiqueta} del carrito`);
     quitar.textContent = '✕';
     quitar.addEventListener('click', () => quitarPaquete(p.id));
     li.append(nombre, monto, quitar);

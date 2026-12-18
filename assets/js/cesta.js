@@ -100,6 +100,13 @@ export function crearCesta({ api, almacen, urls }) {
         actual = null;
         guardar();
       }
+      // Una cesta que ya se pagó (por ejemplo, si el pago terminó en otra pestaña o con la
+      // ventana cerrada) no sirve para otra compra: Tebex la rechaza. Se empieza una nueva.
+      if (actual && actual.complete) {
+        ident = null;
+        actual = null;
+        guardar();
+      }
       return actual;
     },
 

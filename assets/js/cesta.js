@@ -1,4 +1,4 @@
-import { esNombreValido, cantidadValida } from './validar.js';
+import { esNombreValido, cantidadValida, permiteCantidad } from './validar.js';
 
 const CLAVE = 'cm-cesta';
 
@@ -100,12 +100,23 @@ export function crearCesta({ api, almacen, urls }) {
         actual = null;
         guardar();
       }
+      // Una cesta que ya se pagó (por ejemplo, si el pago terminó en otra pestaña o con la
+      // ventana cerrada) no sirve para otra compra: Tebex la rechaza. Se empieza una nueva.
+      if (actual && actual.complete) {
+        ident = null;
+        actual = null;
+        guardar();
+      }
       return actual;
     },
 
     async agregar(paquete, cantidad) {
       if (!nombre) throw new Error('Primero confirma tu nombre de usuario.');
-      if (!cantidadValida(cantidad, !paquete.disable_quantity)) throw new Error('Esa cantidad no está permitida para este paquete.');
+      if (!cantidadValida(cantidad, permiteCantidad(paquete))) throw new Error('Esa cantidad no está permitida para este paquete.');
+      // Tebex suma la cantidad si el pack ya está en la cesta, y eso daría 2 del mismo pack.
+      const yaEsta = actual && Array.isArray(actual.packages)
+        && actual.packages.some((p) => String(p.id) === String(paquete.id));
+      if (yaEsta && !permiteCantidad(paquete)) throw new Error('Ese pack ya está en tu carrito. Si quieres más monedas, elige un pack más grande.');
       const id = await asegurarCesta();
       await api.agregar(id, paquete.id, cantidad);
       // La respuesta de agregar a veces llega sin el paquete recién puesto; la cesta se vuelve a leer.
@@ -117,11 +128,18 @@ export function crearCesta({ api, almacen, urls }) {
     async cambiar(paquete, cantidad) {
       if (!ident) return actual;
       if (cantidad < 1) return this.quitar(paquete.id);
-      if (!cantidadValida(cantidad, !paquete.disable_quantity)) throw new Error('Esa cantidad no está permitida para este pack.');
+      if (!cantidadValida(cantidad, permiteCantidad(paquete))) throw new Error('Esa cantidad no está permitida para este pack.');
       await api.quitar(ident, paquete.id);
       await api.agregar(ident, paquete.id, cantidad);
       actual = await api.cesta(ident);
       return actual;
+    },
+
+    // Pregunta a Tebex si la cesta de ahora ya se pagó, sin cambiar nada.
+    async pagada() {
+      if (!ident) return false;
+      const c = await api.cesta(ident);
+      return Boolean(c && c.complete);
     },
 
     // Una cesta pagada no se reutiliza: la siguiente compra arranca con una nueva.

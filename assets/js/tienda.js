@@ -2,7 +2,7 @@ import { CONFIG, llano } from './config.js';
 import { crearApi, ErrorTebex } from './api.js';
 import { crearCesta, crearAlmacen } from './cesta.js';
 import { limpiarHtml } from './limpiar.js';
-import { esNombreValido } from './validar.js';
+import { esNombreValido, permiteCantidad } from './validar.js';
 import { buscarJugador } from './jugador.js';
 import { crearPuesto } from './puesto.js';
 // La IP y los datos oficiales (sitio y Discord) los pinta barra.js, igual que en las demás páginas.
@@ -295,7 +295,7 @@ function tarjeta(paquete, categoria = '') {
   accion.className = 'pack__accion';
 
   let cantidad = null;
-  if (!paquete.disable_quantity) {
+  if (permiteCantidad(paquete)) {
     const caja = document.createElement('div');
     caja.className = 'pack__campo';
     const etiqueta = document.createElement('label');
@@ -764,7 +764,7 @@ function pintarCesta() {
 
     // Los packs que admiten varios se suben y bajan desde aquí, sin volver al catálogo.
     const original = paqueteDe(p.id);
-    if (original && !original.disable_quantity) {
+    if (original && permiteCantidad(original)) {
       const pie = document.createElement('div');
       pie.className = 'cesta__linea-pie';
       const menos = document.createElement('button');
@@ -877,7 +877,10 @@ function estadoPago(estado, texto) {
 }
 
 function pagoHecho() {
+  if (pagado) return;
   pagado = true;
+  pagando = false;
+  pararVigia();
   // Una cesta pagada no se reutiliza: la siguiente compra arranca con una nueva.
   cesta.olvidar();
   pintarCesta();
@@ -895,6 +898,46 @@ function pagoHecho() {
   if (boton) boton.hidden = true;
 }
 
+// Tebex a veces lleva su ventana a gracias.html al terminar el pago sin avisarle a esta página,
+// y el carrito se quedaba en "Esperando el pago". Mientras se espera, se le pregunta a Tebex cada
+// pocos segundos (y al volver a esta pestaña) si la cesta ya se pagó.
+const VIGIA_CADA_MS = 5000;
+const VIGIA_MAX_MS = 30 * 60 * 1000;
+let vigia = null;
+let vigiaDesde = 0;
+
+function pararVigia() {
+  if (vigia) clearInterval(vigia);
+  vigia = null;
+}
+
+async function comprobarPago() {
+  if (pagado || !pagando) return pararVigia();
+  if (Date.now() - vigiaDesde > VIGIA_MAX_MS) return pararVigia();
+  let hecho = false;
+  try { hecho = await cesta.pagada(); } catch { return; }
+  if (hecho) pagoHecho();
+}
+
+function vigilarPago() {
+  pararVigia();
+  vigiaDesde = Date.now();
+  vigia = setInterval(comprobarPago, VIGIA_CADA_MS);
+}
+
+// Al volver con "atrás" desde el pago de Tebex la página sale de la caché con el botón bloqueado:
+// si la cesta ya se pagó se muestra como pagada, y si no, se suelta el botón.
+async function soltarPago() {
+  if (pagado) return;
+  let hecho = false;
+  try { hecho = await cesta.pagada(); } catch { /* se suelta igual */ }
+  if (hecho) { pagoHecho(); return; }
+  pagando = false;
+  pararVigia();
+  estadoPago('', '');
+  cesta.cargar().then(pintarCesta);
+}
+
 // Los oyentes de la pasarela se registran una sola vez. Antes se ataban en cada intento, así
 // que al segundo pago los avisos salían por duplicado.
 function escucharTebex(checkout) {
@@ -904,11 +947,17 @@ function escucharTebex(checkout) {
   checkout.on(ev.PAYMENT_COMPLETE || 'payment:complete', pagoHecho);
   checkout.on(ev.PAYMENT_ERROR || 'payment:error', () => {
     pagando = false;
+    pararVigia();
     estadoPago('', '');
     mostrar($('cesta-error'), 'El pago no se pudo completar. No se cobró nada: puedes intentarlo otra vez.');
   });
-  checkout.on(ev.CLOSE || 'close', () => {
+  checkout.on(ev.CLOSE || 'close', async () => {
+    // El aviso de pago hecho puede no haber llegado: antes de decir "sin pagar" se pregunta a Tebex.
+    if (!pagado) {
+      try { if (await cesta.pagada()) pagoHecho(); } catch { /* se trata como no pagada */ }
+    }
     pagando = false;
+    pararVigia();
     if (pagado) { window.location.assign('gracias.html'); return; }
     estadoPago('', 'Cerraste la ventana sin pagar. Tu carrito sigue aquí.');
     cesta.cargar().then(pintarCesta);
@@ -924,6 +973,7 @@ async function pagar() {
   mostrar($('cesta-error'), '');
   pagando = true;
   estadoPago('esperando', 'Termina el pago en la ventana que se abrió. No cierres esta página.');
+  vigilarPago();
 
   const tebex = window.Tebex;
   if (tebex && tebex.checkout && typeof tebex.checkout.launch === 'function') {
@@ -940,6 +990,7 @@ async function pagar() {
       return;
     } catch {
       pagando = false;
+      pararVigia();
       estadoPago('', '');
     }
   }
@@ -976,6 +1027,9 @@ function iniciar() {
   $('pagar').addEventListener('click', pagar);
   // Al volver con "atrás" desde el pago de Tebex, la página sale de la caché con el botón bloqueado.
   window.addEventListener('pageshow', (e) => { if (e.persisted) soltarPago(); });
+  // Al volver a esta pestaña después de pagar en la ventana de Tebex se mira enseguida.
+  window.addEventListener('focus', comprobarPago);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) comprobarPago(); });
 
   // Las tarjetas del menú llevan a su categoría dentro de #tienda.
   for (const a of document.querySelectorAll('[data-ir-categoria]')) {

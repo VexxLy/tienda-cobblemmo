@@ -483,3 +483,31 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   .copia--glich p { font-size: 15px; line-height: 1.55; }
   .copia--glich .copia__lista { display: none; }
 }
+
+/* ---------------------------------------------------------------- la página del launcher */
+
+.descarga__rejilla { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 560px); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.descarga__caja h1 { margin: 10px 0 14px; font: 800 clamp(36px, 4.4vw, 64px)/1.02 "Sora", system-ui, sans-serif; letter-spacing: -0.04em; }
+.descarga__datos { margin: 14px 0 0; font-size: 13px; color: rgba(255, 255, 255, .66); }
+.descarga__aviso { border-color: rgba(255, 203, 69, .45); }
+.descarga__aviso h2 { margin: 0 0 10px; font: 700 clamp(20px, 2vw, 26px)/1.2 "Sora", system-ui, sans-serif; color: #ffcb45; }
+.descarga__aviso p { margin: 0 0 12px; }
+.descarga__pasos { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 8px; }
+.descarga__pasos b { color: #fff; }
+.descarga__nota { font-size: 14px; color: rgba(255, 255, 255, .75); }
+.descarga__huella { margin-top: 4px; padding: 10px 14px; border-radius: 12px; background: rgba(0, 0, 0, .28); }
+.descarga__huella summary { cursor: pointer; font-weight: 700; min-height: 28px; }
+.descarga__huella p { margin: 10px 0 6px; font-size: 14px; }
+.descarga__huella code { display: block; padding: 8px 10px; border-radius: 8px; background: rgba(0, 0, 0, .4); font-size: 13px; overflow-wrap: anywhere; user-select: all; }
+@media (max-width: 1024px) {
+  .descarga__rejilla { grid-template-columns: minmax(0, 640px); }
+}
+
+/* En el móvil, en las páginas sueltas, los enlaces bajan a una segunda fila: con
+   Launcher ya no caben al lado del logo y de la Tienda. */
+@media (max-width: 600px) {
+  .barra:has(.barra__nav--fija) { height: auto; flex-wrap: wrap; row-gap: 2px; padding-top: 8px; padding-bottom: 4px; }
+  .barra:has(.barra__nav--fija) .barra__nav--fija { order: 3; width: 100%; margin: 0; justify-content: space-between; }
+  .barra__nav--fija a { padding: 10px 6px; font-size: 14px; }
+  .pagina-nosotros .nosotros { padding-top: 116px; }
+}

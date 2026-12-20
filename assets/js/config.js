@@ -1,7 +1,7 @@
 // Datos de la red. Todo lo que hay que cambiar está aquí: direcciones, Discord, modos y launcher.
 // El token es el PÚBLICO de la pasarela: se puede ver sin riesgo. La clave secreta nunca va aquí.
 //
-// TODO VEXX: el launcher todavía es de ejemplo.
+// El launcher ya está publicado: launcher.html, con el instalador en descargas/.
 export const CONFIG = Object.freeze({
   token: '14ane-0e3e080cd6f84d5aaed930e34ec153976833302a',
   api: 'https://headless.tebex.io/api',
@@ -15,7 +15,7 @@ export const CONFIG = Object.freeze({
 
   // El launcher propio. enlace vacío = el botón queda apagado con su aviso.
   launcher: Object.freeze({
-    enlace: '',
+    enlace: 'launcher.html',
     peso: 'Windows 10 y 11',
     requisitos: ['Minecraft Java', 'Cuenta premium y no premium', 'Se actualiza solo'],
   }),

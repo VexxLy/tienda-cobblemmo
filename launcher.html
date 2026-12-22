@@ -35,37 +35,71 @@
 <main class="pronto descarga">
   <div class="descarga__rejilla">
     <div class="copia copia--suelta descarga__caja">
-      <ul class="tipos" aria-label="Sistema"><li class="tipo tipo--normal">Windows 10 y 11</li></ul>
+      <ul class="tipos" aria-label="Versión"><li class="tipo tipo--planta">v2.1.1</li><li class="tipo tipo--normal">Windows 10 y 11</li></ul>
       <h1>El launcher de CobbleMMO</h1>
-      <p>Para entrar a la red desde Minecraft Java. Vale para cuentas premium y no premium, y se actualiza solo cada vez que cambiamos algo.</p>
+      <p>Para entrar a la red desde Minecraft Java, con cuenta premium o no premium. Se actualiza solo cada vez que cambiamos algo.</p>
       <div class="portada__acciones">
-        <a class="pastilla pastilla--oro pastilla--grande" href="descargas/CobbleMMO-Launcher-Setup.exe" download>
+        <a class="pastilla pastilla--oro pastilla--grande" href="https://github.com/DropsIZI/cobblemmo-modpack/releases/download/launcher-v2.1.1/CobbleMMO-Launcher-Portable.zip">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
           Descargar el launcher
         </a>
       </div>
-      <p class="descarga__datos">Versión 2.1.0 · 4,7 MB · <span lang="en">CobbleMMO-Launcher-Setup.exe</span></p>
+      <p class="descarga__datos"><b>Recomendado:</b> versión portable, sin instalador · ZIP · 5,45 MiB</p>
+      <ol class="descarga__dos">
+        <li><b>Extrae la carpeta completa</b> del ZIP (clic derecho → Extraer todo).</li>
+        <li><b>Abre CobbleMMO-Launcher.exe</b> desde la carpeta extraída.</li>
+      </ol>
+      <div class="descarga__otras">
+        <p>¿Prefieres instalador?</p>
+        <a class="pastilla pastilla--vidrio" href="https://github.com/DropsIZI/cobblemmo-modpack/releases/download/launcher-v2.1.1/CobbleMMO-Launcher.msi">Instalador MSI <small>5,80 MiB</small></a>
+        <a class="pastilla pastilla--vidrio" href="https://github.com/DropsIZI/cobblemmo-modpack/releases/download/launcher-v2.1.1/CobbleMMO-Launcher-Setup.exe">Instalador EXE <small>5,74 MiB</small></a>
+      </div>
+      <p class="descarga__datos">Todos los archivos están en la <a href="https://github.com/DropsIZI/cobblemmo-modpack/releases/tag/launcher-v2.1.1" rel="noopener noreferrer" target="_blank">release oficial v2.1.1 en GitHub</a>.</p>
     </div>
 
-    <section class="copia copia--suelta descarga__aviso" aria-labelledby="aviso-h">
-      <h2 id="aviso-h">Si Windows te dice que puede ser peligroso</h2>
-      <p>Es normal y no es un virus. El launcher es nuevo y todavía no lleva firma digital, un certificado de pago que usan los programas grandes. Sin ella, Windows y los navegadores avisan con cualquier programa que no conocen. Antes de publicarlo lo pasamos por Windows Defender y no encontró nada.</p>
-      <ol class="descarga__pasos">
-        <li><b>Al descargar.</b> Si Chrome o Edge dicen que el archivo <i>no se descarga habitualmente</i>, abre el menú de la descarga (los tres puntos) y elige <b>Conservar</b>.</li>
-        <li><b>Al abrirlo.</b> Si sale la pantalla azul <i>Windows protegió tu PC</i>, pulsa <b>Más información</b> y después <b>Ejecutar de todas formas</b>.</li>
-        <li><b>Si tu antivirus lo bloquea.</b> No lo desactives. Comprueba que el archivo es el nuestro con la huella de abajo y escríbenos en el Discord.</li>
-      </ol>
-      <p class="descarga__nota">Bájalo solo desde esta página. Si alguien te pasa el launcher por otro lado, no lo abras.</p>
+    <section class="copia copia--suelta descarga__aviso" aria-labelledby="seguridad-h">
+      <h2 id="seguridad-h">Verificación de seguridad</h2>
+      <ul class="descarga__ficha">
+        <li><b>Versión v2.1.1</b> para Windows 10 y 11 de 64 bits</li>
+        <li>Sin scripts externos ni Visual C++: no necesita instalar nada más</li>
+      </ul>
+      <h3>Huellas SHA-256 oficiales</h3>
+      <ul class="huellas">
+          <li class="huella">
+            <span class="huella__nombre">CobbleMMO-Launcher-Portable.zip <small>5,45 MiB</small> <a class="huella__vt" href="https://www.virustotal.com/gui/file/9599d4fcbadaf80f1c41de414e598ea92b254c7400b30137bb8b5f430d0b9014" rel="noopener noreferrer" target="_blank">Informe de VirusTotal</a></span>
+            <code class="huella__valor" id="h-zip">9599D4FCBADAF80F1C41DE414E598EA92B254C7400B30137BB8B5F430D0B9014</code>
+            <button class="huella__copiar" type="button" data-copiar="h-zip" aria-label="Copiar el SHA-256 de CobbleMMO-Launcher-Portable.zip">Copiar</button>
+          </li>
+          <li class="huella">
+            <span class="huella__nombre">CobbleMMO-Launcher.msi <small>5,80 MiB</small> <a class="huella__vt" href="https://www.virustotal.com/gui/file/5c1384a989d533a6b0c68b87f7b2e13b694f93675a1205cdde8e0042eb952860" rel="noopener noreferrer" target="_blank">Informe de VirusTotal</a></span>
+            <code class="huella__valor" id="h-msi">5C1384A989D533A6B0C68B87F7B2E13B694F93675A1205CDDE8E0042EB952860</code>
+            <button class="huella__copiar" type="button" data-copiar="h-msi" aria-label="Copiar el SHA-256 de CobbleMMO-Launcher.msi">Copiar</button>
+          </li>
+          <li class="huella">
+            <span class="huella__nombre">CobbleMMO-Launcher-Setup.exe <small>5,74 MiB</small> <a class="huella__vt" href="https://www.virustotal.com/gui/file/502be4e0aa0842fe34d5a49157a05137a2be3f2d6deb7f5e1c661fb4c48535a8" rel="noopener noreferrer" target="_blank">Informe de VirusTotal</a></span>
+            <code class="huella__valor" id="h-exe">502BE4E0AA0842FE34D5A49157A05137A2BE3F2D6DEB7F5E1C661FB4C48535A8</code>
+            <button class="huella__copiar" type="button" data-copiar="h-exe" aria-label="Copiar el SHA-256 de CobbleMMO-Launcher-Setup.exe">Copiar</button>
+          </li>
+      </ul>
+      <div class="descarga__enlaces">
+        <a class="pastilla pastilla--vidrio" href="https://github.com/DropsIZI/cobblemmo-modpack/releases/download/launcher-v2.1.1/SHA256SUMS.txt">Descargar SHA256SUMS.txt</a>
+        <a class="pastilla pastilla--vidrio" id="virustotal" href="#seguridad-h" aria-disabled="true">Informe de VirusTotal <small>próximamente</small></a>
+      </div>
       <details class="descarga__huella">
-        <summary>Comprobar que el archivo es el nuestro</summary>
-        <p>En PowerShell, dentro de la carpeta donde lo bajaste:</p>
-        <code>Get-FileHash .\CobbleMMO-Launcher-Setup.exe</code>
-        <p>Tiene que salir esta huella (SHA-256):</p>
-        <code class="descarga__hash">DC8D71FFD06D7539B9337F3CAEB964D02648560B9C85451B0C3031058D6DB11F</code>
+        <summary>¿Cómo compruebo el archivo?</summary>
+        <p>En PowerShell, dentro de la carpeta donde lo bajaste, y compara el resultado con la huella de arriba:</p>
+        <code>Get-FileHash .\CobbleMMO-Launcher-Portable.zip</code>
+      </details>
+      <details class="descarga__huella">
+        <summary>¿Por qué Windows dice que puede ser peligroso?</summary>
+        <p>Al ser un launcher independiente sin certificado comercial de firma digital (Code Signing), Windows SmartScreen puede mostrar <i>Windows protegió su PC</i> la primera vez. Pulsa <b>Más información</b> y después <b>Ejecutar de todas formas</b>.</p>
+        <p>Si Chrome o Edge dicen que el archivo <i>no se descarga habitualmente</i>, abre el menú de la descarga y elige <b>Conservar</b>. Si tu antivirus lo bloquea, no lo desactives: comprueba la huella y escríbenos en el Discord.</p>
+        <p>Bájalo siempre desde esta página o desde la release oficial en GitHub, y comprueba que coincide con su SHA-256 oficial.</p>
       </details>
     </section>
   </div>
 </main>
 
+<script type="module" src="assets/js/launcher.js"></script>
 </body>
 </html>

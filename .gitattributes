@@ -4,6 +4,7 @@
 *.min.js -text
 *.woff2 binary
 *.mp4 binary
+*.webm binary
 *.webp binary
 *.gif binary
 *.png binary

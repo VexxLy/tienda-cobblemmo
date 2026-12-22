@@ -539,3 +539,10 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .huella__nombre { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; }
 .huella__vt { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; font-size: 12px; font-weight: 600; color: #ffcb45; white-space: nowrap; }
 .huella__vt:hover { text-decoration: underline; }
+
+/* Launcher: código abierto y kit para streamers, la segunda fila de tarjetas. */
+.descarga__abierto, .descarga__kit { align-self: stretch; }
+.descarga__abierto { border-color: rgba(120, 200, 80, .45); }
+.descarga__abierto h2, .descarga__kit h2 { margin: 10px 0 10px; font: 700 clamp(20px, 2vw, 26px)/1.2 "Sora", system-ui, sans-serif; color: #fff; }
+.descarga__abierto p, .descarga__kit p { margin: 0 0 12px; }
+.kit__banner { display: block; width: 100%; max-width: 780px; height: auto; aspect-ratio: 780 / 216; margin: 4px 0 14px; border-radius: 14px; background: rgba(0, 0, 0, .25); }

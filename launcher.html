@@ -46,9 +46,10 @@
       </div>
       <p class="descarga__datos"><b>Recomendado:</b> versión portable, sin instalador · ZIP · 5,45 MiB</p>
       <ol class="descarga__dos">
-        <li><b>Extrae la carpeta completa</b> del ZIP (clic derecho → Extraer todo).</li>
+        <li><b>Extrae el ZIP completo</b> (clic derecho → Extraer todo).</li>
         <li><b>Abre CobbleMMO-Launcher.exe</b> desde la carpeta extraída.</li>
       </ol>
+      <p class="descarga__datos">No lo abras directo desde dentro del ZIP: sin extraer no encuentra sus archivos.</p>
       <div class="descarga__otras">
         <p>¿Prefieres instalador?</p>
         <a class="pastilla pastilla--vidrio" href="https://github.com/DropsIZI/cobblemmo-modpack/releases/download/launcher-v2.1.1/CobbleMMO-Launcher.msi">Instalador MSI <small>5,80 MiB</small></a>
@@ -92,10 +93,43 @@
       </details>
       <details class="descarga__huella">
         <summary>¿Por qué Windows dice que puede ser peligroso?</summary>
-        <p>Al ser un launcher independiente sin certificado comercial de firma digital (Code Signing), Windows SmartScreen puede mostrar <i>Windows protegió su PC</i> la primera vez. Pulsa <b>Más información</b> y después <b>Ejecutar de todas formas</b>.</p>
-        <p>Si Chrome o Edge dicen que el archivo <i>no se descarga habitualmente</i>, abre el menú de la descarga y elige <b>Conservar</b>. Si tu antivirus lo bloquea, no lo desactives: comprueba la huella y escríbenos en el Discord.</p>
+        <p>Si Windows SmartScreen muestra <i>Windows protegió su PC</i> la primera vez, es normal en programas independientes sin certificado comercial de firma digital (Code Signing). Pulsa <b>Más información</b> y después <b>Ejecutar de todas formas</b>.</p>
+        <p>Que el código sea abierto no quita este aviso: Windows lo decide por la firma digital y por cuánta gente ha descargado el archivo, no por el código. Lo que sí te deja el código abierto es comprobar tú mismo qué hace.</p>
+        <p>Si Chrome o Edge dicen que el archivo <i>no se descarga habitualmente</i>, abre el menú de la descarga y elige <b>Conservar</b>. Si tu antivirus lo bloquea, no lo desactives: comprueba la huella y escríbenos en el <a href="https://discord.gg/PDzhV7CnhG" rel="noopener noreferrer" target="_blank">Discord</a>.</p>
         <p>Verifica siempre que el archivo provenga de <b>incnovadittos.net</b> (esta página, que lo descarga de nuestra release oficial en GitHub) y que coincida con el SHA-256 oficial.</p>
       </details>
+    </section>
+
+    <section class="copia copia--suelta descarga__abierto" aria-labelledby="abierto-h">
+      <ul class="tipos" aria-label="Licencia"><li class="tipo tipo--planta">Código abierto</li><li class="tipo tipo--normal">Licencia MIT</li></ul>
+      <h2 id="abierto-h">100 % transparente y código abierto</h2>
+      <p>El código del launcher es público en GitHub. Cualquiera puede leerlo, revisarlo y compilarlo por su cuenta.</p>
+      <ul class="descarga__ficha">
+        <li>Sin scripts de PowerShell ocultos</li>
+        <li>Sin requisitos de Visual C++</li>
+        <li>Con verificación SHA-256 en cada mod que descarga</li>
+      </ul>
+      <div class="descarga__enlaces">
+        <a class="pastilla pastilla--oro" href="https://github.com/DropsIZI/cobblemmo-launcher" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          Ver el código del launcher
+        </a>
+        <a class="pastilla pastilla--vidrio" href="https://github.com/DropsIZI/cobblemmo-modpack" rel="noopener noreferrer" target="_blank">Mods y manifiestos</a>
+      </div>
+    </section>
+
+    <section class="copia copia--suelta descarga__kit" aria-labelledby="kit-h">
+      <h2 id="kit-h">Kit para streamers</h2>
+      <p>Un banner de CobbleMMO en bucle de 8 segundos para tus directos. Para OBS o TikTok Live usa el WebM, que tiene fondo transparente, y activa <b>Bucle</b> en la fuente.</p>
+      <video class="kit__banner" autoplay loop muted playsinline width="780" height="216" poster="assets/kit/banner.jpg" aria-label="Banner de CobbleMMO para streamers">
+        <source src="assets/kit/CobbleMMO-Streamer-Banner-Transparent.webm" type="video/webm">
+        <source src="assets/kit/CobbleMMO-Streamer-Banner.mp4" type="video/mp4">
+      </video>
+      <div class="descarga__enlaces">
+        <a class="pastilla pastilla--vidrio" href="assets/kit/CobbleMMO-Streamer-Banner-Transparent.webm" download>WebM transparente <small>0,59 MiB</small></a>
+        <a class="pastilla pastilla--vidrio" href="assets/kit/CobbleMMO-Streamer-Banner.mp4" download>MP4 <small>0,52 MiB</small></a>
+        <a class="pastilla pastilla--vidrio" href="assets/kit/CobbleMMO-Streamer-Banner.gif" download>GIF transparente <small>7,05 MiB</small></a>
+      </div>
     </section>
   </div>
 </main>

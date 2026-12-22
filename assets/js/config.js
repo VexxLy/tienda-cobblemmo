@@ -31,7 +31,7 @@ export const CONFIG = Object.freeze({
 
   // El Discord de la red.
   discords: Object.freeze([
-    { nombre: 'CobbleMMO', enlace: 'https://discord.gg/5XY9MJxad', linea: 'Soporte, avisos y eventos de la red.' },
+    { nombre: 'CobbleMMO', enlace: 'https://discord.gg/PDzhV7CnhG', linea: 'Soporte, avisos y eventos de la red.' },
   ]),
 
   // Los modos de la red. estado: 'abierto' o 'pronto'.

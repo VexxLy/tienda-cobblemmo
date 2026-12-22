@@ -6,8 +6,10 @@ export const CONFIG = Object.freeze({
   token: '14ane-0e3e080cd6f84d5aaed930e34ec153976833302a',
   api: 'https://headless.tebex.io/api',
 
-  // Dirección oficial del sitio. Cambiarla si Cloudflare Pages da otro nombre.
-  sitio: 'https://tienda-cobblemmo.pages.dev',
+  // Dirección oficial del sitio: el dominio propio. La de Cloudflare Pages sigue sirviendo
+  // la misma web, y las dos cuentan como oficiales.
+  sitio: 'https://incnovadittos.net',
+  oficiales: Object.freeze(['incnovadittos.net', 'tienda-cobblemmo.pages.dev']),
 
   // Dirección para entrar a jugar. Vacía mientras no haya dominio: la página dice
   // "IP próximamente" y esconde el botón de copiar.

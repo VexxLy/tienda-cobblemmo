@@ -35,10 +35,13 @@ function mostrar(el, texto) {
 }
 
 const api = crearApi({ fetch: window.fetch.bind(window) });
+// Tebex devuelve al jugador a la dirección oficial desde la que compra (el dominio o la de
+// Pages): la cesta se guarda por dirección y en la otra no estaría. Fuera de ellas, la oficial.
+const origen = (CONFIG.oficiales || []).includes(location.host) ? location.origin : CONFIG.sitio;
 const cesta = crearCesta({
   api,
   almacen: crearAlmacen(sesion()),
-  urls: { completa: `${CONFIG.sitio}/gracias.html`, cancelada: `${CONFIG.sitio}/tienda.html` },
+  urls: { completa: `${origen}/gracias.html`, cancelada: `${origen}/tienda.html` },
 });
 
 let categorias = [];

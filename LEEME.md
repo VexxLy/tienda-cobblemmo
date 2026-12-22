@@ -38,7 +38,8 @@ colores de Glitch son las variables de `.wiki--glitch`. Cada módulo es un `<art
 su enlace propio (`/wiki#clanes`); un apartado también (`/wiki#clanes-terreno`). Para agregar uno hay
 que ponerlo en tres sitios del mismo archivo: el menú lateral, el índice y el artículo. El buscador lo
 encuentra solo. Los íconos están en `assets/img/wiki` y son los del PokePad y
-los del mod de la ruleta.
+los del mod de la ruleta. Si cambias `wiki.css` o `wiki.js`, cambia también el `?v=` con que los cargan las
+dos páginas: sin eso, el navegador puede seguir con el archivo viejo.
 
 ## Publicar en Cloudflare Pages
 

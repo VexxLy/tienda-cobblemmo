@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Wiki · CobbleMMO Network</title>
-<meta name="description" content="La wiki de CobbleMMO Network está en construcción.">
+<title>Wiki de Legacy · CobbleMMO Network</title>
+<meta name="description" content="Cómo funciona todo en CobbleMMO Legacy: dinero, Pokémon al hombro, shiny, clanes, dungeons, gimnasios, trabajos y comandos.">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/img/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -13,8 +13,11 @@
 <link rel="stylesheet" href="assets/fonts/fuentes.css">
 <link rel="stylesheet" href="assets/css/descenso.css">
 <link rel="stylesheet" href="assets/css/portada.css">
+<link rel="stylesheet" href="assets/css/wiki.css">
+<script src="assets/js/wiki.js"></script>
 </head>
-<body class="pronto-pagina">
+<body class="pronto-pagina wiki">
+<a class="saltar" href="#contenido">Ir al contenido</a>
 
 <header class="barra barra--abajo">
   <a class="barra__marca" href="index.html">
@@ -32,17 +35,902 @@
   </div>
 </header>
 
-<main class="pronto">
-  <div class="copia copia--suelta pronto__caja">
-    <ul class="tipos" aria-label="Estado"><li class="tipo tipo--normal">En construcción</li></ul>
-    <h1>Wiki</h1>
-    <p>Aquí irá todo lo que hace falta saber para jugar: comandos, rangos, eventos y cómo funciona cada zona. La estamos escribiendo; mientras tanto, pregunta lo que necesites en el Discord.</p>
-    <div class="portada__acciones">
-      <a class="pastilla pastilla--oro" href="index.html">Volver al inicio</a>
-      <a class="pastilla pastilla--vidrio" href="https://discord.gg/PDzhV7CnhG" rel="noopener noreferrer" target="_blank">Avisos en el Discord</a>
-    </div>
+<div class="wiki__cuerpo">
+<aside class="lado">
+  <a class="lado__inicio" href="#inicio">Todos los módulos</a>
+  <nav aria-label="Módulos">
+    <h2>Para empezar</h2>
+    <ul>
+      <li><a href="#primeros-pasos">Primeros pasos</a></li>
+      <li><a href="#pokepad">PokePad</a></li>
+      <li><a href="#monedas">Monedas</a></li>
+      <li><a href="#dinero">Ganar CobbleDollars</a></li>
+    </ul>
+    <h2>Tus Pokémon</h2>
+    <ul>
+      <li><a href="#spawns">Qué Pokémon salen</a></li>
+      <li><a href="#hombro">Pokémon al hombro</a></li>
+      <li><a href="#shiny">Shiny</a></li>
+      <li><a href="#variantes">Variantes y auras</a></li>
+      <li><a href="#guarderia">Guardería</a></li>
+      <li><a href="#modificadores">Modificadores</a></li>
+      <li><a href="#pokedex">Pokédex</a></li>
+      <li><a href="#cazas">Cazas</a></li>
+      <li><a href="#safari">Safari</a></li>
+    </ul>
+    <h2>Combates y desafíos</h2>
+    <ul>
+      <li><a href="#gimnasios">Gimnasios y medallas</a></li>
+      <li><a href="#clasificatorias">Clasificatorias</a></li>
+      <li><a href="#torre-batalla">Torre Batalla</a></li>
+      <li><a href="#dungeons">Dungeons</a></li>
+      <li><a href="#jefes">Jefes alfa y primordiales</a></li>
+      <li><a href="#sets">Armaduras con efecto</a></li>
+      <li><a href="#reforja">Calidades y Mesa de Reforja</a></li>
+    </ul>
+    <h2>Progreso y premios</h2>
+    <ul>
+      <li><a href="#misiones">Misiones</a></li>
+      <li><a href="#trabajos">Trabajos</a></li>
+      <li><a href="#calendario">Calendario</a></li>
+      <li><a href="#gacha-diario">Gacha diario</a></li>
+      <li><a href="#pase">Pase de Batalla</a></li>
+      <li><a href="#bingo">Bingo</a></li>
+      <li><a href="#pokeparadas">PokéParadas</a></li>
+      <li><a href="#eventos">Eventos</a></li>
+    </ul>
+    <h2>Comercio y compras</h2>
+    <ul>
+      <li><a href="#tienda">Tienda del PokePad</a></li>
+      <li><a href="#gts">GTS</a></li>
+      <li><a href="#wondertrade">WonderTrade</a></li>
+      <li><a href="#vitrinas">Vitrinas</a></li>
+      <li><a href="#bazar">Bazar</a></li>
+      <li><a href="#tesoros">Tesoros</a></li>
+      <li><a href="#kits">Kits y Bendiciones</a></li>
+      <li><a href="#rangos">Rangos</a></li>
+      <li><a href="#cosmeticos">Cosméticos</a></li>
+      <li><a href="#stickers">Stickers para Poké Balls</a></li>
+      <li><a href="#mochila">Mochila</a></li>
+    </ul>
+    <h2>Clanes y comunidad</h2>
+    <ul>
+      <li><a href="#clanes">Clanes</a></li>
+      <li><a href="#chat">Chat</a></li>
+      <li><a href="#reglamento">Reglamento</a></li>
+      <li><a href="#comandos">Comandos y teclas</a></li>
+    </ul>
+  </nav>
+</aside>
+
+<main id="contenido">
+  <div class="buscador" role="search">
+    <label for="buscar">Buscar en la wiki</label>
+    <input id="buscar" type="search" placeholder="Día de Pago, chunk, llave…" autocomplete="off" spellcheck="false">
   </div>
+  <section class="hallazgos" id="hallazgos" aria-live="polite" hidden></section>
+
+  <div class="indice" id="inicio">
+    <header class="portadilla">
+      <h1 tabindex="-1">Wiki de Legacy</h1>
+      <p>Cómo funciona cada cosa de la red, módulo por módulo. La de Glitch irá aparte, cuando esté lista.</p>
+    </header>
+    <section class="grupo">
+      <h2>Para empezar</h2>
+      <ul class="apps">
+        <li><a href="#primeros-pasos"><span class="app"><img src="assets/img/wiki/wiki.png" alt="" width="48" height="48" loading="lazy"></span><strong>Primeros pasos</strong><span>Cómo entrar, moverte entre servidores y qué viaja contigo.</span></a></li>
+        <li><a href="#pokepad"><span class="app"><img src="assets/img/wiki/pokebuilder.png" alt="" width="48" height="50" loading="lazy"></span><strong>PokePad</strong><span>El teléfono desde el que se maneja casi todo.</span></a></li>
+        <li><a href="#monedas"><span class="app"><img src="assets/img/wiki/arceuscoin.png" alt="" width="48" height="46" loading="lazy"></span><strong>Monedas</strong><span>CobbleDollars, ArceusCoins, BP y las demás.</span></a></li>
+        <li><a href="#dinero"><span class="app"><img src="assets/img/wiki/atm.png" alt="" width="48" height="46" loading="lazy"></span><strong>Ganar CobbleDollars</strong><span>Día de Pago, Fiebre Dorada, Paga Extra y otras formas de hacer dinero.</span></a></li>
+      </ul>
+    </section>
+    <section class="grupo">
+      <h2>Tus Pokémon</h2>
+      <ul class="apps">
+        <li><a href="#spawns"><span class="app"><img src="assets/img/wiki/rtp.png" alt="" width="48" height="46" loading="lazy"></span><strong>Qué Pokémon salen</strong><span>Las generaciones de cada servidor y cómo se consiguen los legendarios.</span></a></li>
+        <li><a href="#hombro"><span class="app"><img src="assets/img/wiki/ditto.png" alt="" width="50" height="34" loading="lazy"></span><strong>Pokémon al hombro</strong><span>Cuáles se suben, cómo se hace y qué efecto te dan.</span></a></li>
+        <li><a href="#shiny"><span class="app"><img src="assets/img/wiki/collar_iris.png" alt="" width="35" height="49" loading="lazy"></span><strong>Shiny</strong><span>Qué sube la probabilidad y cómo se combina.</span></a></li>
+        <li><a href="#variantes"><span class="app"><img src="assets/img/wiki/manzana.png" alt="" width="42" height="48" loading="lazy"></span><strong>Variantes y auras</strong><span>Auras con efectos que cambian cómo se ve tu Pokémon.</span></a></li>
+        <li><a href="#guarderia"><span class="app"><img src="assets/img/wiki/guarderia.png" alt="" width="48" height="48" loading="lazy"></span><strong>Guardería</strong><span>Crianza sin sacar a los padres de tu equipo.</span></a></li>
+        <li><a href="#modificadores"><span class="app"><img src="assets/img/wiki/chapa_oro.png" alt="" width="48" height="36" loading="lazy"></span><strong>Modificadores</strong><span>Chapas para dejar los IV a tu gusto o volverlo shiny.</span></a></li>
+        <li><a href="#pokedex"><span class="app"><img src="assets/img/wiki/pokedex.png" alt="" width="48" height="46" loading="lazy"></span><strong>Pokédex</strong><span>Fichas completas y premios por ir llenándola.</span></a></li>
+        <li><a href="#cazas"><span class="app"><img src="assets/img/wiki/cazas.png" alt="" width="48" height="50" loading="lazy"></span><strong>Cazas</strong><span>Encargos diarios de captura y crianza.</span></a></li>
+        <li><a href="#safari"><span class="app"><img src="assets/img/wiki/safari.png" alt="" width="48" height="50" loading="lazy"></span><strong>Safari</strong><span>Media hora para capturar con Safari Balls.</span></a></li>
+      </ul>
+    </section>
+    <section class="grupo">
+      <h2>Combates y desafíos</h2>
+      <ul class="apps">
+        <li><a href="#gimnasios"><span class="app"><img src="assets/img/wiki/gym.png" alt="" width="48" height="50" loading="lazy"></span><strong>Gimnasios y medallas</strong><span>Las ligas de Kanto a Teselia, con premio por cada medalla.</span></a></li>
+        <li><a href="#clasificatorias"><span class="app"><img src="assets/img/wiki/clasificatorias.png" alt="" width="48" height="44" loading="lazy"></span><strong>Clasificatorias</strong><span>El competitivo de la red, por temporadas.</span></a></li>
+        <li><a href="#torre-batalla"><span class="app"><img src="assets/img/wiki/ranked.png" alt="" width="48" height="44" loading="lazy"></span><strong>Torre Batalla</strong><span>Combates seguidos hasta que pierdas.</span></a></li>
+        <li><a href="#dungeons"><span class="app"><img src="assets/img/wiki/dungeons.png" alt="" width="44" height="50" loading="lazy"></span><strong>Dungeons</strong><span>Mazmorras de hasta 4 jugadores, con jefe y botín propio.</span></a></li>
+        <li><a href="#jefes"><span class="app"><img src="assets/img/wiki/evento.png" alt="" width="40" height="46" loading="lazy"></span><strong>Jefes alfa y primordiales</strong><span>Peleas de muchos jugadores contra una sola vida.</span></a></li>
+        <li><a href="#sets"><span class="app"><img src="assets/img/wiki/chapa_plata.png" alt="" width="48" height="36" loading="lazy"></span><strong>Armaduras con efecto</strong><span>Los sets de Pokémon, sus niveles y qué hace cada uno.</span></a></li>
+        <li><a href="#reforja"><span class="app"><img src="assets/img/wiki/mesa_reforja.png" alt="" width="48" height="48" loading="lazy"></span><strong>Calidades y Mesa de Reforja</strong><span>Sube la calidad de armas y armaduras en una ruleta.</span></a></li>
+      </ul>
+    </section>
+    <section class="grupo">
+      <h2>Progreso y premios</h2>
+      <ul class="apps">
+        <li><a href="#misiones"><span class="app"><img src="assets/img/wiki/misiones.png" alt="" width="48" height="50" loading="lazy"></span><strong>Misiones</strong><span>El libro de misiones y la flecha que te guía.</span></a></li>
+        <li><a href="#trabajos"><span class="app"><img src="assets/img/wiki/jobs.png" alt="" width="48" height="50" loading="lazy"></span><strong>Trabajos</strong><span>Ocho oficios con dinero, niveles y una ventaja propia.</span></a></li>
+        <li><a href="#calendario"><span class="app"><img src="assets/img/wiki/calendario.png" alt="" width="40" height="48" loading="lazy"></span><strong>Calendario</strong><span>Un premio por día jugado.</span></a></li>
+        <li><a href="#gacha-diario"><span class="app"><img src="assets/img/wiki/gacha_diario.png" alt="" width="48" height="46" loading="lazy"></span><strong>Gacha diario</strong><span>Una llave gratis por cada día que juegas.</span></a></li>
+        <li><a href="#pase"><span class="app"><img src="assets/img/wiki/pase.png" alt="" width="44" height="40" loading="lazy"></span><strong>Pase de Batalla</strong><span>50 niveles que se renuevan cada mes.</span></a></li>
+        <li><a href="#bingo"><span class="app"><img src="assets/img/wiki/bingo.png" alt="" width="48" height="48" loading="lazy"></span><strong>Bingo</strong><span>Un cartón de misiones nuevo cada mes.</span></a></li>
+        <li><a href="#pokeparadas"><span class="app"><img src="assets/img/wiki/pwarps.png" alt="" width="48" height="50" loading="lazy"></span><strong>PokéParadas</strong><span>Paradas repartidas por el mundo que dan objetos.</span></a></li>
+        <li><a href="#eventos"><span class="app"><img src="assets/img/wiki/evento.png" alt="" width="40" height="46" loading="lazy"></span><strong>Eventos</strong><span>Halloween, Navidad y lo que venga.</span></a></li>
+      </ul>
+    </section>
+    <section class="grupo">
+      <h2>Comercio y compras</h2>
+      <ul class="apps">
+        <li><a href="#tienda"><span class="app"><img src="assets/img/wiki/shop.png" alt="" width="48" height="50" loading="lazy"></span><strong>Tienda del PokePad</strong><span>Lo que vende el servidor.</span></a></li>
+        <li><a href="#gts"><span class="app"><img src="assets/img/wiki/gts.png" alt="" width="48" height="50" loading="lazy"></span><strong>GTS</strong><span>El mercado entre jugadores de toda la red.</span></a></li>
+        <li><a href="#wondertrade"><span class="app"><img src="assets/img/wiki/wondertrade.png" alt="" width="48" height="50" loading="lazy"></span><strong>WonderTrade</strong><span>Das uno y recibes otro al azar.</span></a></li>
+        <li><a href="#vitrinas"><span class="app"><img src="assets/img/wiki/shop.png" alt="" width="48" height="50" loading="lazy"></span><strong>Vitrinas</strong><span>Tu propia tienda en el terreno del clan.</span></a></li>
+        <li><a href="#bazar"><span class="app"><img src="assets/img/wiki/warps.png" alt="" width="48" height="50" loading="lazy"></span><strong>Bazar</strong><span>El directorio de puestos, con viaje directo.</span></a></li>
+        <li><a href="#tesoros"><span class="app"><img src="assets/img/wiki/crates.png" alt="" width="48" height="46" loading="lazy"></span><strong>Tesoros</strong><span>Cofres de Pokémon con skin, rarezas y premio asegurado.</span></a></li>
+        <li><a href="#kits"><span class="app"><img src="assets/img/wiki/kits.png" alt="" width="48" height="44" loading="lazy"></span><strong>Kits y Bendiciones</strong><span>El kit inicial, los de rango, los exclusivos y el premio diario por 30 días.</span></a></li>
+        <li><a href="#rangos"><span class="app"><img src="assets/img/wiki/mejoras.png" alt="" width="44" height="45" loading="lazy"></span><strong>Rangos</strong><span>Qué cambia al subir de rango.</span></a></li>
+        <li><a href="#cosmeticos"><span class="app"><img src="assets/img/wiki/cosmetics.png" alt="" width="48" height="48" loading="lazy"></span><strong>Cosméticos</strong><span>Sombreros, mascotas, pines y peinados.</span></a></li>
+        <li><a href="#stickers"><span class="app"><img src="assets/img/wiki/sticker.png" alt="" width="44" height="44" loading="lazy"></span><strong>Stickers para Poké Balls</strong><span>Efectos al sacar a tu Pokémon.</span></a></li>
+        <li><a href="#mochila"><span class="app"><img src="assets/img/wiki/mochila.png" alt="" width="48" height="48" loading="lazy"></span><strong>Mochila</strong><span>Espacio extra que te sigue por toda la red.</span></a></li>
+      </ul>
+    </section>
+    <section class="grupo">
+      <h2>Clanes y comunidad</h2>
+      <ul class="apps">
+        <li><a href="#clanes"><span class="app"><img src="assets/img/wiki/clanes.png" alt="" width="48" height="50" loading="lazy"></span><strong>Clanes</strong><span>Fundar uno, subirlo de nivel, terreno y alianzas.</span></a></li>
+        <li><a href="#chat"><span class="app"><img src="assets/img/wiki/novedades.png" alt="" width="36" height="42" loading="lazy"></span><strong>Chat</strong><span>Hablar en tu servidor o con toda la red.</span></a></li>
+        <li><a href="#reglamento"><span class="app"><img src="assets/img/wiki/reglamento.png" alt="" width="48" height="50" loading="lazy"></span><strong>Reglamento</strong><span>Dónde leer las normas.</span></a></li>
+        <li><a href="#comandos"><span class="app"><img src="assets/img/wiki/wiki.png" alt="" width="48" height="48" loading="lazy"></span><strong>Comandos y teclas</strong><span>Todos los que usa un jugador, juntos.</span></a></li>
+      </ul>
+    </section>
+  </div>
+
+  <article class="modulo" id="primeros-pasos" aria-labelledby="primeros-pasos-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/wiki.png" alt="" width="72" height="72" loading="lazy"></span>
+      <div><h2 id="primeros-pasos-t" tabindex="-1">Primeros pasos</h2><p>Cómo entrar, moverte entre servidores y qué viaja contigo.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Dirección</dt><dd><code>incnovadittos.net</code></dd></div><div><dt>Abrir el PokePad</dt><dd>tecla <kbd>V</kbd></dd></div><div><dt>Abrir la mochila</dt><dd>tecla <kbd>B</kbd></dd></div></dl>
+<p>Legacy es el modo clásico de la red: capturas, crías, haces misiones y mejoras a tu ritmo. Está repartido en varios servidores que comparten tus datos, así que da igual en cuál estés.</p>
+<h3 id="primeros-pasos-entrar">Entrar</h3>
+<ol>
+  <li>Instala el modpack desde el <a href="launcher.html">launcher</a>.</li>
+  <li>Abre el juego y toca el botón CobbleMMO del menú principal. Te conecta solo, sin escribir ninguna dirección.</li>
+  <li>La primera vez apareces en el Lobby. Desde ahí eliges a qué servidor ir.</li>
+</ol>
+<h3 id="primeros-pasos-servidores">Los servidores de Legacy</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Servidor</th><th scope="col">Comando</th><th scope="col">Qué hay</th></tr></thead><tbody><tr><th scope="row">Lobby</th><td><code>/lobby</code></td><td>El punto de encuentro. No salen Pokémon salvajes ni mobs. Aquí se juegan las Clasificatorias.</td></tr><tr><th scope="row">Kanto/Johto</th><td><code>/kanto</code></td><td>El mapa de las regiones, con los entrenadores y sus gimnasios. Salen Pokémon de la 1.ª y la 2.ª generación.</td></tr><tr><th scope="row">Survival</th><td><code>/survival</code></td><td>Supervivencia, con Pokémon de la 6.ª a la 9.ª generación.</td></tr></tbody></table></div>
+<p>También sirve <code>/servidor &lt;nombre&gt;</code>. Si un servidor está cerrado por mantenimiento, el comando te avisa y te quedas donde estás.</p>
+<h3 id="primeros-pasos-viaja">Qué viaja contigo</h3>
+<p>Al cambiar de servidor te llevas el equipo, el PC, el inventario, la mochila, el dinero, las misiones, las medallas, la Pokédex, el clan y los cosméticos. Los bloques que pusiste y tu terreno se quedan en el mundo donde están.</p>
+<p class="nota">Al entrar puedes quedarte quieto uno o dos segundos mientras se cargan tus datos. Es normal: evita que se pierda algo por el camino.</p>
+<h3 id="primeros-pasos-primer-dia">Un buen primer día</h3>
+<ol>
+  <li>Reclama el Kit Inicial en la app <a href="#kits">Kits</a>.</li>
+  <li>Abre <a href="#trabajos">Trabajos</a> y elige uno. Se cobra desde la primera acción.</li>
+  <li>Mira las <a href="#misiones">Misiones</a>: además de sus premios, dan ArceusCoins.</li>
+  <li>Juega 30 minutos para abrir el <a href="#calendario">Calendario</a> y una hora para la llave del <a href="#gacha-diario">Gacha diario</a>.</li>
+  <li>Enséñale Día de Pago a un Pokémon y empieza a <a href="#dinero">ganar CobbleDollars peleando</a>.</li>
+</ol>
+    <nav class="seguir" aria-label="Otros módulos"><span></span><a href="#pokepad"><span>Siguiente</span>PokePad</a></nav>
+  </article>
+
+  <article class="modulo" id="pokepad" aria-labelledby="pokepad-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/pokebuilder.png" alt="" width="72" height="75" loading="lazy"></span>
+      <div><h2 id="pokepad-t" tabindex="-1">PokePad</h2><p>El teléfono desde el que se maneja casi todo.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Abrir</dt><dd>tecla <kbd>V</kbd> o <code>/menu</code></dd></div><div><dt>Cambiar la tecla</dt><dd>Opciones → Controles</dd></div></dl>
+<p>Casi todo lo de esta wiki se abre desde el PokePad. Las apps se pueden reordenar a tu gusto. Hay dos temas fijos, Juicio Oscuro y Juicio Dorado, y durante los eventos el teléfono cambia de aspecto.</p>
+<h3 id="pokepad-apps">Las apps</h3>
+<div class="tabla"><table><thead><tr><th scope="col">App</th><th scope="col">Para qué sirve</th></tr></thead><tbody><tr><th scope="row">Pokédex</th><td>Fichas de cada especie, movimientos y premios por completarla. <a href="#pokedex">Ver módulo</a></td></tr><tr><th scope="row">Cosméticos</th><td>Sombreros, mascotas y pines. <a href="#cosmeticos">Ver módulo</a></td></tr><tr><th scope="row">Trabajos</th><td>Ocho oficios que dan dinero y ventajas. <a href="#trabajos">Ver módulo</a></td></tr><tr><th scope="row">Misiones</th><td>El libro de misiones. <a href="#misiones">Ver módulo</a></td></tr><tr><th scope="row">Bazar</th><td>Los puestos de otros jugadores y clanes. <a href="#bazar">Ver módulo</a></td></tr><tr><th scope="row">Clan</th><td>Miembros, banco, terreno y alianzas. <a href="#clanes">Ver módulo</a></td></tr><tr><th scope="row">Dungeons</th><td>Mazmorras en grupo. <a href="#dungeons">Ver módulo</a></td></tr><tr><th scope="row">GTS</th><td>Mercado entre jugadores. <a href="#gts">Ver módulo</a></td></tr><tr><th scope="row">Tienda</th><td>La tienda del servidor. <a href="#tienda">Ver módulo</a></td></tr><tr><th scope="row">ATM</th><td>Tus saldos en todas las monedas. <a href="#monedas">Ver módulo</a></td></tr><tr><th scope="row">Safari</th><td>Zona de captura con tiempo limitado. <a href="#safari">Ver módulo</a></td></tr><tr><th scope="row">Cazas</th><td>Encargos de captura y crianza. <a href="#cazas">Ver módulo</a></td></tr><tr><th scope="row">Kits</th><td>Kits de rango, exclusivos y Bendiciones. <a href="#kits">Ver módulo</a></td></tr><tr><th scope="row">Mochila</th><td>Tu espacio extra. <a href="#mochila">Ver módulo</a></td></tr><tr><th scope="row">Clasificatorias</th><td>El competitivo de la red. <a href="#clasificatorias">Ver módulo</a></td></tr><tr><th scope="row">Gyms</th><td>Los gimnasios y sus medallas. <a href="#gimnasios">Ver módulo</a></td></tr><tr><th scope="row">WonderTrade</th><td>Intercambio a ciegas. <a href="#wondertrade">Ver módulo</a></td></tr><tr><th scope="row">PC y Curar</th><td>Tu PC y la curación desde cualquier sitio. Desde el rango Investigador.</td></tr><tr><th scope="row">Guardería</th><td>Crianza. <a href="#guarderia">Ver módulo</a></td></tr><tr><th scope="row">Tesoros</th><td>Los cofres. <a href="#tesoros">Ver módulo</a></td></tr><tr><th scope="row">Modificadores</th><td>Las chapas de IV y shiny. <a href="#modificadores">Ver módulo</a></td></tr><tr><th scope="row">Mejoras</th><td>Subir de rango. <a href="#rangos">Ver módulo</a></td></tr><tr><th scope="row">Bingo, Calendario y Pase</th><td>Lo que se renueva cada mes. <a href="#bingo">Bingo</a>, <a href="#calendario">Calendario</a> y <a href="#pase">Pase</a></td></tr><tr><th scope="row">Evento</th><td>Solo aparece mientras hay un evento activo. <a href="#eventos">Ver módulo</a></td></tr><tr><th scope="row">Noticias y Reglamento</th><td>Los avisos del staff y las normas.</td></tr></tbody></table></div>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#primeros-pasos"><span>Anterior</span>Primeros pasos</a><a href="#monedas"><span>Siguiente</span>Monedas</a></nav>
+  </article>
+
+  <article class="modulo" id="monedas" aria-labelledby="monedas-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/arceuscoin.png" alt="" width="64" height="62" loading="lazy"></span>
+      <div><h2 id="monedas-t" tabindex="-1">Monedas</h2><p>CobbleDollars, ArceusCoins, BP y las demás.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Ver tus saldos</dt><dd>app ATM</dd></div></dl>
+<div class="tabla"><table><thead><tr><th scope="col">Moneda</th><th scope="col">Cómo se consigue</th><th scope="col">En qué se gasta</th></tr></thead><tbody><tr><th scope="row">CobbleDollars</th><td>Combates, <a href="#trabajos">Trabajos</a>, <a href="#cazas">Cazas</a>, <a href="#gimnasios">medallas</a>, <a href="#dungeons">Dungeons</a> y ventas</td><td>Tienda, GTS, vitrinas, clanes, Torre Batalla y Safari</td></tr><tr><th scope="row">ArceusCoins (AC)</th><td>Misiones y <a href="tienda.html">la tienda web</a></td><td>Cofres, rangos, kits, cosméticos, chapas y manzanas</td></tr><tr><th scope="row">Puntos de Batalla (BP)</th><td><a href="#torre-batalla">Torre Batalla</a>, <a href="#clasificatorias">Clasificatorias</a> y <a href="#dungeons">Dungeons</a></td><td>Tienda competitiva y opciones de la Guardería</td></tr><tr><th scope="row">Safari Points (SP)</th><td>Capturando dentro del Safari</td><td>La tienda del Safari</td></tr><tr><th scope="row">Puntos de evento</th><td>Durante los eventos</td><td>La tienda del evento</td></tr></tbody></table></div>
+<h3 id="monedas-pagar">Pagarle a otro jugador</h3>
+<p>Usa <code>/cobbledollars pay &lt;jugador&gt; &lt;cantidad&gt;</code>. Si vendes algo de valor, hazlo por el <a href="#gts">GTS</a> o una <a href="#vitrinas">vitrina</a>: ahí el cambio es seguro y nadie depende de la palabra del otro.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#pokepad"><span>Anterior</span>PokePad</a><a href="#dinero"><span>Siguiente</span>Ganar CobbleDollars</a></nav>
+  </article>
+
+  <article class="modulo" id="dinero" aria-labelledby="dinero-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/atm.png" alt="" width="72" height="69" loading="lazy"></span>
+      <div><h2 id="dinero-t" tabindex="-1">Ganar CobbleDollars</h2><p>Día de Pago, Fiebre Dorada, Paga Extra y otras formas de hacer dinero.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Día de Pago</dt><dd>nivel × 5 por golpe</dd></div><div><dt>Fiebre Dorada</dt><dd>nivel × 5 por rival</dd></div><div><dt>Paga Extra</dt><dd>duplica lo anterior</dd></div></dl>
+<p>Hay tres movimientos que aquí sí pagan de verdad. Lo que juntes con ellos se suma durante el combate y se cobra al ganar, aparte del dinero normal por la victoria.</p>
+<h3 id="dinero-movimientos">Los tres movimientos</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Movimiento</th><th scope="col">Cuánto da</th><th scope="col">Con un Pokémon de nivel 50</th><th scope="col">De nivel 100</th></tr></thead><tbody><tr><th scope="row">Día de Pago</th><td>Nivel del Pokémon × 5 por cada golpe que haga daño</td><td>250 por golpe</td><td>500 por golpe</td></tr><tr><th scope="row">Fiebre Dorada</th><td>Nivel del Pokémon × 5 por cada rival dañado</td><td>250, o 500 si le das a los dos en un doble</td><td>500, o 1.000 en un doble</td></tr><tr><th scope="row">Paga Extra</th><td>Duplica todo lo que sumaron los otros dos en ese combate</td><td>×2</td><td>×2</td></tr></tbody></table></div>
+<p>Por ejemplo, seis golpes de Día de Pago con un Pokémon de nivel 50 son 1.500 CobbleDollars. Si en ese combate alguien de tu equipo usó Paga Extra, son 3.000.</p>
+<h3 id="dinero-reglas">Lo que hay que saber</h3>
+<ul>
+  <li>Hay que ganar. Si huyes, pierdes o capturas al rival, los movimientos no pagan.</li>
+  <li>El golpe tiene que hacer daño. Contra un tipo Fantasma, Día de Pago no hace nada y no paga; tampoco si el rival se protege o fallas.</li>
+  <li>Funciona contra Pokémon salvajes y entrenadores. Contra otros jugadores no da dinero.</li>
+  <li>No hay tope por combate: cuantos más golpes aguante el rival, más sacas.</li>
+  <li>Paga Extra basta con usarla una vez. Sola no da nada, y no duplica el dinero normal de la victoria.</li>
+</ul>
+<h3 id="dinero-quien">Quién los aprende</h3>
+<p><strong>Día de Pago</strong> lo aprenden Meowth, Persian (también los de Alola y Galar) y Perrserker al nivel 12. Por MT lo pueden aprender muchos más:</p>
+<p class="lista-larga">Eevee y todas sus evoluciones · Pikachu y Raichu · Snorlax y Munchlax · Slowpoke, Slowbro y Slowking · Psyduck y Golduck · Mankey, Primeape y Annihilape · Litten, Torracat e Incineroar · Purrloin y Liepard · Skitty y Delcatty · Espurr y Meowstic · Indeedee · Nidoqueen y Nidoking · Rhydon y Rhyperior · Hoppip, Skiploom y Jumpluff · Fearow · Rapidash · Seel · Mewtwo · Mew · Zeraora · Calyrex</p>
+<p>La MT se imprime en la Máquina MT con 2 Gemas normales y 1 Bolsa de monedas reliquia.</p>
+<p><strong>Fiebre Dorada</strong> solo la aprende Gholdengo, al nivel 56.</p>
+<p><strong>Paga Extra</strong> no se aprende por nivel, MT ni huevo. Es un movimiento especial que solo sirve si tu Pokémon ya lo trae, por ejemplo de un evento. Pueden tenerlo Pikachu, Raichu, Meowth, Persian, Snorlax, Munchlax, Magikarp, Gyarados, Delibird, Jirachi, Greninja, Inkay, Malamar, Rockruff (Crepuscular) y Zoroark de Hisui.</p>
+<h3 id="dinero-victoria">El dinero por ganar</h3>
+<p>Vencer a un Pokémon salvaje o a un entrenador ya paga, aunque no uses ninguno de esos movimientos. Depende del nivel del rival, y si lleva varios Pokémon se suman los niveles antes de calcular. Por eso un equipo de tres paga bastante más que tres salvajes sueltos.</p>
+<div class="tabla"><table><thead><tr><th scope="col">Niveles del rival, sumados</th><th scope="col">CobbleDollars, más o menos</th></tr></thead><tbody><tr><th scope="row">10</th><td>15 a 29</td></tr><tr><th scope="row">25</th><td>94 a 188</td></tr><tr><th scope="row">50</th><td>375 a 749</td></tr><tr><th scope="row">75</th><td>844 a 1.688</td></tr><tr><th scope="row">100</th><td>1.500 a 2.999</td></tr><tr><th scope="row">150 (tres de nivel 50)</th><td>3.375 a 6.749</td></tr></tbody></table></div>
+<h3 id="dinero-otras">Otras formas de ganar</h3>
+<ul>
+  <li><a href="#trabajos">Trabajos</a>: hasta 15.000 por hora con el oficio activo, más un premio cada ciertos niveles.</li>
+  <li><a href="#cazas">Cazas</a>: de 1.500 a 25.000 por encargo.</li>
+  <li><a href="#dungeons">Dungeons</a>: de 5.000 a 40.000 por partida, según la dificultad.</li>
+  <li><a href="#gimnasios">Medallas</a>: de 5.000 a 60.000, una vez por medalla.</li>
+  <li>Vender en el <a href="#gts">GTS</a> o en tu propia <a href="#vitrinas">vitrina</a>.</li>
+</ul>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#monedas"><span>Anterior</span>Monedas</a><a href="#spawns"><span>Siguiente</span>Qué Pokémon salen</a></nav>
+  </article>
+
+  <article class="modulo" id="spawns" aria-labelledby="spawns-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/rtp.png" alt="" width="72" height="69" loading="lazy"></span>
+      <div><h2 id="spawns-t" tabindex="-1">Qué Pokémon salen</h2><p>Las generaciones de cada servidor y cómo se consiguen los legendarios.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Kanto/Johto</dt><dd>1.ª y 2.ª generación</dd></div><div><dt>Survival</dt><dd>6.ª a 9.ª generación</dd></div><div><dt>Legendarios</dt><dd>no salen solos</dd></div></dl>
+<p>Cada servidor tiene su propia fauna. Si buscas una especie concreta, primero mira en qué generación está.</p>
+<div class="tabla"><table><thead><tr><th scope="col">Servidor</th><th scope="col">Qué sale</th></tr></thead><tbody><tr><th scope="row">Kanto/Johto</th><td>1.ª y 2.ª generación, sin formas regionales</td></tr><tr><th scope="row">Survival</th><td>6.ª a 9.ª generación, más las formas de Alola, Galar, Hisui y Paldea</td></tr><tr><th scope="row">Lobby</th><td>Nada</td></tr></tbody></table></div>
+<h3 id="spawns-legendarios">Legendarios y míticos</h3>
+<p>No aparecen de forma natural en ningún servidor, y pescar o poner un Poké Señuelo no cambia eso. Se consiguen al final de algunas <a href="#dungeons">Dungeons</a>, en cofres de <a href="#tesoros">Tesoros</a> y en eventos del staff. Los ultraentes y los Pokémon paradoja sí salen en estado salvaje.</p>
+<h3 id="spawns-ghast">Gastly en el Nether</h3>
+<p>En el Nether los Ghast no aparecen: en su lugar sale un Gastly de nivel 20 a 40, donde la generación del servidor lo permita.</p>
+<h3 id="spawns-limpieza">La limpieza</h3>
+<p>Cada cierto tiempo el servidor borra los objetos tirados en el suelo, los Pokémon salvajes y los mobs hostiles, para que no haya lag. Avisa 60, 30 y 10 segundos antes. Nunca borra Pokémon con dueño, shiny, en combate o con nombre, ni legendarios, míticos o ultraentes.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#dinero"><span>Anterior</span>Ganar CobbleDollars</a><a href="#hombro"><span>Siguiente</span>Pokémon al hombro</a></nav>
+  </article>
+
+  <article class="modulo" id="hombro" aria-labelledby="hombro-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/ditto.png" alt="" width="75" height="51" loading="lazy"></span>
+      <div><h2 id="hombro-t" tabindex="-1">Pokémon al hombro</h2><p>Cuáles se suben, cómo se hace y qué efecto te dan.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Cuántos caben</dt><dd>dos, uno por hombro</dd></div><div><dt>Quiénes pueden</dt><dd>109 Pokémon</dd></div><div><dt>Nivel máximo del efecto</dt><dd>II</dd></div></dl>
+<p>Los Pokémon pequeños se pueden llevar encima mientras exploras. Además de acompañarte, algunos te dan un efecto de poción que dura mientras sigan ahí.</p>
+<h3 id="hombro-subir">Cómo subirlo</h3>
+<ol>
+  <li>Saca al Pokémon de su Poké Ball.</li>
+  <li>Interactúa con él y elige <strong>Hombro</strong> en la rueda.</li>
+  <li>Para llevar dos, repite con otro: va al hombro que quede libre.</li>
+</ol>
+<p>Para bajarlo, selecciónalo en tu equipo y pulsa la misma tecla con la que lo sacas. Vuelve a su Poké Ball.</p>
+<h3 id="hombro-efectos">Cómo funcionan los efectos</h3>
+<ul>
+  <li>Cada especie tiene el suyo, y hay especies que no dan ninguno.</li>
+  <li>Los dos hombros suman. Si los dos dan el mismo efecto, vale el de nivel más alto; no se acumulan.</li>
+  <li>Ningún efecto pasa del nivel II.</li>
+  <li>Al bajar al Pokémon, el efecto se apaga solo a los pocos segundos.</li>
+  <li>Viaja contigo: si cambias de servidor con el Pokémon encima, el efecto vuelve al llegar.</li>
+</ul>
+<div class="tabla"><table><thead><tr><th scope="col">Pokémon</th><th scope="col">Efecto</th></tr></thead><tbody><tr><th scope="row">Minior</th><td>Caída lenta I y Supersalto II</td></tr></tbody></table></div>
+<p class="nota">Los efectos de las demás especies los ajusta el staff y pueden cambiar. Para saber cuál da el tuyo, súbelo al hombro y mira los íconos de efecto de tu inventario.</p>
+<h3 id="hombro-lista">Quiénes se pueden subir</h3>
+<p>Estos son los 109. Si el tuyo no está, la opción Hombro no sale en la rueda.</p>
+<div class="tabla"><table class="tabla--texto"><thead><tr><th scope="col">Generación</th><th scope="col">Pokémon</th></tr></thead><tbody><tr><th scope="row">1.ª generación</th><td>Pikachu, Eevee, Squirtle, Caterpie, Weedle, Pidgey, Spearow, Nidoran♀, Nidoran♂, Zubat, Mew</td></tr><tr><th scope="row">2.ª generación</th><td>Pichu, Cleffa, Igglybuff, Togepi, Totodile, Spinarak, Bellossom, Wooper, Murkrow, Unown, Teddiursa, Tyrogue, Smoochum, Larvitar, Celebi</td></tr><tr><th scope="row">3.ª generación</th><td>Treecko, Zigzagoon, Taillow, Ralts, Skitty, Sableye, Plusle, Minun, Swablu, Anorith, Shuppet, Beldum, Jirachi</td></tr><tr><th scope="row">4.ª generación</th><td>Turtwig, Starly, Kricketot, Budew, Combee, Pachirisu, Chingling, Stunky, Bonsly, Mime Jr., Chatot, Riolu, Phione, Manaphy, Shaymin</td></tr><tr><th scope="row">5.ª generación</th><td>Victini, Tepig, Purrloin, Pidove, Roggenrola, Sewaddle, Petilil, Dwebble, Archen, Zorua, Solosis, Vanillite, Joltik, Tynamo, Elgyem, Litwick</td></tr><tr><th scope="row">6.ª generación</th><td>Fletchling, Scatterbug, Flabébé, Espurr, Swirlix, Skrelp, Dedenne, Klefki</td></tr><tr><th scope="row">7.ª generación</th><td>Litten, Popplio, Cutiefly, Rockruff, Fomantis, Morelull, Comfey, Minior, Togedemaru, Mimikyu, Marshadow</td></tr><tr><th scope="row">8.ª generación</th><td>Sobble, Rookidee, Blipbug, Sizzlipede, Milcery, Alcremie, Dreepy</td></tr><tr><th scope="row">9.ª generación</th><td>Sprigatito, Maushold, Squawkabilly, Charcadet, Tadbulb, Shroodle, Capsakid, Flittle, Tinkatink, Glimmet, Tatsugiri, Gimmighoul (forma andante), Chien-Pao</td></tr></tbody></table></div>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#spawns"><span>Anterior</span>Qué Pokémon salen</a><a href="#shiny"><span>Siguiente</span>Shiny</a></nav>
+  </article>
+
+  <article class="modulo" id="shiny" aria-labelledby="shiny-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/collar_iris.png" alt="" width="50" height="70" loading="lazy"></span>
+      <div><h2 id="shiny-t" tabindex="-1">Shiny</h2><p>Qué sube la probabilidad y cómo se combina.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Con Investigador, Ranger o Líder</dt><dd>1 en 2.048</dd></div><div><dt>Con Alto Mando, Campeón o Leyenda</dt><dd>1 en 1.024</dd></div></dl>
+<p>Un shiny puede salir en cualquier parte: salvaje, pescando o de un huevo. Estas cosas lo hacen más probable.</p>
+<div class="tabla"><table><thead><tr><th scope="col">Qué</th><th scope="col">Cuánto ayuda</th></tr></thead><tbody><tr><th scope="row">Rango</th><td>1 en 2.048 desde Investigador y 1 en 1.024 desde Alto Mando</td></tr><tr><th scope="row">Collar Iris</th><td>×1,2, solo si lo llevas puesto en la ranura de collar</td></tr><tr><th scope="row">Trabajo de Pescador</th><td>Más shiny al pescar, según tu nivel</td></tr><tr><th scope="row">Boost personal</th><td>El que hayas conseguido. Su tiempo solo corre mientras estás conectado</td></tr><tr><th scope="row">Boost global</th><td>Para toda la red a la vez. Mientras dura, tu boost personal se pausa</td></tr><tr><th scope="row">Safari</th><td>Los rangos valen más dentro, y el ticket premium suma ×1,5</td></tr></tbody></table></div>
+<p>Se multiplican entre sí. Con un boost ×2 y el Collar Iris vas a ×2,4 sobre lo que te da tu rango. Cuando hay un boost activo lo ves en una barra arriba de la pantalla, y con <code>/shinyboost estado</code> ves el tuyo.</p>
+<h3 id="shiny-chapa">Volver shiny a un Pokémon que ya tienes</h3>
+<p>Con la Chapa Verde de <a href="#modificadores">Modificadores</a>. También puede tocarte con la <a href="#variantes">Fruta gacha</a>.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#hombro"><span>Anterior</span>Pokémon al hombro</a><a href="#variantes"><span>Siguiente</span>Variantes y auras</a></nav>
+  </article>
+
+  <article class="modulo" id="variantes" aria-labelledby="variantes-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/manzana.png" alt="" width="63" height="72" loading="lazy"></span>
+      <div><h2 id="variantes-t" tabindex="-1">Variantes y auras</h2><p>Auras con efectos que cambian cómo se ve tu Pokémon.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Cuántas por Pokémon</dt><dd>hasta 2, distintas</dd></div><div><dt>Dónde se compran</dt><dd>Árbol de las Manzanas</dd></div><div><dt>Efecto en combate</dt><dd>ninguno</dd></div></dl>
+<p>Una variante es un aspecto con aura, brillo y partículas propias. Es solo visual y se queda con el Pokémon para siempre: viaja con él al PC, en los intercambios y en el GTS. Hay cerca de 300.</p>
+<h3 id="variantes-rarezas">Rarezas</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Rareza</th><th scope="col">Cuántas hay</th><th scope="col">Salvaje, cada una</th></tr></thead><tbody><tr><th scope="row">Rara</th><td>41</td><td>1 en 30.000 a 1 en 55.000</td></tr><tr><th scope="row">Épica</th><td>51</td><td>1 en 80.000 a 1 en 150.000</td></tr><tr><th scope="row">Legendaria</th><td>55</td><td>1 en 250.000 a 1 en 1.500.000</td></tr><tr><th scope="row">Mítica</th><td>1</td><td>No sale salvaje: solo en eventos</td></tr><tr><th scope="row">Trascendente</th><td>115</td><td>Casi imposible salvaje; se consigue con su manzana</td></tr><tr><th scope="row">Dominio</th><td>30</td><td>Casi imposible salvaje; se consigue con su Sello</td></tr></tbody></table></div>
+<p>Un Pokémon que ya salió con una variante tiene un 5 % de traer una segunda.</p>
+<h3 id="variantes-manzanas">Manzanas</h3>
+<p>Las vende el Árbol de las Manzanas, que se paga con ArceusCoins, y hay una por rareza. La Mítica no se vende.</p>
+<ol>
+  <li>Haz clic derecho con la manzana sobre un Pokémon tuyo que tenga lugar.</li>
+  <li>Giran tres ruletas y cada una para en una variante distinta de esa rareza.</li>
+  <li>Elige una de las tres. Esa se queda puesta.</li>
+</ol>
+<p>Si cierras la pantalla o te desconectas no pierdes nada: las mismas tres opciones te esperan. Ábrelas otra vez con <code>/gacha</code>.</p>
+<h3 id="variantes-sellos">Sellos de Dominio</h3>
+<p>Cada Dominio tiene su propio Sello. Clic derecho sobre tu Pokémon y se lo pone directo, sin ruleta.</p>
+<h3 id="variantes-frutas">Fruta gacha y Manzana Negra</h3>
+<p>La Fruta gacha da uno de tres efectos al azar: una variante Rara, volverlo shiny o subir un IV a 31. Si el Pokémon no puede recibir ninguno, no se gasta. La Manzana Negra deshace el último efecto de fruta que recibió ese Pokémon, y puedes usar varias para seguir deshaciendo hacia atrás.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#shiny"><span>Anterior</span>Shiny</a><a href="#guarderia"><span>Siguiente</span>Guardería</a></nav>
+  </article>
+
+  <article class="modulo" id="guarderia" aria-labelledby="guarderia-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/guarderia.png" alt="" width="72" height="72" loading="lazy"></span>
+      <div><h2 id="guarderia-t" tabindex="-1">Guardería</h2><p>Crianza sin sacar a los padres de tu equipo.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Un huevo cada</dt><dd>30 minutos</dd></div><div><dt>Criaderos</dt><dd>2, y hasta 7 con rango</dd></div><div><dt>Abrir</dt><dd>app Guardería o clic derecho en un redil</dd></div></dl>
+<p>Eliges una pareja y va dejando huevos mientras tú sigues jugando. Los padres no salen de tu equipo ni del PC, así que puedes usarlos a la vez.</p>
+<h3 id="guarderia-uso">Cómo se usa</h3>
+<ol>
+  <li>Abre un criadero y elige a los dos padres. Ditto sirve de cualquiera de los dos lados.</li>
+  <li>Cada 30 minutos sale un huevo. Una de cada cuatro veces viene con un objeto extra: plumas, Bayas Aranja, caramelos de experiencia, una Piedra eterna o un Lazo destino.</li>
+  <li>Recoge. Cada criadero guarda 6 cosas; cuando se llena, se detiene.</li>
+</ol>
+<p>Un mismo Pokémon no puede estar en dos criaderos a la vez.</p>
+<h3 id="guarderia-elegir">Elegir género y naturaleza</h3>
+<p>Se paga en BP por cada huevo: 50 por el género y 100 por la naturaleza. Si no te alcanza, ese huevo sale al azar.</p>
+<h3 id="guarderia-espejo">Hierba Copia</h3>
+<p>Si uno de los padres la lleva equipada, aprende los movimientos huevo que sepa su pareja, y la cría los puede heredar.</p>
+<h3 id="guarderia-cupos">Cuántos criaderos tienes</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Rango</th><th scope="col">Criaderos</th></tr></thead><tbody><tr><th scope="row">Sin rango y Entrenador</th><td>2</td></tr><tr><th scope="row">Criador e Investigador</th><td>3</td></tr><tr><th scope="row">Ranger y Líder</th><td>4</td></tr><tr><th scope="row">Alto Mando</th><td>5</td></tr><tr><th scope="row">Campeón</th><td>6</td></tr><tr><th scope="row">Leyenda</th><td>7</td></tr></tbody></table></div>
+<p>Aparte puedes comprar uno más, para siempre, por 25.000 CobbleDollars.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#variantes"><span>Anterior</span>Variantes y auras</a><a href="#modificadores"><span>Siguiente</span>Modificadores</a></nav>
+  </article>
+
+  <article class="modulo" id="modificadores" aria-labelledby="modificadores-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/chapa_oro.png" alt="" width="64" height="48" loading="lazy"></span>
+      <div><h2 id="modificadores-t" tabindex="-1">Modificadores</h2><p>Chapas para dejar los IV a tu gusto o volverlo shiny.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>App</dt><dd>Modificadores</dd></div><div><dt>Se paga con</dt><dd>ArceusCoins</dd></div></dl>
+<div class="tabla"><table><thead><tr><th scope="col">Chapa</th><th scope="col">Qué hace</th></tr></thead><tbody><tr><th scope="row">Plata</th><td>Pone en 31 el IV que elijas</td></tr><tr><th scope="row">Oro</th><td>Pone los seis IV en 31</td></tr><tr><th scope="row">Negra</th><td>Pone en 0 el IV que elijas</td></tr><tr><th scope="row">Verde</th><td>Vuelve shiny al Pokémon</td></tr></tbody></table></div>
+<p>En la Plata y la Negra, agáchate y haz clic derecho al aire para ir cambiando de estadística. Luego clic derecho sobre un Pokémon tuyo. Si no iba a cambiar nada, la chapa no se gasta.</p>
+<h3 id="modificadores-ivs">Subir IV sin chapas</h3>
+<p>El NPC de los IV los sube punto por punto con CobbleDollars. Cada punto cuesta más que el anterior: el primero 500 y el último 5.000. Otro NPC enseña movimientos huevo por 15.000. Ditto no se puede modificar en el NPC de los IV.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#guarderia"><span>Anterior</span>Guardería</a><a href="#pokedex"><span>Siguiente</span>Pokédex</a></nav>
+  </article>
+
+  <article class="modulo" id="pokedex" aria-labelledby="pokedex-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/pokedex.png" alt="" width="72" height="69" loading="lazy"></span>
+      <div><h2 id="pokedex-t" tabindex="-1">Pokédex</h2><p>Fichas completas y premios por ir llenándola.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>App</dt><dd>Pokédex</dd></div><div><dt>Premios</dt><dd>cada tramo se cobra una vez</dd></div></dl>
+<p>Cada ficha trae los movimientos por nivel, MT, huevo y tutor, los grupos huevo, el ratio de captura, los EV que da y la cadena evolutiva con sus requisitos.</p>
+<h3 id="pokedex-premios">Premios por porcentaje</h3>
+<p>Hay una categoría nacional, una por región y otra de shiny.</p>
+<div class="tabla"><table><thead><tr><th scope="col">Capturado</th><th scope="col">Premio</th></tr></thead><tbody><tr><th scope="row">10 %</th><td>16 Poké Balls</td></tr><tr><th scope="row">25 %</th><td>16 Super Balls</td></tr><tr><th scope="row">50 %</th><td>16 Ultra Balls</td></tr><tr><th scope="row">75 %</th><td>5 Caramelos Raros</td></tr><tr><th scope="row">100 %</th><td>1 Master Ball</td></tr></tbody></table></div>
+<p>La colección shiny tiene sus propios tramos y premios; los ves en la app.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#modificadores"><span>Anterior</span>Modificadores</a><a href="#cazas"><span>Siguiente</span>Cazas</a></nav>
+  </article>
+
+  <article class="modulo" id="cazas" aria-labelledby="cazas-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/cazas.png" alt="" width="72" height="75" loading="lazy"></span>
+      <div><h2 id="cazas-t" tabindex="-1">Cazas</h2><p>Encargos diarios de captura y crianza.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Se renuevan</dt><dd>cada 24 horas</dd></div><div><dt>Cuántas hay</dt><dd>3 de captura y 3 de crianza</dd></div></dl>
+<p>Cada caza pide una especie concreta. Cuantas más estrellas tiene, más exige y mejor paga: puede pedir una Poké Ball determinada, una habilidad o varios IV perfectos.</p>
+<div class="tabla"><table><thead><tr><th scope="col">Estrellas</th><th scope="col">IV perfectos</th><th scope="col">Paga</th><th scope="col">Además</th></tr></thead><tbody><tr><th scope="row">★</th><td>1</td><td>1.500</td><td></td></tr><tr><th scope="row">★★</th><td>2</td><td>3.000</td><td></td></tr><tr><th scope="row">★★★</th><td>3</td><td>6.000</td><td>5 Ultra Balls</td></tr><tr><th scope="row">★★★★</th><td>4</td><td>12.000</td><td>3 Caramelos Raros</td></tr><tr><th scope="row">★★★★★</th><td>5</td><td>25.000</td><td>5 Caramelos Raros y 1 Cápsula Habilidad</td></tr></tbody></table></div>
+<p>La Poké Ball se pide desde las tres estrellas y la habilidad desde las dos. Nunca piden legendarios, ultraentes, paradojas, Ditto ni Unown. También dan experiencia del <a href="#pase">Pase</a>.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#pokedex"><span>Anterior</span>Pokédex</a><a href="#safari"><span>Siguiente</span>Safari</a></nav>
+  </article>
+
+  <article class="modulo" id="safari" aria-labelledby="safari-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/safari.png" alt="" width="72" height="75" loading="lazy"></span>
+      <div><h2 id="safari-t" tabindex="-1">Safari</h2><p>Media hora para capturar con Safari Balls.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Ticket normal</dt><dd>5.000 CobbleDollars</dd></div><div><dt>Dura</dt><dd>30 minutos</dd></div><div><dt>Moneda</dt><dd>Safari Points (SP)</dd></div></dl>
+<p>Compras un ticket en la app y viajas a la zona. Ahí solo se captura con Safari Balls y no se puede combatir. En la zona de entrada el tiempo no corre. Cuando se acaba, vuelves a la entrada.</p>
+<h3 id="safari-tickets">Tickets</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Ticket</th><th scope="col">Se paga con</th><th scope="col">Trae</th></tr></thead><tbody><tr><th scope="row">Normal</th><td>5.000 CobbleDollars</td><td>30 minutos y 50 Safari Balls</td></tr><tr><th scope="row">Premium</th><td>ArceusCoins</td><td>30 minutos, 60 Safari Balls, +25 % de puntos, +10 % de captura y shiny ×1,5</td></tr></tbody></table></div>
+<p>La app también ofrece un ticket gratis al día.</p>
+<h3 id="safari-puntos">Puntos</h3>
+<p>Cada captura da 10 SP, más medio punto por nivel del Pokémon. Un shiny suma 150 y un legendario 100. En la tienda de la zona:</p>
+<div class="tabla"><table><thead><tr><th scope="col">Objeto</th><th scope="col">SP</th><th scope="col">Para qué</th></tr></thead><tbody><tr><th scope="row">Safari Ball</th><td>5</td><td>Capturar</td></tr><tr><th scope="row">Bola de fango</th><td>8</td><td>Puede aturdir al Pokémon unos segundos</td></tr><tr><th scope="row">Bomba de humo</th><td>15</td><td>Te oculta</td></tr><tr><th scope="row">Bola pegajosa</th><td>20</td><td>Aturde siempre</td></tr><tr><th scope="row">Caramelo Raro</th><td>120</td><td></td></tr><tr><th scope="row">Cápsula Habilidad</th><td>800</td><td></td></tr></tbody></table></div>
+<h3 id="safari-cazas">Cazas del día</h3>
+<p>Hay 4 cada día. Van desde capturar 5 de tipo Normal (40 SP) hasta encontrar un shiny (600 SP). Dentro hay un taxi: sus paradas se descubren acercándote a ellas.</p>
+<p class="nota">Si la app te dice que el Safari no está disponible, es que la zona está cerrada en ese momento.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#cazas"><span>Anterior</span>Cazas</a><a href="#gimnasios"><span>Siguiente</span>Gimnasios y medallas</a></nav>
+  </article>
+
+  <article class="modulo" id="gimnasios" aria-labelledby="gimnasios-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/gym.png" alt="" width="72" height="75" loading="lazy"></span>
+      <div><h2 id="gimnasios-t" tabindex="-1">Gimnasios y medallas</h2><p>Las ligas de Kanto a Teselia, con premio por cada medalla.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>App</dt><dd>Gyms</dd></div><div><dt>Premio</dt><dd>5.000 a 60.000 CobbleDollars</dd></div></dl>
+<p>Las medallas se ganan venciendo a los líderes. Cada una paga una sola vez en toda la red y se anuncia a todos. Hay 45: ocho y el campeón en Kanto, Johto, Hoenn y Sinnoh, y nueve en Teselia.</p>
+<h3 id="gimnasios-tope">El tope de nivel</h3>
+<p>Tus Pokémon no pueden pasar de cierto nivel hasta que avances en la liga. El tope sube al vencer a los entrenadores clave de tu región, y es el mismo que te piden para entrar en las <a href="#dungeons">Dungeons</a>.</p>
+<h3 id="gimnasios-ver">Ver las tuyas</h3>
+<p>Con <code>/medallas</code> sale el resumen por región. En la app Gyms ves el nivel máximo, el líder y el premio de cada gimnasio.</p>
+<p class="nota">Se empieza por Kanto. Las demás regiones se van abriendo con la red.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#safari"><span>Anterior</span>Safari</a><a href="#clasificatorias"><span>Siguiente</span>Clasificatorias</a></nav>
+  </article>
+
+  <article class="modulo" id="clasificatorias" aria-labelledby="clasificatorias-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/clasificatorias.png" alt="" width="72" height="66" loading="lazy"></span>
+      <div><h2 id="clasificatorias-t" tabindex="-1">Clasificatorias</h2><p>El competitivo de la red, por temporadas.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Nivel de combate</dt><dd>50</dd></div><div><dt>Elo inicial</dt><dd>1.000</dd></div><div><dt>Se juega en</dt><dd>el Lobby</dd></div></dl>
+<p>Entras en cola desde cualquier servidor. Al encontrar rival viajas a la arena y al terminar vuelves donde estabas. Tus Pokémon pelean a nivel 50 y después recuperan el suyo; no ganan experiencia ni EV.</p>
+<h3 id="clasificatorias-formatos">Formatos</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Formato</th><th scope="col">Cómo es</th></tr></thead><tbody><tr><th scope="row">Individual 3 contra 3</th><td>Ves el equipo rival y eliges tres</td></tr><tr><th scope="row">Individual 6 contra 6</th><td>Equipo completo</td></tr><tr><th scope="row">Dobles</th><td>4 contra 4</td></tr><tr><th scope="row">Dúo</th><td>2 contra 2 por relevos, solo o con un amigo</td></tr></tbody></table></div>
+<h3 id="clasificatorias-reglas">Reglas</h3>
+<ul>
+  <li>Un legendario o mítico como máximo.</li>
+  <li>Sin especies ni objetos repetidos.</li>
+  <li>Se permiten shiny, skins, megaevolución, Dinamax, movimientos Z y Teracristal.</li>
+  <li>90 segundos para elegir equipo y 90 por turno. Si se acaba el tiempo, se elige una acción sola.</li>
+  <li>Rendirse o desconectarse cuenta como derrota.</li>
+</ul>
+<h3 id="clasificatorias-rangos">Rangos y BP</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Rango</th><th scope="col">Elo</th><th scope="col">BP por ganar</th><th scope="col">BP por perder</th></tr></thead><tbody><tr><th scope="row">Bronce</th><td>0</td><td>8</td><td>1</td></tr><tr><th scope="row">Plata</th><td>1.500</td><td>9</td><td>2</td></tr><tr><th scope="row">Oro</th><td>2.000</td><td>10</td><td>3</td></tr><tr><th scope="row">Platino</th><td>2.500</td><td>11</td><td>4</td></tr><tr><th scope="row">Diamante</th><td>3.000</td><td>12</td><td>5</td></tr><tr><th scope="row">Maestro</th><td>3.500</td><td>12</td><td>5</td></tr></tbody></table></div>
+<p>Los premios de fin de temporada piden al menos 10 partidas. Entre temporadas se puede jugar igual, en amistosas que no mueven el Elo.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#gimnasios"><span>Anterior</span>Gimnasios y medallas</a><a href="#torre-batalla"><span>Siguiente</span>Torre Batalla</a></nav>
+  </article>
+
+  <article class="modulo" id="torre-batalla" aria-labelledby="torre-batalla-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/ranked.png" alt="" width="72" height="66" loading="lazy"></span>
+      <div><h2 id="torre-batalla-t" tabindex="-1">Torre Batalla</h2><p>Combates seguidos hasta que pierdas.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Entrada</dt><dd>2.000 CobbleDollars</dd></div><div><dt>Racha máxima</dt><dd>49</dd></div><div><dt>Nivel</dt><dd>50</dd></div></dl>
+<p>Hablas con el recepcionista, eliges Solitario (3 Pokémon) o Dobles (4) y pagas la entrada. Pelean copias de tu equipo, curadas y a nivel 50: el equipo de verdad no pierde PS ni gana experiencia.</p>
+<h3 id="torre-batalla-premios">Premios</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Racha</th><th scope="col">Premio</th></tr></thead><tbody><tr><th scope="row">Cada victoria</th><td>1 BP</td></tr><tr><th scope="row">Cada 10 victorias</th><td>10 BP más</td></tr><tr><th scope="row">7 seguidas</th><td>3 Caramelos Raros</td></tr><tr><th scope="row">21 seguidas</th><td>1 Cápsula Habilidad</td></tr><tr><th scope="row">49 seguidas</th><td>1 Master Ball</td></tr></tbody></table></div>
+<p>Los rivales se ponen más duros a partir de la 7.ª y la 21.ª victoria.</p>
+<h3 id="torre-batalla-reglas">Reglas</h3>
+<p>No entran legendarios, movimientos de KO directo ni los que suben la evasión, y no se puede repetir especie. La racha termina si pierdes, huyes o te desconectas. Con <code>/torrebatalla salir</code> te retiras entre combates y con <code>/torrebatalla top singles</code> ves las mejores rachas.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#clasificatorias"><span>Anterior</span>Clasificatorias</a><a href="#dungeons"><span>Siguiente</span>Dungeons</a></nav>
+  </article>
+
+  <article class="modulo" id="dungeons" aria-labelledby="dungeons-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/dungeons.png" alt="" width="66" height="75" loading="lazy"></span>
+      <div><h2 id="dungeons-t" tabindex="-1">Dungeons</h2><p>Mazmorras de hasta 4 jugadores, con jefe y botín propio.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Grupo</dt><dd>1 a 4 jugadores</dd></div><div><dt>Entrada</dt><dd>1 Llave de Dungeon del líder</dd></div><div><dt>Tope de nivel</dt><dd>75 o 100</dd></div></dl>
+<p>Armas el grupo desde la app, aunque cada uno esté en un servidor distinto. El líder elige la dungeon (Fuego, Agua o Tierra) y la dificultad, gasta su llave y viajan todos juntos.</p>
+<h3 id="dungeons-partida">Cómo va una partida</h3>
+<ol>
+  <li><strong>Objetivos.</strong> Vencer entrenadores, encontrar Poké Balls ocultas, juntar fragmentos de los cofres y limpiar hordas de mobs. La cantidad depende de cuántos sean.</li>
+  <li><strong>Jefe.</strong> Al cumplirlos se abre su puerta. Es un Pokémon enorme al que se golpea con armas, y le salen esbirros al 75, 50 y 25 % de vida.</li>
+  <li><strong>Botín.</strong> Dos minutos para abrir tu cofre. Cada jugador tiene el suyo.</li>
+  <li><strong>Captura.</strong> Un combate a solas contra el Pokémon del jefe, y lo puedes capturar.</li>
+</ol>
+<p>Si se acaban las vidas o el tiempo, salen sin botín. Dentro no hay PvP.</p>
+<h3 id="dungeons-grupo">Según cuántos sean</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Jugadores</th><th scope="col">Tiempo</th><th scope="col">Entrenadores</th><th scope="col">Ocultos</th><th scope="col">Fragmentos</th><th scope="col">Hordas</th></tr></thead><tbody><tr><th scope="row">1</th><td>40 min</td><td>2</td><td>4</td><td>7</td><td>1</td></tr><tr><th scope="row">2</th><td>33 min</td><td>3</td><td>7</td><td>14</td><td>2</td></tr><tr><th scope="row">3</th><td>27 min</td><td>5</td><td>11</td><td>21</td><td>3</td></tr><tr><th scope="row">4</th><td>20 min</td><td>6</td><td>14</td><td>28</td><td>3</td></tr></tbody></table></div>
+<h3 id="dungeons-dificultad">Según la dificultad</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Dificultad</th><th scope="col">Tope pedido</th><th scope="col">Vidas por jugador</th><th scope="col">CobbleDollars</th><th scope="col">BP</th><th scope="col">Otra llave</th></tr></thead><tbody><tr><th scope="row">Normal</th><td>75</td><td>3</td><td>5.000</td><td>10</td><td>20 %</td></tr><tr><th scope="row">Difícil</th><td>100</td><td>2</td><td>10.000</td><td>20</td><td>30 %</td></tr><tr><th scope="row">Élite</th><td>100</td><td>2</td><td>20.000</td><td>35</td><td>40 %</td></tr><tr><th scope="row">Infierno</th><td>100</td><td>1</td><td>40.000</td><td>60</td><td>50 %</td></tr></tbody></table></div>
+<p>Cada partida da además una pieza de equipo de dungeon, objetos de Cobblemon y piedras de reforja.</p>
+<h3 id="dungeons-jefes">Jefes</h3>
+<div class="tabla"><table class="tabla--texto"><thead><tr><th scope="col">Dungeon</th><th scope="col">Pueden tocar</th></tr></thead><tbody><tr><th scope="row">Fuego</th><td>Moltres, Ho-Oh, Heatran, Chi-Yu, Charizard, Volcarona</td></tr><tr><th scope="row">Agua</th><td>Kyogre, Palkia, Articuno, Lugia, Gyarados, Milotic</td></tr><tr><th scope="row">Tierra</th><td>Groudon, Regirock, Ting-Lu, Registeel, Garchomp, Tyranitar</td></tr></tbody></table></div>
+<h3 id="dungeons-llaves">Llaves</h3>
+<p>Salen de las propias dungeons y de sus entrenadores. Con 4 Fragmentos de llave fabricas una.</p>
+<p class="nota">Si la app te dice que las Dungeons no están disponibles, es que esa zona está cerrada en ese momento.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#torre-batalla"><span>Anterior</span>Torre Batalla</a><a href="#jefes"><span>Siguiente</span>Jefes alfa y primordiales</a></nav>
+  </article>
+
+  <article class="modulo" id="jefes" aria-labelledby="jefes-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/evento.png" alt="" width="60" height="69" loading="lazy"></span>
+      <div><h2 id="jefes-t" tabindex="-1">Jefes alfa y primordiales</h2><p>Peleas de muchos jugadores contra una sola vida.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Cuándo</dt><dd>los abre el staff</dd></div><div><dt>Cuántos a la vez</dt><dd>20 combates</dd></div></dl>
+<p>Son eventos que lanza el staff. Todos pelean a la vez contra el mismo jefe, cada uno en su propio combate, y el daño de todos se resta de una vida compartida.</p>
+<h3 id="jefes-alfa">Jefe alfa</h3>
+<p>Un miembro del staff transformado en Pokémon. Cuando cae, todos los que le hicieron daño se llevan premio, y quien más daño hizo recibe algo extra.</p>
+<h3 id="jefes-primordial">Jefes primordiales</h3>
+<ol>
+  <li><strong>Combate Pokémon.</strong> Lo desafías como a un salvaje. No se puede capturar.</li>
+  <li><strong>Pelea física.</strong> Al vaciarse esa vida se vuelve vulnerable a las armas, te persigue y usa habilidades propias.</li>
+  <li><strong>Frenesí.</strong> Sube al cielo y ya no se le puede golpear. Toca esquivar: sus golpes ignoran la armadura.</li>
+</ol>
+<p>Las habilidades se avisan antes en el piso, con su color. Sal de la marca y no te pegan.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#dungeons"><span>Anterior</span>Dungeons</a><a href="#sets"><span>Siguiente</span>Armaduras con efecto</a></nav>
+  </article>
+
+  <article class="modulo" id="sets" aria-labelledby="sets-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/chapa_plata.png" alt="" width="64" height="48" loading="lazy"></span>
+      <div><h2 id="sets-t" tabindex="-1">Armaduras con efecto</h2><p>Los sets de Pokémon, sus niveles y qué hace cada uno.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Niveles</dt><dd>T1 a T5</dd></div><div><dt>Con 2 o 3 piezas</dt><dd>efectos a la mitad</dd></div><div><dt>Con 4</dt><dd>efectos completos</dd></div></dl>
+<p>Cada set tiene tres efectos: uno al recibir un golpe, uno al golpear (o al trabajar, en los sets de oficio) y uno que está siempre activo. Los de T1 ya son mejores que la netherita. Se consiguen en <a href="#kits">kits</a> y <a href="#dungeons">dungeons</a>.</p>
+<h3 id="sets-niveles">Cuánto mejora cada nivel</h3>
+<div class="tabla"><table><thead><tr><th scope="col"></th><th scope="col">T1</th><th scope="col">T2</th><th scope="col">T3</th><th scope="col">T4</th><th scope="col">T5</th></tr></thead><tbody><tr><th scope="row">Se activa al recibir golpe</th><td>15 %</td><td>20 %</td><td>25 %</td><td>30 %</td><td>35 %</td></tr><tr><th scope="row">Se activa al golpear</th><td>12 %</td><td>16 %</td><td>20 %</td><td>25 %</td><td>30 %</td></tr><tr><th scope="row">Dura</th><td>2 s</td><td>2,5 s</td><td>3 s</td><td>4 s</td><td>5 s</td></tr><tr><th scope="row">Recarga</th><td>10 s</td><td>9 s</td><td>8 s</td><td>7 s</td><td>6 s</td></tr><tr><th scope="row">EXP de oficio y drop doble</th><td>10 %</td><td>15 %</td><td>20 %</td><td>25 %</td><td>30 %</td></tr><tr><th scope="row">Vida extra</th><td>—</td><td>—</td><td>+1 corazón</td><td>+2</td><td>+3</td></tr></tbody></table></div>
+<p>Los efectos funcionan contra jugadores, mobs hostiles, Pokémon salvajes y enemigos de dungeon. No le hacen nada a los aldeanos, a los animales ni a los Pokémon con dueño.</p>
+<h3 id="sets-todos">Todos los sets</h3>
+<h4>T1</h4>
+<div class="tabla"><table class="tabla--texto"><thead><tr><th scope="col">Set</th><th scope="col">Para</th><th scope="col">Al recibir un golpe</th><th scope="col">Al golpear o trabajar</th><th scope="col">Siempre</th></tr></thead><tbody><tr><th scope="row">Mudkip</th><td>Pescador</td><td>Lentitud al atacante</td><td>Al pescar: premio extra</td><td>Respirar bajo el agua · +EXP Pescador</td></tr><tr><th scope="row">Caterpie</th><td>Cosechador</td><td>Lentitud al atacante</td><td>Al cosechar: cosecha doble</td><td>+EXP Cosechador</td></tr><tr><th scope="row">Weedle</th><td>Leñador</td><td>Veneno al atacante</td><td>Al talar: madera doble</td><td>+EXP Leñador</td></tr><tr><th scope="row">Geodude</th><td>Minero</td><td>Rizo Defensa: Resistencia propia</td><td>Al minar: mineral doble</td><td>Prisa minera bajo tierra · +EXP Minero</td></tr><tr><th scope="row">Trapinch</th><td>Excavador</td><td>Trampa Arena: Lentitud</td><td>Al excavar: drop doble</td><td>Prisa minera en tierra y arena · +EXP Excavador</td></tr><tr><th scope="row">Eevee</th><td>Coleccionista</td><td>Velocidad propia</td><td>Al capturar: devuelve la Poké Ball</td><td>Adaptabilidad: un efecto al azar cada 30 s · +EXP Coleccionista</td></tr><tr><th scope="row">Grimer de Alola</th><td>Combate</td><td>Toque Tóxico: Veneno</td><td>Veneno al golpear</td><td>Inmune al veneno</td></tr><tr><th scope="row">Zubat</th><td>Exploración</td><td>Chupavidas: robas vida</td><td>Supersónico: Náusea</td><td>Visión nocturna</td></tr></tbody></table></div>
+<h4>T2</h4>
+<div class="tabla"><table class="tabla--texto"><thead><tr><th scope="col">Set</th><th scope="col">Para</th><th scope="col">Al recibir un golpe</th><th scope="col">Al golpear o trabajar</th><th scope="col">Siempre</th></tr></thead><tbody><tr><th scope="row">Ampharos</th><td>Cosechador</td><td>Electricidad Estática: parálisis</td><td>Al cosechar: cosecha doble</td><td>Visión nocturna · +EXP Cosechador</td></tr><tr><th scope="row">Sharpedo</th><td>Pescador</td><td>Piel Tosca: devuelve daño</td><td>Al pescar: premio extra</td><td>En el agua: Fuerza y Velocidad · +EXP Pescador</td></tr><tr><th scope="row">Sandslash</th><td>Excavador</td><td>Piel Áspera: devuelve daño</td><td>Al excavar: drop doble</td><td>Prisa minera · +EXP Excavador</td></tr><tr><th scope="row">Rhydon</th><td>Minero</td><td>Cuerno Taladro: devuelve daño y empuja</td><td>Al minar: mineral doble</td><td>Resistencia al fuego · +EXP Minero</td></tr><tr><th scope="row">Pikachu</th><td>Combatiente</td><td>Electricidad Estática: parálisis</td><td>Impactrueno: rayo</td><td>Velocidad · +EXP Combatiente</td></tr><tr><th scope="row">Ninetales</th><td>Combate</td><td>Rayo Confuso: Náusea y quemadura</td><td>Quemadura al golpear</td><td>Resistencia al fuego</td></tr><tr><th scope="row">Haunter</th><td>Combate</td><td>Lengüetazo: parálisis</td><td>Ceguera al golpear</td><td>Inmune a la ceguera</td></tr><tr><th scope="row">Fantasma</th><td>Combate</td><td>Susto: Náusea</td><td>Maldición: Debilidad</td><td>Caída lenta</td></tr><tr><th scope="row">Greninja</th><td>Movilidad</td><td>Sustituto: esquivas y te vuelves invisible</td><td>Shuriken de Agua: Lentitud</td><td>Velocidad · Gracia del delfín</td></tr></tbody></table></div>
+<h4>T3</h4>
+<div class="tabla"><table class="tabla--texto"><thead><tr><th scope="col">Set</th><th scope="col">Para</th><th scope="col">Al recibir un golpe</th><th scope="col">Al golpear o trabajar</th><th scope="col">Siempre</th></tr></thead><tbody><tr><th scope="row">Sceptile</th><td>Leñador</td><td>Drenadoras: robas vida</td><td>Al talar: madera doble</td><td>Fotosíntesis: Regeneración de día · +EXP Leñador</td></tr><tr><th scope="row">Aggron</th><td>Minero</td><td>Armadura de Hierro: devuelve daño</td><td>Al minar: mineral doble</td><td>Resistencia · +EXP Minero</td></tr><tr><th scope="row">Flygon</th><td>Excavador</td><td>Tormenta de Arena: Ceguera en área</td><td>Al excavar: drop doble</td><td>Sin daño de caída · +EXP Excavador</td></tr><tr><th scope="row">Absol</th><td>Combate</td><td>Presagio: esquivas el golpe</td><td>Tajo Umbrío: daño extra</td><td>Suerte (mejor botín en dungeons)</td></tr><tr><th scope="row">Blaziken</th><td>Combate</td><td>Impulso: Velocidad propia</td><td>Patada Ígnea: quemadura</td><td>Velocidad · Salto</td></tr><tr><th scope="row">Houndoom</th><td>Combate</td><td>Colmillo Ígneo: quemadura y Debilidad</td><td>Mordisco: Debilidad</td><td>Resistencia al fuego</td></tr><tr><th scope="row">Houndoom de Halloween</th><td>Combate</td><td>Aullido: Oscuridad y Lentitud</td><td>Fuego Fatuo: el rival brilla</td><td>Visión nocturna</td></tr><tr><th scope="row">Dusknoir</th><td>Combate</td><td>Mano Espectral: Lentitud y Debilidad</td><td>Puño Sombra: Wither</td><td>Inmune al wither</td></tr><tr><th scope="row">Mewtwo</th><td>Combate</td><td>Psíquico: el atacante levita</td><td>Psicocorte: empujón fuerte</td><td>Resistencia · Salto</td></tr></tbody></table></div>
+<h4>T4</h4>
+<div class="tabla"><table class="tabla--texto"><thead><tr><th scope="col">Set</th><th scope="col">Para</th><th scope="col">Al recibir un golpe</th><th scope="col">Al golpear o trabajar</th><th scope="col">Siempre</th></tr></thead><tbody><tr><th scope="row">Metagross</th><td>Minero</td><td>Puño Meteoro: devuelve daño</td><td>Al minar: mineral doble</td><td>Inmune al empuje · Prisa minera · +EXP Minero</td></tr><tr><th scope="row">Tyranitar</th><td>Excavador</td><td>Chorro de Arena: Ceguera</td><td>Al excavar: drop doble</td><td>Resistencia · +EXP Excavador</td></tr><tr><th scope="row">Scizor</th><td>Leñador</td><td>Defensa Férrea: Resistencia propia</td><td>Al talar: madera doble</td><td>Prisa minera · +EXP Leñador</td></tr><tr><th scope="row">Gardevoir</th><td>Incubador</td><td>Deseo: te curas</td><td>Encanto: Debilidad</td><td>Regeneración con poca vida · +EXP Incubador</td></tr><tr><th scope="row">Lucario</th><td>Combatiente</td><td>Contraataque: devuelve daño cuerpo a cuerpo</td><td>Esfera Aural: daño que ignora armadura</td><td>Fuerza · +EXP Combatiente</td></tr><tr><th scope="row">Charizard</th><td>Combate</td><td>Llamarada: quemadura</td><td>Lanzallamas: quemadura y empujón</td><td>Resistencia al fuego</td></tr><tr><th scope="row">Salamence</th><td>Combate</td><td>Intimidación: Debilidad en área</td><td>Garra Dragón: daño extra</td><td>Salto</td></tr><tr><th scope="row">Gengar</th><td>Combate</td><td>Mal de Ojo: Ceguera y te vuelves invisible</td><td>Bola Sombra: Ceguera</td><td>Visión nocturna</td></tr><tr><th scope="row">Rayquaza</th><td>Exploración</td><td>Ascenso: te impulsa hacia arriba</td><td>Enfado: daño extra a voladores</td><td>Salto · Caída lenta</td></tr></tbody></table></div>
+<h4>T5</h4>
+<div class="tabla"><table class="tabla--texto"><thead><tr><th scope="col">Set</th><th scope="col">Para</th><th scope="col">Al recibir un golpe</th><th scope="col">Al golpear o trabajar</th><th scope="col">Siempre</th></tr></thead><tbody><tr><th scope="row">Groudon</th><td>Minero</td><td>Terremoto: empuje en área</td><td>Al minar: mineral doble</td><td>Resistencia al fuego · Prisa minera · +EXP Minero</td></tr><tr><th scope="row">Kyogre</th><td>Pescador</td><td>Pulso Agua: Lentitud en área</td><td>Al pescar: premio extra</td><td>En el agua: respirar, delfín y Fuerza · +EXP Pescador</td></tr><tr><th scope="row">Ho-Oh</th><td>Coleccionista</td><td>Fuego Sagrado: quemadura fuerte</td><td>Al capturar: devuelve la Poké Ball</td><td>Renacer: sobrevives a la muerte (recarga 10 min) · +EXP Coleccionista</td></tr><tr><th scope="row">Lugia</th><td>Incubador</td><td>Aerochorro: empujón fuerte</td><td>Lentitud al golpear</td><td>Caída lenta · Respirar bajo el agua · +EXP Incubador</td></tr><tr><th scope="row">Darkrai</th><td>Combate</td><td>Pesadilla: Ceguera y Oscuridad</td><td>Brecha Negra: Lentitud y Ceguera</td><td>De noche: Fuerza y Visión nocturna</td></tr><tr><th scope="row">Giratina</th><td>Combate</td><td>Golpe Umbrío: Wither</td><td>Garra Sombra: Wither y daño que ignora armadura</td><td>Inmune al wither · Caída lenta</td></tr><tr><th scope="row">Deoxys</th><td>Combate</td><td>Barrera: el golpe hace la mitad y empuja</td><td>Psicoataque: daño extra</td><td>Velocidad</td></tr><tr><th scope="row">Latios</th><td>Exploración</td><td>Neblina: invisibilidad y Velocidad</td><td>Bola Neblina: Debilidad</td><td>Velocidad · Salto</td></tr><tr><th scope="row">Charizard de Halloween</th><td>Combate</td><td>Fuego Fantasma: quemadura y Oscuridad</td><td>Llamarada: quemadura en área</td><td>Resistencia al fuego · Visión nocturna</td></tr></tbody></table></div>
+<h4>Cosméticos</h4>
+<div class="tabla"><table class="tabla--texto"><thead><tr><th scope="col">Set</th><th scope="col">Para</th><th scope="col">Siempre</th></tr></thead><tbody><tr><th scope="row">Entrenador</th><td>Combatiente</td><td>+10% EXP para tus Pokémon</td></tr><tr><th scope="row">Riley</th><td>Exploración</td><td>Visión del Aura: los enemigos cercanos brillan</td></tr><tr><th scope="row">Steven</th><td>Minero</td><td>Prisa minera</td></tr><tr><th scope="row">Helio</th><td>Exploración</td><td>Regeneración de día</td></tr></tbody></table></div>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#jefes"><span>Anterior</span>Jefes alfa y primordiales</a><a href="#reforja"><span>Siguiente</span>Calidades y Mesa de Reforja</a></nav>
+  </article>
+
+  <article class="modulo" id="reforja" aria-labelledby="reforja-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/mesa_reforja.png" alt="" width="72" height="72" loading="lazy"></span>
+      <div><h2 id="reforja-t" tabindex="-1">Calidades y Mesa de Reforja</h2><p>Sube la calidad de armas y armaduras en una ruleta.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Calidades</dt><dd>Común a Mítica</dd></div><div><dt>Piedras por giro</dt><dd>hasta 64</dd></div></dl>
+<p>Las armas y armaduras pueden tener calidad: bonos al azar de vida, daño, armadura, dureza, velocidad o durabilidad. Las piezas de dungeon salen con una puesta, y en la Mesa de Reforja se mejora.</p>
+<h3 id="reforja-calidades">Qué da cada calidad</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Calidad</th><th scope="col">Bonos</th><th scope="col">Fuerza de cada bono</th><th scope="col">Puede traer algo malo</th></tr></thead><tbody><tr><th scope="row">Común</th><td>1 o 2</td><td>5 a 15 % del máximo</td><td>60 %</td></tr><tr><th scope="row">Poco común</th><td>2 o 3</td><td>15 a 30 %</td><td>40 %</td></tr><tr><th scope="row">Rara</th><td>3 o 4</td><td>30 a 45 %</td><td>25 %</td></tr><tr><th scope="row">Épica</th><td>4 o 5</td><td>45 a 65 %</td><td>12 %</td></tr><tr><th scope="row">Legendaria</th><td>5 o 6</td><td>65 a 85 %</td><td>4 %</td></tr><tr><th scope="row">Mítica</th><td>los 6</td><td>85 a 100 %</td><td>nunca</td></tr></tbody></table></div>
+<p>El máximo crece con el nivel de la pieza. Un set T5 completo en Mítica llega a 20 corazones.</p>
+<h3 id="reforja-mesa">Cómo se reforja</h3>
+<ol>
+  <li>Pon la pieza, las piedras de su misma calidad y el material que pide.</li>
+  <li>Gira. Se usan todas las piedras que hayas puesto.</li>
+  <li>La ruleta para en fallo, sin cambios, mejora o subir de calidad.</li>
+</ol>
+<p>Las estadísticas que ya tiene la pieza no se pierden. Un fallo solo las baja un poco, y nunca por debajo de lo mínimo de su calidad.</p>
+<h3 id="reforja-piedras">Cuántas piedras conviene poner</h3>
+<p>Más piedras bajan el riesgo de fallo hasta un mínimo. A partir de ahí, cada piedra extra suma probabilidad de subir de calidad.</p>
+<div class="tabla"><table><thead><tr><th scope="col">Calidad</th><th scope="col">Fallo con 1 piedra</th><th scope="col">Fallo mínimo</th><th scope="col">Piedras para llegar al mínimo</th></tr></thead><tbody><tr><th scope="row">Común</th><td>55 %</td><td>15 %</td><td>10</td></tr><tr><th scope="row">Poco común</th><td>60 %</td><td>18 %</td><td>12</td></tr><tr><th scope="row">Rara</th><td>65 %</td><td>22 %</td><td>14</td></tr><tr><th scope="row">Épica</th><td>70 %</td><td>26 %</td><td>16</td></tr><tr><th scope="row">Legendaria</th><td>75 %</td><td>30 %</td><td>18</td></tr><tr><th scope="row">Mítica</th><td>75 %</td><td>20 %</td><td>64</td></tr></tbody></table></div>
+<p>Mítica es la última calidad, así que ahí solo se afinan los valores. Cuando la pieza está al máximo, la mesa no te deja gastar más.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#sets"><span>Anterior</span>Armaduras con efecto</a><a href="#misiones"><span>Siguiente</span>Misiones</a></nav>
+  </article>
+
+  <article class="modulo" id="misiones" aria-labelledby="misiones-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/misiones.png" alt="" width="72" height="75" loading="lazy"></span>
+      <div><h2 id="misiones-t" tabindex="-1">Misiones</h2><p>El libro de misiones y la flecha que te guía.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>App</dt><dd>Misiones</dd></div><div><dt>Progreso</dt><dd>individual y en toda la red</dd></div></dl>
+<p>Tu progreso es tuyo y te sigue a todos los servidores. Además de lo que diga cada misión, completarla por primera vez da ArceusCoins; el capítulo de legendarios es el que más paga.</p>
+<h3 id="misiones-guia">La flecha guía</h3>
+<p>Algunas misiones tienen un botón <strong>Guiar</strong>. Al tocarlo aparece una flecha en pantalla que apunta al sitio, con la distancia. Si el lugar está en otro servidor, te ofrece viajar. La flecha se esconde cuando ya estás cerca y se apaga al completar la misión.</p>
+<p>Puedes ponerle una tecla en Opciones → Controles.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#reforja"><span>Anterior</span>Calidades y Mesa de Reforja</a><a href="#trabajos"><span>Siguiente</span>Trabajos</a></nav>
+  </article>
+
+  <article class="modulo" id="trabajos" aria-labelledby="trabajos-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/jobs.png" alt="" width="72" height="75" loading="lazy"></span>
+      <div><h2 id="trabajos-t" tabindex="-1">Trabajos</h2><p>Ocho oficios con dinero, niveles y una ventaja propia.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Nivel máximo</dt><dd>125</dd></div><div><dt>Cambiar de oficio</dt><dd>cada 24 horas</dd></div><div><dt>Tope de dinero</dt><dd>15.000 por hora</dd></div></dl>
+<p>Todos los oficios suben de nivel con lo que haces, tengas el que tengas. Pero solo el que elegiste te paga y te da su ventaja, así que elige el que más vayas a usar.</p>
+<h3 id="trabajos-oficios">Los oficios</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Oficio</th><th scope="col">Sube con</th><th scope="col">Ventaja a nivel 125</th></tr></thead><tbody><tr><th scope="row">Cosechador</th><td>Cultivos maduros, bayas y bonguris</td><td>25 % de cosecha doble</td></tr><tr><th scope="row">Minero</th><td>Piedra y minerales</td><td>20 % de mineral doble</td></tr><tr><th scope="row">Excavador</th><td>Tierra, arena, grava y arcilla</td><td>25 % de drop doble</td></tr><tr><th scope="row">Leñador</th><td>Troncos</td><td>25 % de madera doble</td></tr><tr><th scope="row">Coleccionista</th><td>Capturas; mucho más si es shiny, legendario o especie nueva</td><td>+15 % de captura</td></tr><tr><th scope="row">Combatiente</th><td>Vencer salvajes y entrenadores</td><td>+30 % de EXP para tus Pokémon</td></tr><tr><th scope="row">Pescador</th><td>Pescar Pokémon con la Poké Caña</td><td>Triple de shiny al pescar</td></tr><tr><th scope="row">Incubador</th><td>Recoger huevos y eclosionarlos</td><td>30 % de que un IV salga perfecto</td></tr></tbody></table></div>
+<p>La ventaja crece poco a poco con el nivel. No cuentan los bloques que pusiste tú, los cultivos sin madurar ni jugar en creativo.</p>
+<h3 id="trabajos-premios">Premios por nivel</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Nivel</th><th scope="col">CobbleDollars</th></tr></thead><tbody><tr><th scope="row">10</th><td>2.500</td></tr><tr><th scope="row">25</th><td>7.500</td></tr><tr><th scope="row">50</th><td>20.000</td></tr><tr><th scope="row">75</th><td>40.000</td></tr><tr><th scope="row">100</th><td>70.000</td></tr><tr><th scope="row">125</th><td>150.000</td></tr></tbody></table></div>
+<p>Se cobran una vez por oficio. Se maneja desde la app o con <code>/trabajos elegir &lt;oficio&gt;</code>.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#misiones"><span>Anterior</span>Misiones</a><a href="#calendario"><span>Siguiente</span>Calendario</a></nav>
+  </article>
+
+  <article class="modulo" id="calendario" aria-labelledby="calendario-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/calendario.png" alt="" width="60" height="72" loading="lazy"></span>
+      <div><h2 id="calendario-t" tabindex="-1">Calendario</h2><p>Un premio por día jugado.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Para abrirlo</dt><dd>30 minutos jugando</dd></div><div><dt>Se reinicia</dt><dd>a medianoche, hora de Caracas</dd></div></dl>
+<p>Cada día tiene su casilla. Juega 30 minutos y reclama. Los minutos se suman aunque cambies de servidor; estar AFK no cuenta.</p>
+<h3 id="calendario-diciembre">En diciembre</h3>
+<p>Del 1 al 31 de diciembre es un calendario de adviento: hay racha, los premios tienen rareza y puedes recuperar días atrasados.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#trabajos"><span>Anterior</span>Trabajos</a><a href="#gacha-diario"><span>Siguiente</span>Gacha diario</a></nav>
+  </article>
+
+  <article class="modulo" id="gacha-diario" aria-labelledby="gacha-diario-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/gacha_diario.png" alt="" width="72" height="69" loading="lazy"></span>
+      <div><h2 id="gacha-diario-t" tabindex="-1">Gacha diario</h2><p>Una llave gratis por cada día que juegas.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Para la llave</dt><dd>60 minutos jugando</dd></div><div><dt>Dónde</dt><dd>app Tesoros</dd></div></dl>
+<p>Con una hora de juego activo al día ganas una llave del cofre Gacha Diario. Es una por día en toda la red. El panel del cofre te dice cuánto te falta.</p>
+<h3 id="gacha-diario-rotacion">Cambia cada mes</h3>
+<p>El contenido rota por generación. Diciembre es Kanto; le siguen Johto, Hoenn, Sinnoh, Teselia, Kalos, Alola, Galar y Paldea, y vuelve a empezar.</p>
+<p>También consigues llaves en el <a href="#pase">Pase</a> y con las <a href="#kits-bendiciones">Bendiciones</a>.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#calendario"><span>Anterior</span>Calendario</a><a href="#pase"><span>Siguiente</span>Pase de Batalla</a></nav>
+  </article>
+
+  <article class="modulo" id="pase" aria-labelledby="pase-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/pase.png" alt="" width="66" height="60" loading="lazy"></span>
+      <div><h2 id="pase-t" tabindex="-1">Pase de Batalla</h2><p>50 niveles que se renuevan cada mes.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Temporada</dt><dd>del día 1 al día 1</dd></div><div><dt>Niveles</dt><dd>50</dd></div><div><dt>Tope diario</dt><dd>2.500 de EXP</dd></div></dl>
+<p>Tiene una línea gratis para todos y otra premium. Lo que no reclames antes de que acabe el mes se pierde. La premium se compra con ArceusCoins en la app o en <a href="tienda.html">la tienda</a>.</p>
+<h3 id="pase-exp">De dónde sale la EXP</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Actividad</th><th scope="col">EXP</th><th scope="col">Tope al día</th></tr></thead><tbody><tr><th scope="row">Capturar</th><td>15</td><td>450</td></tr><tr><th scope="row">Capturar un shiny</th><td>+100</td><td>—</td></tr><tr><th scope="row">Capturar un legendario o mítico</th><td>+150</td><td>—</td></tr><tr><th scope="row">Vencer a un salvaje</th><td>5</td><td>150</td></tr><tr><th scope="row">Vencer a un entrenador</th><td>30</td><td>300</td></tr><tr><th scope="row">Eclosionar un huevo</th><td>20</td><td>200</td></tr><tr><th scope="row">Evolucionar</th><td>20</td><td>200</td></tr><tr><th scope="row">Caza</th><td>40 por estrella</td><td>—</td></tr><tr><th scope="row">Misión diaria</th><td>100</td><td>—</td></tr><tr><th scope="row">Misión semanal</th><td>400</td><td>—</td></tr><tr><th scope="row">Dungeon, de Normal a Infierno</th><td>150, 250, 400 o 600</td><td>—</td></tr><tr><th scope="row">Ganar en Clasificatorias</th><td>60</td><td>600</td></tr><tr><th scope="row">Perder en Clasificatorias</th><td>20</td><td>200</td></tr></tbody></table></div>
+<p>Pelear con un amigo fuera de Clasificatorias no da experiencia.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#gacha-diario"><span>Anterior</span>Gacha diario</a><a href="#bingo"><span>Siguiente</span>Bingo</a></nav>
+  </article>
+
+  <article class="modulo" id="bingo" aria-labelledby="bingo-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/bingo.png" alt="" width="72" height="72" loading="lazy"></span>
+      <div><h2 id="bingo-t" tabindex="-1">Bingo</h2><p>Un cartón de misiones nuevo cada mes.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Se renueva</dt><dd>cada mes</dd></div><div><dt>Cartón</dt><dd>24 misiones y el centro libre</dd></div></dl>
+<p>Tu cartón es distinto al de los demás: 10 misiones fáciles, 8 medias, 4 difíciles y 2 extremas. Avanzan solas mientras juegas (capturar, minar, comerciar, abrir cofres, usar PokéParadas).</p>
+<div class="tabla"><table><thead><tr><th scope="col">Al completar</th><th scope="col">Premio</th></tr></thead><tbody><tr><th scope="row">1 línea</th><td>10 Ultra Balls</td></tr><tr><th scope="row">3 líneas</th><td>5 Caramelos Raros</td></tr><tr><th scope="row">6 líneas</th><td>1 Cápsula Habilidad</td></tr><tr><th scope="row">El cartón entero</th><td>1 Master Ball</td></tr></tbody></table></div>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#pase"><span>Anterior</span>Pase de Batalla</a><a href="#pokeparadas"><span>Siguiente</span>PokéParadas</a></nav>
+  </article>
+
+  <article class="modulo" id="pokeparadas" aria-labelledby="pokeparadas-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/pwarps.png" alt="" width="72" height="75" loading="lazy"></span>
+      <div><h2 id="pokeparadas-t" tabindex="-1">PokéParadas</h2><p>Paradas repartidas por el mundo que dan objetos.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Usar</dt><dd>clic derecho</dd></div><div><dt>Recarga</dt><dd>30 minutos</dd></div></dl>
+<p>Cada una da tres premios al azar: Poké Balls, pociones, revivir, bayas y, con suerte, caramelos. La recarga es tuya y de cada parada, así que puedes hacer una ruta e ir de una a otra.</p>
+<h3 id="pokeparadas-tipos">Paradas temáticas</h3>
+<p>Las de fuego, agua, planta, psíquica, tierra, hada y navideña pueden dar además una piedra evolutiva y un objeto de su tipo.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#bingo"><span>Anterior</span>Bingo</a><a href="#eventos"><span>Siguiente</span>Eventos</a></nav>
+  </article>
+
+  <article class="modulo" id="eventos" aria-labelledby="eventos-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/evento.png" alt="" width="60" height="69" loading="lazy"></span>
+      <div><h2 id="eventos-t" tabindex="-1">Eventos</h2><p>Halloween, Navidad y lo que venga.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>App</dt><dd>Evento, solo mientras dura</dd></div></dl>
+<p>Cuando hay evento aparece su app, el PokePad cambia de tema y se abre una tienda temporal. Suelen traer misiones propias, un ticket de evento, cofres con skins que solo salen en esas fechas y música en algunas zonas.</p>
+<p>Las fechas se anuncian en <a href="https://discord.gg/PDzhV7CnhG" rel="noopener noreferrer" target="_blank">el Discord</a> y en la app Noticias.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#pokeparadas"><span>Anterior</span>PokéParadas</a><a href="#tienda"><span>Siguiente</span>Tienda del PokePad</a></nav>
+  </article>
+
+  <article class="modulo" id="tienda" aria-labelledby="tienda-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/shop.png" alt="" width="72" height="75" loading="lazy"></span>
+      <div><h2 id="tienda-t" tabindex="-1">Tienda del PokePad</h2><p>Lo que vende el servidor.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>App</dt><dd>Tienda</dd></div><div><dt>Se paga con</dt><dd>CobbleDollars, BP o AC</dd></div></dl>
+<div class="tabla"><table><thead><tr><th scope="col">Sección</th><th scope="col">Qué encuentras</th><th scope="col">Moneda</th></tr></thead><tbody><tr><th scope="row">PokéTienda</th><td>Poké Balls, curación y objetos de evolución</td><td>CobbleDollars</td></tr><tr><th scope="row">PokéHogar</th><td>Madera, piedra, decoración, muebles y mesas de trabajo</td><td>CobbleDollars</td></tr><tr><th scope="row">PokéFarm</th><td>Semillas, tintes, material de pociones y automatización</td><td>CobbleDollars</td></tr><tr><th scope="row">Competitivo</th><td>Mentas, habilidad, entrenamiento y objetos de combate</td><td>BP</td></tr><tr><th scope="row">Vitrinas</th><td>Para montar tu propia tienda</td><td>CobbleDollars</td></tr></tbody></table></div>
+<h3 id="tienda-precios">Algunos precios</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Objeto</th><th scope="col">Precio</th></tr></thead><tbody><tr><th scope="row">Poké Ball</th><td>200</td></tr><tr><th scope="row">Super Ball</th><td>600</td></tr><tr><th scope="row">Ultra Ball</th><td>1.000</td></tr><tr><th scope="row">Piedras evolutivas</th><td>3.000</td></tr><tr><th scope="row">Menta</th><td>150 BP</td></tr><tr><th scope="row">Cápsula Habilidad</th><td>300 BP</td></tr><tr><th scope="row">Parche Habilidad</th><td>1.500 BP</td></tr><tr><th scope="row">Vidasfera, Chaleco Asalto</th><td>700 BP</td></tr><tr><th scope="row">Restos</th><td>600 BP</td></tr></tbody></table></div>
+<p>El servidor no compra objetos. Para vender están el GTS y las vitrinas.</p>
+<h3 id="tienda-npc">Vendedores de Pokémon</h3>
+<p>Hay NPC que venden Pokémon con CobbleDollars. El mercado ofrece seis, con todos los IV de 15 para arriba, y aparte hay una oferta más barata con iniciales y Pokémon de primeras rutas. Las dos cambian cada 12 horas y cada oferta se compra una vez.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#eventos"><span>Anterior</span>Eventos</a><a href="#gts"><span>Siguiente</span>GTS</a></nav>
+  </article>
+
+  <article class="modulo" id="gts" aria-labelledby="gts-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/gts.png" alt="" width="72" height="75" loading="lazy"></span>
+      <div><h2 id="gts-t" tabindex="-1">GTS</h2><p>El mercado entre jugadores de toda la red.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Ofertas a la vez</dt><dd>10</dd></div><div><dt>Duran</dt><dd>1, 3 o 7 días</dd></div></dl>
+<p>Pones a la venta un Pokémon u objetos y los puede comprar cualquiera, esté en el servidor que esté. Cobras aunque no estés conectado.</p>
+<h3 id="gts-vender">Antes de vender</h3>
+<ul>
+  <li>Si es un Pokémon, no puede estar en combate.</li>
+  <li>Si la oferta vence sin venderse, lo recuperas desde la misma app.</li>
+  <li>Las skins, las variantes y los stickers van con el Pokémon, y se ven en la oferta.</li>
+  <li>Dentro del Safari no se puede usar.</li>
+</ul>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#tienda"><span>Anterior</span>Tienda del PokePad</a><a href="#wondertrade"><span>Siguiente</span>WonderTrade</a></nav>
+  </article>
+
+  <article class="modulo" id="wondertrade" aria-labelledby="wondertrade-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/wondertrade.png" alt="" width="72" height="75" loading="lazy"></span>
+      <div><h2 id="wondertrade-t" tabindex="-1">WonderTrade</h2><p>Das uno y recibes otro al azar.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Espera</dt><dd>5 minutos entre cambios</dd></div></dl>
+<p>Eliges un Pokémon, lo mandas y te llega uno que dejó otro jugador. No sabes cuál hasta que se abre la Poké Ball. No se admiten legendarios ni míticos, y el cambio no se deshace: mira bien a quién mandas.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#gts"><span>Anterior</span>GTS</a><a href="#vitrinas"><span>Siguiente</span>Vitrinas</a></nav>
+  </article>
+
+  <article class="modulo" id="vitrinas" aria-labelledby="vitrinas-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/shop.png" alt="" width="72" height="75" loading="lazy"></span>
+      <div><h2 id="vitrinas-t" tabindex="-1">Vitrinas</h2><p>Tu propia tienda en el terreno del clan.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Precio</dt><dd>desde 20.000 CobbleDollars</dd></div><div><dt>Quién puede</dt><dd>oficiales del clan o más</dd></div><div><dt>Comisión</dt><dd>5 %</dd></div></dl>
+<p>Es un mueble que exhibe un objeto y lo vende por lotes, o lo compra. Solo trabaja con objetos; los Pokémon se venden en el <a href="#gts">GTS</a>.</p>
+<div class="tabla"><table><thead><tr><th scope="col">Tamaño</th><th scope="col">Precio</th><th scope="col">Casillas de almacén</th></tr></thead><tbody><tr><th scope="row">Pequeña</th><td>20.000</td><td>9</td></tr><tr><th scope="row">Mediana</th><td>50.000</td><td>18</td></tr><tr><th scope="row">Grande</th><td>100.000</td><td>27</td></tr></tbody></table></div>
+<h3 id="vitrinas-dueno">Si es tuya</h3>
+<ul>
+  <li>Clic derecho abre el almacén.</li>
+  <li>Agachado y clic derecho: eliges qué vendes o compras, el lote, el precio y la moneda.</li>
+  <li>Tiene que estar en el terreno de tu clan. Si sales del clan o el terreno se pierde, se cierra.</li>
+  <li>Lo que vendes mientras no estás queda guardado. Cóbralo con <code>/cobrar</code> desde cualquier servidor.</li>
+</ul>
+<h3 id="vitrinas-cliente">Si vas a comprar</h3>
+<p>Clic derecho para comprar y clic izquierdo para venderle, si la vitrina compra.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#wondertrade"><span>Anterior</span>WonderTrade</a><a href="#bazar"><span>Siguiente</span>Bazar</a></nav>
+  </article>
+
+  <article class="modulo" id="bazar" aria-labelledby="bazar-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/warps.png" alt="" width="72" height="75" loading="lazy"></span>
+      <div><h2 id="bazar-t" tabindex="-1">Bazar</h2><p>El directorio de puestos, con viaje directo.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Abrir uno</dt><dd>25.000 CobbleDollars</dd></div><div><dt>Personales</dt><dd>1 por jugador</dd></div></dl>
+<p>Es el escaparate de las vitrinas. Buscas por nombre o por lo que venden, y viajas hasta allí aunque esté en otro servidor.</p>
+<h3 id="bazar-abrir">Abrir el tuyo</h3>
+<p>Tiene que estar en el terreno de tu clan, a menos de 32 bloques de alguna de tus vitrinas. El clan también puede tener los suyos: uno en los niveles 1 y 2, dos en los niveles 3 y 4, y tres en el nivel 5. Si te quedas sin vitrinas cerca, deja de aparecer hasta que lo arregles.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#vitrinas"><span>Anterior</span>Vitrinas</a><a href="#tesoros"><span>Siguiente</span>Tesoros</a></nav>
+  </article>
+
+  <article class="modulo" id="tesoros" aria-labelledby="tesoros-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/crates.png" alt="" width="72" height="69" loading="lazy"></span>
+      <div><h2 id="tesoros-t" tabindex="-1">Tesoros</h2><p>Cofres de Pokémon con skin, rarezas y premio asegurado.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Reparto normal</dt><dd>70 / 27 / 3</dd></div><div><dt>Asegurado</dt><dd>a las 80 aperturas</dd></div><div><dt>Shiny asegurado</dt><dd>a las 160</dd></div></dl>
+<p>Compras la llave en la app y abres. Casi todos los cofres dan Pokémon con skin, y esa skin es para siempre: no se puede quitar ni pasar a otro.</p>
+<h3 id="tesoros-rarezas">Rarezas</h3>
+<p>Hay cinco: Común, Poco común, Raro, Ultra raro y Legendario. En la mayoría de los cofres los comunes suman un 70 %, los intermedios un 27 % y los legendarios un 3 %. En el Colegio, que no tiene legendarios, los comunes son el 45 %. La app enseña la probabilidad exacta de cada premio.</p>
+<h3 id="tesoros-asegurado">Premio asegurado</h3>
+<p>Eliges un objetivo Ultra raro o Legendario. Si llegas a 80 aperturas de ese cofre, te toca. A las 160 te toca la versión shiny que hayas marcado, y el contador vuelve a cero. Cada cofre lleva su propia cuenta.</p>
+<h3 id="tesoros-cofres">Los cofres</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Cofre</th><th scope="col">Qué trae</th><th scope="col">Cuándo</th></tr></thead><tbody><tr><th scope="row">Rocket</th><td>Skins del Team Rocket</td><td>Siempre</td></tr><tr><th scope="row">Galaxia</th><td>Skins de Galaxia, con legendarios</td><td>Siempre</td></tr><tr><th scope="row">Safari</th><td>Skins de la Zona Safari</td><td>Siempre</td></tr><tr><th scope="row">Colegio</th><td>Skins de colegio</td><td>Siempre</td></tr><tr><th scope="row">Gacha Diario</th><td>La generación del mes. <a href="#gacha-diario">Ver módulo</a></td><td>Siempre</td></tr><tr><th scope="row">Calabaza</th><td>Skins de Halloween</td><td>En Halloween</td></tr><tr><th scope="row">Navideño</th><td>Skins de Navidad</td><td>En Navidad</td></tr><tr><th scope="row">Galleta</th><td>Skins de jengibre</td><td>En Navidad</td></tr></tbody></table></div>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#bazar"><span>Anterior</span>Bazar</a><a href="#kits"><span>Siguiente</span>Kits y Bendiciones</a></nav>
+  </article>
+
+  <article class="modulo" id="kits" aria-labelledby="kits-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/kits.png" alt="" width="72" height="66" loading="lazy"></span>
+      <div><h2 id="kits-t" tabindex="-1">Kits y Bendiciones</h2><p>El kit inicial, los de rango, los exclusivos y el premio diario por 30 días.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>App</dt><dd>Kits</dd></div><div><dt>Kit Inicial</dt><dd>5 Poké Balls y 16 panes</dd></div></dl>
+<h3 id="kits-rango">Kits de rango</h3>
+<p>Cada rango tiene un kit diario de Poké Balls y uno semanal de Caramelos Raros. Desde Alto Mando hay otro mensual, con Master Ball.</p>
+<div class="tabla"><table><thead><tr><th scope="col">Rango</th><th scope="col">Caramelos Raros a la semana</th></tr></thead><tbody><tr><th scope="row">Entrenador</th><td>16</td></tr><tr><th scope="row">Criador</th><td>32</td></tr><tr><th scope="row">Investigador</th><td>40</td></tr><tr><th scope="row">Ranger</th><td>48</td></tr><tr><th scope="row">Líder</th><td>56</td></tr><tr><th scope="row">Alto Mando</th><td>64</td></tr><tr><th scope="row">Campeón</th><td>80</td></tr><tr><th scope="row">Leyenda</th><td>96</td></tr></tbody></table></div>
+<h3 id="kits-exclusivos">Kits exclusivos</h3>
+<p>Traen un set de armadura con sus armas, herramientas y Poké Balls. Se compran una sola vez y se vuelven a reclamar cada 30 días, para siempre. Hay tres a la venta a la vez, uno por nivel, y rotan cada mes.</p>
+<div class="tabla"><table><thead><tr><th scope="col">Nivel</th><th scope="col">Sets</th></tr></thead><tbody><tr><th scope="row">T3</th><td>Absol, Houndoom, Blaziken</td></tr><tr><th scope="row">T4</th><td>Lucario, Gengar, Metagross</td></tr><tr><th scope="row">T5</th><td>Giratina, Lugia, Ho-Oh</td></tr></tbody></table></div>
+<h3 id="kits-bendiciones">Bendiciones</h3>
+<p>Son tres: Cresselia, Celebi y Arceus. Durante 30 días abren una casilla diaria con caramelos, Poké Balls y una llave del Gacha diario, además de llaves de cofre algunos días. No hace falta tiempo mínimo de juego, pero lo que no reclames antes de que venza se pierde. Si compras otra con una activa, queda en cola y empieza al terminar la primera.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#tesoros"><span>Anterior</span>Tesoros</a><a href="#rangos"><span>Siguiente</span>Rangos</a></nav>
+  </article>
+
+  <article class="modulo" id="rangos" aria-labelledby="rangos-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/mejoras.png" alt="" width="72" height="75" loading="lazy"></span>
+      <div><h2 id="rangos-t" tabindex="-1">Rangos</h2><p>Qué cambia al subir de rango.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Dónde</dt><dd>app Mejoras o <a href="tienda.html">la tienda</a></dd></div><div><dt>Al subir</dt><dd>pagas solo la diferencia</dd></div></dl>
+<div class="tabla"><table><thead><tr><th scope="col">Rango</th><th scope="col">Shiny</th><th scope="col">Criaderos</th><th scope="col">PC y Curar en el PokePad</th><th scope="col">Kit mensual</th></tr></thead><tbody><tr><th scope="row">Entrenador</th><td>normal</td><td>2</td><td>no</td><td>no</td></tr><tr><th scope="row">Criador</th><td>normal</td><td>3</td><td>no</td><td>no</td></tr><tr><th scope="row">Investigador</th><td>1 en 2.048</td><td>3</td><td>sí</td><td>no</td></tr><tr><th scope="row">Ranger</th><td>1 en 2.048</td><td>4</td><td>sí</td><td>no</td></tr><tr><th scope="row">Líder</th><td>1 en 2.048</td><td>4</td><td>sí</td><td>no</td></tr><tr><th scope="row">Alto Mando</th><td>1 en 1.024</td><td>5</td><td>sí</td><td>sí</td></tr><tr><th scope="row">Campeón</th><td>1 en 1.024</td><td>6</td><td>sí</td><td>sí</td></tr><tr><th scope="row">Leyenda</th><td>1 en 1.024</td><td>7</td><td>sí</td><td>sí</td></tr></tbody></table></div>
+<p>Todos traen además su <a href="#kits-rango">kit diario y semanal</a> y un regalo al comprarlo. Los rangos de Legacy valen en Legacy; Glitch tiene los suyos.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#kits"><span>Anterior</span>Kits y Bendiciones</a><a href="#cosmeticos"><span>Siguiente</span>Cosméticos</a></nav>
+  </article>
+
+  <article class="modulo" id="cosmeticos" aria-labelledby="cosmeticos-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/cosmetics.png" alt="" width="72" height="72" loading="lazy"></span>
+      <div><h2 id="cosmeticos-t" tabindex="-1">Cosméticos</h2><p>Sombreros, mascotas, pines y peinados.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>App</dt><dd>Cosméticos</dd></div></dl>
+<p>Se compran con ArceusCoins y quedan en tu cuenta para toda la red. No dan ninguna ventaja. Los peinados los vende el NPC peluquero y se pagan con CobbleDollars.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#rangos"><span>Anterior</span>Rangos</a><a href="#stickers"><span>Siguiente</span>Stickers para Poké Balls</a></nav>
+  </article>
+
+  <article class="modulo" id="stickers" aria-labelledby="stickers-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/sticker.png" alt="" width="66" height="66" loading="lazy"></span>
+      <div><h2 id="stickers-t" tabindex="-1">Stickers para Poké Balls</h2><p>Efectos al sacar a tu Pokémon.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Abrir</dt><dd><code>/stickers</code></dd></div><div><dt>Por Poké Ball</dt><dd>hasta 8</dd></div></dl>
+<p>Pegas stickers en la cápsula de un Pokémon y, al sacarlo, los que están cerca ven el efecto. Hay partículas, tintes que cambian el color de los demás, notas musicales que suenan en el orden en que las pones y letras para escribir una palabra.</p>
+<h3 id="stickers-cajas">Cómo se consiguen</h3>
+<p>Salen de cajas: Fiesta, Cariño, Chispa, Natural, Melodía, Letras y Aura. Se compran con ArceusCoins en <code>/stickers tienda</code>, y a veces aparecen en cofres del mundo o las suelta un mob hostil. Lo que saques va a tu álbum, que es el mismo en todos los servidores.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#cosmeticos"><span>Anterior</span>Cosméticos</a><a href="#mochila"><span>Siguiente</span>Mochila</a></nav>
+  </article>
+
+  <article class="modulo" id="mochila" aria-labelledby="mochila-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/mochila.png" alt="" width="72" height="72" loading="lazy"></span>
+      <div><h2 id="mochila-t" tabindex="-1">Mochila</h2><p>Espacio extra que te sigue por toda la red.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Abrir</dt><dd>tecla <kbd>B</kbd></dd></div><div><dt>Subir de nivel</dt><dd>con tickets</dd></div></dl>
+<p>Todos empiezan con la de Cuero. Para mejorarla usas un Ticket de mejora con clic derecho. Se sube de uno en uno: el ticket de Oro no sirve si todavía no tienes la de Hierro.</p>
+<div class="tabla"><table><thead><tr><th scope="col">Nivel</th><th scope="col">Espacios</th><th scope="col">Un montón de 64 llega a</th></tr></thead><tbody><tr><th scope="row">Cuero</th><td>18</td><td>64</td></tr><tr><th scope="row">Hierro</th><td>27</td><td>64</td></tr><tr><th scope="row">Oro</th><td>36</td><td>64</td></tr><tr><th scope="row">Diamante</th><td>45</td><td>64</td></tr><tr><th scope="row">Netherita</th><td>54</td><td>64</td></tr><tr><th scope="row">Dialga</th><td>60</td><td>80</td></tr><tr><th scope="row">Palkia</th><td>66</td><td>96</td></tr><tr><th scope="row">Giratina</th><td>84</td><td>112</td></tr><tr><th scope="row">Arceus</th><td>91</td><td>128</td></tr></tbody></table></div>
+<p>Si pierdes un rango o cambias de servidor, la mochila conserva su nivel.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#stickers"><span>Anterior</span>Stickers para Poké Balls</a><a href="#clanes"><span>Siguiente</span>Clanes</a></nav>
+  </article>
+
+  <article class="modulo" id="clanes" aria-labelledby="clanes-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/clanes.png" alt="" width="72" height="75" loading="lazy"></span>
+      <div><h2 id="clanes-t" tabindex="-1">Clanes</h2><p>Fundar uno, subirlo de nivel, terreno y alianzas.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Fundarlo</dt><dd>50.000 CobbleDollars</dd></div><div><dt>Miembros</dt><dd>5 a 10, según el nivel</dd></div><div><dt>Nivel máximo</dt><dd>5</dd></div></dl>
+<h3 id="clanes-fundar">Fundar o entrar</h3>
+<p>Con <code>/clan crear &lt;tag&gt; &lt;nombre&gt;</code> lo fundas; el tag lleva de 2 a 5 letras. Necesitas ser al menos 3: un clan de nivel 1 que pase 7 días con menos se disuelve, y el dinero del banco vuelve al líder.</p>
+<p>Para entrar en uno, el buscador de la app muestra todos. Los abiertos aceptan solicitudes (una a la vez, vence en 12 horas) y los de candado solo entran por invitación.</p>
+<h3 id="clanes-niveles">Niveles</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Nivel</th><th scope="col">Miembros</th><th scope="col">Chunks</th><th scope="col">Alianzas</th><th scope="col">EXP para subir</th><th scope="col">Coste</th></tr></thead><tbody><tr><th scope="row">1</th><td>5</td><td>20</td><td>1</td><td>1.000</td><td>120.000</td></tr><tr><th scope="row">2</th><td>6</td><td>24</td><td>1</td><td>2.500</td><td>200.000</td></tr><tr><th scope="row">3</th><td>7</td><td>28</td><td>2</td><td>5.000</td><td>320.000</td></tr><tr><th scope="row">4</th><td>8</td><td>32</td><td>2</td><td>10.000</td><td>500.000</td></tr><tr><th scope="row">5</th><td>10</td><td>36</td><td>3</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>El coste sale del banco del clan. La EXP la ponen los miembros jugando, hasta 150 al día cada uno:</p>
+<div class="tabla"><table><thead><tr><th scope="col">Actividad</th><th scope="col">EXP de clan</th></tr></thead><tbody><tr><th scope="row">Capturar</th><td>2</td></tr><tr><th scope="row">Vencer a un salvaje</th><td>1</td></tr><tr><th scope="row">Vencer a un entrenador, evolucionar o eclosionar</th><td>3</td></tr><tr><th scope="row">Completar una misión</th><td>15, sin tope diario</td></tr><tr><th scope="row">Donar</th><td>1 por cada 100 CobbleDollars, mínimo 1.000</td></tr></tbody></table></div>
+<h3 id="clanes-rangos">Quién manda qué</h3>
+<p>Hay cuatro cargos: Miembro, Oficial, Colíder (máximo 2) y Líder. De oficial para arriba se puede invitar, echar y retirar del banco. Colíderes y líder manejan terreno, alianzas y nivel.</p>
+<h3 id="clanes-terreno">Terreno</h3>
+<ul>
+  <li>Se reclama desde el mapa: el de FTB, el de Xaero o Diorama.</li>
+  <li>Cada miembro aporta 4 chunks, hasta el límite del nivel, y hacen falta 3 miembros.</li>
+  <li>Los chunks del clan van pegados entre sí, a menos de 8 de donde estás y dejando 2 libres con cualquier vecino.</li>
+  <li>En el terreno el PvP siempre está activo.</li>
+</ul>
+<p>En la app decides qué puede hacer cada grupo: visitantes, aliados, miembros, oficiales y colíderes. Hay diez permisos, como romper, abrir contenedores, usar puertas o capturar, y tres plantillas: Cerrado, Compartido y Público. Con «Ver como…» compruebas qué ve cada uno. Las vitrinas, los cofres de Tesoros y las PokéParadas los puede usar cualquiera.</p>
+<h3 id="clanes-alianzas">Alianzas</h3>
+<p>Las proponen y aceptan colíderes y líder. Los aliados no se hacen daño, tienen su propio grupo de permisos y ven una medalla sobre tu nombre. Romper una es inmediato, pero el clan que la rompe pasa 7 días sin poder aliarse con nadie.</p>
+<h3 id="clanes-hogar">Hogar y chat</h3>
+<p>Con <code>/clan sethome</code> marcas el hogar y con <code>/clan home</code> vas; tarda 3 segundos y se recarga en un minuto. Para hablar solo con el clan empieza el mensaje con <code>@</code> o usa <code>/cc</code>. Con los aliados, <code>@@</code> o <code>/ca</code>. Los dos chats cruzan servidores.</p>
+<h3 id="clanes-sin-clan">Si juegas solo</h3>
+<p>Puedes proteger un chunk en toda la red por 25.000 CobbleDollars. Es pago único y sin devolución: moverlo es comprarlo otra vez. Si entras en un clan, sigue protegido 3 días y luego se suelta.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#mochila"><span>Anterior</span>Mochila</a><a href="#chat"><span>Siguiente</span>Chat</a></nav>
+  </article>
+
+  <article class="modulo" id="chat" aria-labelledby="chat-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/novedades.png" alt="" width="63" height="74" loading="lazy"></span>
+      <div><h2 id="chat-t" tabindex="-1">Chat</h2><p>Hablar en tu servidor o con toda la red.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>A toda la red</dt><dd><code>/g &lt;mensaje&gt;</code></dd></div><div><dt>Solo a tu servidor</dt><dd><code>/l &lt;mensaje&gt;</code></dd></div></dl>
+<p>Lo que escribes normalmente se queda en tu servidor. Los mensajes de otros llegan con la etiqueta de dónde vienen.</p>
+<div class="tabla"><table><thead><tr><th scope="col">Comando</th><th scope="col">Qué hace</th></tr></thead><tbody><tr><th scope="row"><code>/g &lt;mensaje&gt;</code></th><td>Habla a toda la red</td></tr><tr><th scope="row"><code>/l &lt;mensaje&gt;</code></th><td>Habla solo en tu servidor</td></tr><tr><th scope="row"><code>/chat global</code></th><td>Todo lo que escribas irá a la red</td></tr><tr><th scope="row"><code>/chat local</code></th><td>Vuelve a lo normal</td></tr><tr><th scope="row"><code>/chat ocultar</code></th><td>Deja de mostrar, o vuelve a mostrar, los mensajes de otros servidores</td></tr><tr><th scope="row"><code>/cc &lt;mensaje&gt;</code> o <code>@</code></th><td>Chat de tu clan</td></tr><tr><th scope="row"><code>/ca &lt;mensaje&gt;</code> o <code>@@</code></th><td>Chat de alianza</td></tr></tbody></table></div>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#clanes"><span>Anterior</span>Clanes</a><a href="#reglamento"><span>Siguiente</span>Reglamento</a></nav>
+  </article>
+
+  <article class="modulo" id="reglamento" aria-labelledby="reglamento-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/reglamento.png" alt="" width="72" height="75" loading="lazy"></span>
+      <div><h2 id="reglamento-t" tabindex="-1">Reglamento</h2><p>Dónde leer las normas.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>Leerlo</dt><dd>app Reglamento o <code>/reglas</code></dd></div></dl>
+<p>Las normas completas están dentro del juego, por títulos y artículos. Si te sancionan, el aviso cita el artículo, el motivo y cuánto dura.</p>
+<p>Para reclamar una sanción o denunciar algo, abre un ticket en <a href="https://discord.gg/PDzhV7CnhG" rel="noopener noreferrer" target="_blank">el Discord</a>. El staff nunca te va a pedir la contraseña ni a vender nada por privado; en <a href="ayuda.html">Ayuda</a> explicamos cómo reconocer a un falso staff.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#chat"><span>Anterior</span>Chat</a><a href="#comandos"><span>Siguiente</span>Comandos y teclas</a></nav>
+  </article>
+
+  <article class="modulo" id="comandos" aria-labelledby="comandos-t">
+    <header class="modulo__cabeza">
+      <span class="app app--grande"><img src="assets/img/wiki/wiki.png" alt="" width="72" height="72" loading="lazy"></span>
+      <div><h2 id="comandos-t" tabindex="-1">Comandos y teclas</h2><p>Todos los que usa un jugador, juntos.</p></div>
+    </header>
+    <dl class="ficha"><div><dt>PokePad</dt><dd>tecla <kbd>V</kbd></dd></div><div><dt>Mochila</dt><dd>tecla <kbd>B</kbd></dd></div></dl>
+<h3 id="comandos-viajar">Moverte y ver cosas</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Comando</th><th scope="col">Qué hace</th></tr></thead><tbody><tr><th scope="row"><code>/lobby</code> · <code>/kanto</code> · <code>/survival</code></th><td>Cambia de servidor</td></tr><tr><th scope="row"><code>/menu</code></th><td>Abre el PokePad</td></tr><tr><th scope="row"><code>/mochila</code></th><td>Abre la mochila</td></tr><tr><th scope="row"><code>/sb</code></th><td>Muestra u oculta el panel lateral</td></tr><tr><th scope="row"><code>/medallas</code></th><td>Tus medallas por región</td></tr><tr><th scope="row"><code>/reglas</code></th><td>El reglamento</td></tr></tbody></table></div>
+<h3 id="comandos-dinero">Dinero y comercio</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Comando</th><th scope="col">Qué hace</th></tr></thead><tbody><tr><th scope="row"><code>/cobbledollars pay &lt;jugador&gt; &lt;cantidad&gt;</code></th><td>Le pagas a otro jugador</td></tr><tr><th scope="row"><code>/cobrar</code></th><td>Cobra lo que vendieron tus vitrinas</td></tr><tr><th scope="row"><code>/bazar</code></th><td>Abre el Bazar</td></tr><tr><th scope="row"><code>/stickers</code></th><td>Tus stickers y cápsulas</td></tr><tr><th scope="row"><code>/gacha</code></th><td>Reabre una tirada de manzana pendiente</td></tr></tbody></table></div>
+<h3 id="comandos-jugar">Juego</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Comando</th><th scope="col">Qué hace</th></tr></thead><tbody><tr><th scope="row"><code>/trabajos</code></th><td>Tus oficios</td></tr><tr><th scope="row"><code>/calendario</code></th><td>El premio del día</td></tr><tr><th scope="row"><code>/pase</code></th><td>El Pase de Batalla</td></tr><tr><th scope="row"><code>/dungeons</code></th><td>La app de Dungeons</td></tr><tr><th scope="row"><code>/clasificatorias salir</code></th><td>Sales de la cola</td></tr><tr><th scope="row"><code>/clasificatorias ver &lt;jugador&gt;</code></th><td>El Elo de otro jugador</td></tr><tr><th scope="row"><code>/torrebatalla salir</code></th><td>Te retiras de la Torre</td></tr><tr><th scope="row"><code>/safari salir</code></th><td>Sales del Safari</td></tr><tr><th scope="row"><code>/shinyboost estado</code></th><td>Tu boost de shiny</td></tr></tbody></table></div>
+<h3 id="comandos-clan">Clan</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Comando</th><th scope="col">Qué hace</th></tr></thead><tbody><tr><th scope="row"><code>/clan crear &lt;tag&gt; &lt;nombre&gt;</code></th><td>Funda un clan</td></tr><tr><th scope="row"><code>/clan invitar &lt;jugador&gt;</code></th><td>Invita; la invitación dura 5 minutos</td></tr><tr><th scope="row"><code>/clan aceptar</code> · <code>/clan rechazar</code></th><td>Responde a una invitación</td></tr><tr><th scope="row"><code>/clan solicitar &lt;tag&gt;</code></th><td>Pide entrar a un clan</td></tr><tr><th scope="row"><code>/clan home</code> · <code>/clan sethome</code></th><td>Va al hogar o lo marca</td></tr><tr><th scope="row"><code>/clan depositar &lt;monto&gt;</code></th><td>Mete dinero en el banco</td></tr><tr><th scope="row"><code>/clan donarexp &lt;monto&gt;</code></th><td>Cambia CobbleDollars por EXP del clan</td></tr><tr><th scope="row"><code>/clan subirnivel</code></th><td>Sube el nivel</td></tr><tr><th scope="row"><code>/clan alianza proponer &lt;tag&gt;</code></th><td>Propone una alianza</td></tr><tr><th scope="row"><code>/clan salir</code></th><td>Te vas del clan</td></tr></tbody></table></div>
+<h3 id="comandos-teclas">Teclas sin asignar</h3>
+<p>En Opciones → Controles, categoría CobbleMMO, puedes darle tecla a la flecha guía de misiones, a ocultar el panel lateral y a las habilidades de armadura.</p>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#reglamento"><span>Anterior</span>Reglamento</a></nav>
+  </article>
+
+  <footer class="wiki__pie">
+    <p>Las cifras pueden cambiar con el balance del servidor. Si ves algo que no coincide con el juego, avísanos en <a href="https://discord.gg/PDzhV7CnhG" rel="noopener noreferrer" target="_blank">el Discord</a>.</p>
+  </footer>
 </main>
+</div>
 
 </body>
 </html>

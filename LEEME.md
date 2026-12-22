@@ -31,6 +31,13 @@ No usa npm ni compilación: lo que está en este repositorio es lo que se public
 - `assets/system.css`, `assets/motion`, `assets/layout`, `assets/ui` y `assets/moments` son el kit
   de diseño. No se tocan: lo propio de esta página está en `assets/css/tienda.css`.
 
+## La wiki
+
+`wiki.html` es la wiki de Legacy, entera. Cada módulo es un `<article class="modulo" id="…">` y tiene
+su enlace propio (`/wiki#clanes`); un apartado también (`/wiki#clanes-terreno`). Para agregar uno hay
+que ponerlo en tres sitios del mismo archivo: el menú lateral, el índice y el artículo. El buscador lo
+encuentra solo. Los íconos están en `assets/img/wiki` y son los del PokePad.
+
 ## Publicar en Cloudflare Pages
 
 1. Sube el contenido de este repositorio a la raíz de `tienda-cobblemmo`.

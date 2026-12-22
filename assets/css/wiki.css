@@ -50,9 +50,6 @@ html:has(.wiki--glitch)::-webkit-scrollbar-thumb { background: #5c3672; }
 
 /* ------------------------------------------------------------------ menú lateral */
 
-.cual { display: flex; gap: 4px; margin-bottom: 14px; padding: 4px; border-radius: 10px; background: var(--panel); }
-.lado .cual a { flex: 1; padding: 7px 10px; text-align: center; font-weight: 600; }
-
 .lado { position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 104px); overflow-y: auto; padding: 4px 12px 24px 0; scrollbar-width: thin; scrollbar-color: #2b3454 transparent; }
 .lado h2 { margin: 22px 0 6px; font: 600 14px/1.3 "Figtree", system-ui, sans-serif; color: var(--tenue); }
 .lado ul { list-style: none; margin: 0; padding: 0; }
@@ -62,6 +59,11 @@ html:has(.wiki--glitch)::-webkit-scrollbar-thumb { background: #5c3672; }
 .lado__inicio { font-weight: 600; }
 
 /* ------------------------------------------------------------------ buscador */
+
+.cual { display: flex; gap: 6px; max-width: 720px; margin-bottom: 24px; padding: 6px; border-radius: 12px; background: var(--panel); }
+.cual a { flex: 1; padding: 11px 14px; border-radius: 8px; color: #eef1fb; font-size: 17px; font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; }
+.cual a:hover { background: rgba(255, 255, 255, .08); }
+.cual a[aria-current] { background: var(--amarillo); color: var(--sobre-amarillo); }
 
 .buscador { max-width: 720px; margin-bottom: 40px; }
 .buscador label { display: block; margin-bottom: 6px; font-size: 15px; color: var(--tenue); }
@@ -153,7 +155,6 @@ html:not(.con-js) .buscador { display: none; }
 @media (max-width: 1000px) {
   .wiki__cuerpo { display: block; padding: 92px 24px 48px; }
   .lado__menu { display: none; }
-  .cual { max-width: 300px; }
   .lado { position: static; max-height: none; padding: 0 0 14px; }
   .lado .lado__inicio { display: inline-block; padding: 8px 14px; background: var(--panel); }
   .lado__inicio[aria-current] { display: none; }

@@ -1,4 +1,4 @@
-// La wiki es una sola página. La dirección (#clanes, #clanes-terreno) decide qué módulo se ve,
+// Cada wiki (Legacy y Glitch) es una sola página. La dirección (#clanes, #clanes-terreno) decide qué módulo se ve,
 // así cada uno tiene su propio enlace. Sin este archivo se ven todos seguidos.
 document.documentElement.classList.add('con-js');
 
@@ -7,7 +7,7 @@ const plano = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerC
 document.addEventListener('DOMContentLoaded', () => {
   const indice = document.getElementById('inicio');
   const modulos = [...document.querySelectorAll('.modulo')];
-  const menu = [...document.querySelectorAll('.lado a')];
+  const menu = [...document.querySelectorAll('.lado a[href^="#"]')];
   const caja = document.getElementById('buscar');
   const hallazgos = document.getElementById('hallazgos');
   const titulo = document.title;

@@ -33,10 +33,12 @@ No usa npm ni compilación: lo que está en este repositorio es lo que se public
 
 ## La wiki
 
-`wiki.html` es la wiki de Legacy, entera. Cada módulo es un `<article class="modulo" id="…">` y tiene
+`wiki.html` es la wiki de Legacy y `wiki-glitch.html` la de Glitch. Comparten `wiki.css` y `wiki.js`; los
+colores de Glitch son las variables de `.wiki--glitch`. Cada módulo es un `<article class="modulo" id="…">` y tiene
 su enlace propio (`/wiki#clanes`); un apartado también (`/wiki#clanes-terreno`). Para agregar uno hay
 que ponerlo en tres sitios del mismo archivo: el menú lateral, el índice y el artículo. El buscador lo
-encuentra solo. Los íconos están en `assets/img/wiki` y son los del PokePad.
+encuentra solo. Los íconos están en `assets/img/wiki` y son los del PokePad y
+los del mod de la ruleta.
 
 ## Publicar en Cloudflare Pages
 

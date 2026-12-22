@@ -1,0 +1,137 @@
+/* La wiki: el índice de módulos (con los íconos del PokePad), el menú lateral y las fichas.
+   Va encima de descenso.css y portada.css, de donde salen la barra y las pastillas. */
+
+.wiki {
+  --panel: #151a2e;
+  --linea: rgba(188, 202, 255, .14);
+  --tenue: #aab3d0;
+  --amarillo: #ffcb45;
+  background: #0d1122; color: #eef1fb;
+  font: 400 17px/1.65 "Figtree", system-ui, sans-serif;
+}
+.wiki::before { content: none; }
+/* La portada esconde la barra de desplazamiento; aquí se lee, así que vuelve. */
+html:has(.wiki) { scrollbar-width: thin; scrollbar-color: #3a4469 #0d1122; scroll-padding-top: 88px; }
+html:has(.wiki)::-webkit-scrollbar { display: block; width: 10px; }
+html:has(.wiki)::-webkit-scrollbar-thumb { background: #3a4469; border-radius: 5px; }
+
+.wiki__cuerpo { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 56px; max-width: 1240px; margin: 0 auto; padding: 96px 32px 64px; }
+.wiki main { min-width: 0; }
+.wiki a { color: var(--amarillo); text-underline-offset: 3px; text-decoration-color: rgba(255, 203, 69, .4); }
+.wiki main a:hover { text-decoration-color: currentColor; }
+.wiki .barra a { color: #fff; }
+.wiki .saltar { color: #1a1205; }
+.wiki .barra .pastilla--oro { color: #2a1a00; }
+
+/* ------------------------------------------------------------------ menú lateral */
+
+.lado { position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 104px); overflow-y: auto; padding: 4px 12px 24px 0; scrollbar-width: thin; scrollbar-color: #2b3454 transparent; }
+.lado h2 { margin: 22px 0 6px; font: 600 14px/1.3 "Figtree", system-ui, sans-serif; color: var(--tenue); }
+.lado ul { list-style: none; margin: 0; padding: 0; }
+.lado a { display: block; padding: 5px 10px; border-radius: 6px; color: #d9dff5; font-size: 15px; line-height: 1.4; text-decoration: none; }
+.lado a:hover { background: rgba(188, 202, 255, .08); color: #fff; }
+.lado a[aria-current] { background: var(--amarillo); color: #241700; font-weight: 600; }
+.lado__inicio { font-weight: 600; }
+
+/* ------------------------------------------------------------------ buscador */
+
+.buscador { max-width: 720px; margin-bottom: 40px; }
+.buscador label { display: block; margin-bottom: 6px; font-size: 15px; color: var(--tenue); }
+.buscador input {
+  width: 100%; height: 50px; padding: 0 16px; border: 1px solid #38426a; border-radius: 10px;
+  background: #0a0d1b; color: #fff; font: 400 17px/1 "Figtree", system-ui, sans-serif;
+}
+.buscador input::placeholder { color: #8b95b8; }
+.buscador input:focus { outline: 2px solid var(--amarillo); outline-offset: 1px; border-color: transparent; }
+html:not(.con-js) .buscador { display: none; }
+
+.hallazgos { max-width: 720px; }
+.hallazgos p { margin: 0 0 12px; color: var(--tenue); }
+.hallazgos ul { list-style: none; margin: 0; padding: 0; }
+.hallazgos li a { display: block; padding: 12px 0; border-top: 1px solid var(--linea); text-decoration: none; }
+.hallazgos li a:hover strong { text-decoration: underline; }
+.hallazgos strong { display: block; font-weight: 600; }
+.hallazgos span { color: #cfd6ee; font-size: 15px; }
+.hallazgos mark { background: rgba(255, 203, 69, .25); color: #fff; border-radius: 2px; }
+
+/* ------------------------------------------------------------------ índice */
+
+.portadilla { max-width: 640px; margin-bottom: 40px; }
+.portadilla h1 { margin: 0 0 12px; font: 700 clamp(38px, 5vw, 60px)/1.05 "Sora", system-ui, sans-serif; letter-spacing: -.035em; text-wrap: balance; }
+.portadilla p { margin: 0; color: #cfd6ee; font-size: 18px; }
+.grupo { margin-bottom: 44px; }
+.grupo > h2 { margin: 0 0 16px; font: 600 22px/1.3 "Sora", system-ui, sans-serif; letter-spacing: -.02em; }
+.apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 4px 20px; }
+.apps a { display: grid; grid-template-columns: 58px 1fr; column-gap: 14px; align-content: center; min-height: 84px; padding: 10px; margin-left: -10px; border-radius: 12px; color: #fff; text-decoration: none; }
+.apps a:hover { background: var(--panel); }
+.apps a > strong { align-self: end; font-weight: 600; line-height: 1.3; }
+.apps a > span:last-child { align-self: start; color: #bcc5e2; font-size: 14.5px; line-height: 1.4; }
+.app { grid-row: span 2; display: grid; place-items: center; align-self: center; width: 58px; height: 58px; }
+.app img { image-rendering: pixelated; transition: transform 160ms var(--ease, ease-out); }
+.apps a:hover .app img { transform: translateY(-3px); }
+.app--grande { width: 84px; height: 84px; flex: none; }
+
+/* ------------------------------------------------------------------ un módulo */
+
+.modulo { margin-bottom: 96px; }
+.modulo__cabeza { display: flex; align-items: center; gap: 20px; margin-bottom: 24px; }
+.modulo__cabeza h2 { margin: 0 0 4px; font: 700 clamp(30px, 4vw, 44px)/1.08 "Sora", system-ui, sans-serif; letter-spacing: -.03em; text-wrap: balance; }
+.wiki h2:focus, .wiki h1:focus { outline: none; }
+.modulo__cabeza p { margin: 0; color: #cfd6ee; font-size: 18px; line-height: 1.45; }
+.modulo > p, .modulo > ul, .modulo > ol { max-width: 68ch; }
+.modulo > p { margin: 0 0 16px; }
+.modulo h3 { margin: 44px 0 12px; font: 600 23px/1.3 "Sora", system-ui, sans-serif; letter-spacing: -.02em; }
+.modulo h4 { margin: 28px 0 8px; font: 600 18px/1.3 "Sora", system-ui, sans-serif; }
+.modulo > ul, .modulo > ol { margin: 0 0 16px; padding-left: 22px; }
+.modulo li { margin-bottom: 7px; }
+.modulo li::marker { color: var(--amarillo); }
+
+.ficha { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0 0 28px; padding: 16px 20px; background: var(--panel); border-radius: 12px; }
+.ficha dt { color: var(--tenue); font-size: 14px; }
+.ficha dd { margin: 0; font-weight: 600; }
+
+.wiki code { padding: 2px 6px; border-radius: 5px; background: #1d2440; color: #ffe19a; font: 400 .86em/1.5 "Martian Mono", ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.wiki kbd { display: inline-block; min-width: 1.9em; padding: 1px 7px; border: 1px solid #4a5580; border-bottom-width: 3px; border-radius: 6px; background: #1d2440; font: 500 .84em/1.5 "Martian Mono", ui-monospace, monospace; text-align: center; }
+
+.tabla { margin: 0 0 20px; overflow-x: auto; }
+.tabla table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.tabla th, .tabla td { padding: 10px 20px 10px 0; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
+.tabla thead th { color: var(--tenue); font-size: 14.5px; font-weight: 500; border-bottom-color: #38426a; vertical-align: bottom; }
+.tabla tbody th { font-weight: 600; min-width: 110px; }
+.tabla--texto { font-size: 15.5px; }
+.tabla tr > :last-child { padding-right: 0; }
+
+.nota { padding: 12px 16px; border-radius: 10px; background: #26213a; color: #e6dcf7; font-size: 16px; }
+.lista-larga { color: #cfd6ee; }
+
+.seguir { display: flex; justify-content: space-between; gap: 20px; margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--linea); }
+.seguir a { text-decoration: none; font-weight: 600; }
+.seguir a:last-child { text-align: right; }
+.seguir a span { display: block; color: var(--tenue); font-size: 14px; font-weight: 400; }
+
+.wiki__pie { max-width: 68ch; color: var(--tenue); font-size: 15px; }
+
+/* Con JavaScript se ve un módulo cada vez. Sin él, la página entera sigue siendo legible. */
+.con-js .modulo { display: none; margin-bottom: 56px; }
+.con-js .modulo.abierto { display: block; }
+.wiki [hidden] { display: none; }
+
+@media (max-width: 1000px) {
+  .wiki__cuerpo { display: block; padding: 92px 24px 48px; }
+  .lado nav { display: none; }
+  .lado { position: static; max-height: none; padding: 0 0 14px; }
+  .lado .lado__inicio { display: inline-block; padding: 8px 14px; background: var(--panel); }
+  .lado__inicio[aria-current] { display: none; }
+}
+@media (max-width: 767px) {
+  .wiki { font-size: 16.5px; }
+  .wiki__cuerpo { padding: 124px 18px 40px; }
+  .apps { grid-template-columns: 1fr; }
+  .modulo__cabeza { gap: 14px; }
+  .app--grande { width: 76px; height: 76px; }
+  .modulo__cabeza p { font-size: 16.5px; }
+  .ficha { gap: 12px 28px; padding: 14px 16px; }
+  .tabla table { font-size: 15px; }
+  .tabla th, .tabla td { padding-right: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .app img { transition: none; } .apps a:hover .app img { transform: none; } }

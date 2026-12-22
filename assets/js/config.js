@@ -1,7 +1,7 @@
 // Datos de la red. Todo lo que hay que cambiar está aquí: direcciones, Discord, modos y launcher.
 // El token es el PÚBLICO de la pasarela: se puede ver sin riesgo. La clave secreta nunca va aquí.
 //
-// El launcher ya está publicado: launcher.html, con el instalador en descargas/.
+// El launcher: launcher.html enlaza a su release de GitHub. El informe de VirusTotal va en launcher.virustotal.
 export const CONFIG = Object.freeze({
   token: '14ane-0e3e080cd6f84d5aaed930e34ec153976833302a',
   api: 'https://headless.tebex.io/api',
@@ -16,6 +16,10 @@ export const CONFIG = Object.freeze({
   // El launcher propio. enlace vacío = el botón queda apagado con su aviso.
   launcher: Object.freeze({
     enlace: 'launcher.html',
+    version: '2.1.1',
+    // El informe de VirusTotal del launcher (el del ZIP portable, la descarga principal).
+    // Vacío = el botón queda apagado con "próximamente". Cada huella enlaza además a su informe.
+    virustotal: 'https://www.virustotal.com/gui/file/9599d4fcbadaf80f1c41de414e598ea92b254c7400b30137bb8b5f430d0b9014',
     peso: 'Windows 10 y 11',
     requisitos: ['Minecraft Java', 'Cuenta premium y no premium', 'Se actualiza solo'],
   }),

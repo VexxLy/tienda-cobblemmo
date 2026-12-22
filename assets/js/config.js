@@ -11,9 +11,9 @@ export const CONFIG = Object.freeze({
   sitio: 'https://incnovadittos.net',
   oficiales: Object.freeze(['incnovadittos.net', 'tienda-cobblemmo.pages.dev']),
 
-  // Dirección para entrar a jugar. Vacía mientras no haya dominio: la página dice
-  // "IP próximamente" y esconde el botón de copiar.
-  ip: '',
+  // Dirección para entrar a jugar, sin puerto: lo da el registro SRV del dominio.
+  // Vacía = la página dice "IP próximamente" y esconde el botón de copiar.
+  ip: 'incnovadittos.net',
 
   // El launcher propio. enlace vacío = el botón queda apagado con su aviso.
   launcher: Object.freeze({

@@ -62,7 +62,7 @@
     <ul>
       <li><a href="#gimnasios">Gimnasios y medallas</a></li>
       <li><a href="#clasificatorias">Clasificatorias</a></li>
-      <li><a href="#torre-batalla">Torre Batalla</a></li>
+      <li><a href="#frente-de-batalla">Frente de Batalla</a></li>
       <li><a href="#dungeons">Dungeons</a></li>
       <li><a href="#jefes">Jefes alfa y primordiales</a></li>
       <li><a href="#sets">Armaduras con efecto</a></li>
@@ -147,7 +147,7 @@
       <ul class="apps">
         <li><a href="#gimnasios"><span class="app"><img src="assets/img/wiki/gym.png" alt="" width="48" height="50" loading="lazy"></span><strong>Gimnasios y medallas</strong><span>Las ligas de Kanto a Teselia, con premio por cada medalla.</span></a></li>
         <li><a href="#clasificatorias"><span class="app"><img src="assets/img/wiki/clasificatorias.png" alt="" width="48" height="44" loading="lazy"></span><strong>Clasificatorias</strong><span>El competitivo de la red, por temporadas.</span></a></li>
-        <li><a href="#torre-batalla"><span class="app"><img src="assets/img/wiki/ranked.png" alt="" width="48" height="44" loading="lazy"></span><strong>Torre Batalla</strong><span>Combates seguidos hasta que pierdas.</span></a></li>
+        <li><a href="#frente-de-batalla"><span class="app"><img src="assets/img/wiki/frente.png" alt="" width="48" height="50" loading="lazy"></span><strong>Frente de Batalla</strong><span>Rachas de combates contra rivales cada vez más duros.</span></a></li>
         <li><a href="#dungeons"><span class="app"><img src="assets/img/wiki/dungeons.png" alt="" width="44" height="50" loading="lazy"></span><strong>Dungeons</strong><span>Mazmorras de hasta 4 jugadores, con jefe y botín propio.</span></a></li>
         <li><a href="#jefes"><span class="app"><img src="assets/img/wiki/evento.png" alt="" width="40" height="46" loading="lazy"></span><strong>Jefes alfa y primordiales</strong><span>Peleas de muchos jugadores contra una sola vida.</span></a></li>
         <li><a href="#sets"><span class="app"><img src="assets/img/wiki/chapa_plata.png" alt="" width="48" height="36" loading="lazy"></span><strong>Armaduras con efecto</strong><span>Los sets de Pokémon, sus niveles y qué hace cada uno.</span></a></li>
@@ -242,7 +242,7 @@
       <div><h2 id="monedas-t" tabindex="-1">Monedas</h2><p>CobbleDollars, ArceusCoins, BP y las demás.</p></div>
     </header>
     <dl class="ficha"><div><dt>Ver tus saldos</dt><dd>app ATM</dd></div></dl>
-<div class="tabla"><table><thead><tr><th scope="col">Moneda</th><th scope="col">Cómo se consigue</th><th scope="col">En qué se gasta</th></tr></thead><tbody><tr><th scope="row">CobbleDollars</th><td>Combates, <a href="#trabajos">Trabajos</a>, <a href="#cazas">Cazas</a>, <a href="#gimnasios">medallas</a>, <a href="#dungeons">Dungeons</a> y ventas</td><td>Tienda, GTS, vitrinas, clanes, Torre Batalla y Safari</td></tr><tr><th scope="row">ArceusCoins (AC)</th><td>Misiones y <a href="tienda.html">la tienda web</a></td><td>Cofres, rangos, kits, cosméticos, chapas y manzanas</td></tr><tr><th scope="row">Puntos de Batalla (BP)</th><td><a href="#torre-batalla">Torre Batalla</a>, <a href="#clasificatorias">Clasificatorias</a> y <a href="#dungeons">Dungeons</a></td><td>Tienda competitiva y opciones de la Guardería</td></tr><tr><th scope="row">Safari Points (SP)</th><td>Capturando dentro del Safari</td><td>La tienda del Safari</td></tr><tr><th scope="row">Puntos de evento</th><td>Durante los eventos</td><td>La tienda del evento</td></tr></tbody></table></div>
+<div class="tabla"><table><thead><tr><th scope="col">Moneda</th><th scope="col">Cómo se consigue</th><th scope="col">En qué se gasta</th></tr></thead><tbody><tr><th scope="row">CobbleDollars</th><td>Combates, <a href="#trabajos">Trabajos</a>, <a href="#cazas">Cazas</a>, <a href="#gimnasios">medallas</a>, <a href="#dungeons">Dungeons</a> y ventas</td><td>Tienda, GTS, vitrinas, clanes, Frente de Batalla y Safari</td></tr><tr><th scope="row">ArceusCoins (AC)</th><td>Misiones y <a href="tienda.html">la tienda web</a></td><td>Cofres, rangos, kits, cosméticos, chapas y manzanas</td></tr><tr><th scope="row">Puntos de Batalla (BP)</th><td><a href="#frente-de-batalla">Frente de Batalla</a>, <a href="#clasificatorias">Clasificatorias</a> y <a href="#dungeons">Dungeons</a></td><td>Tienda competitiva y opciones de la Guardería</td></tr><tr><th scope="row">Safari Points (SP)</th><td>Capturando dentro del Safari</td><td>La tienda del Safari</td></tr><tr><th scope="row">Puntos de evento</th><td>Durante los eventos</td><td>La tienda del evento</td></tr></tbody></table></div>
 <h3 id="monedas-pagar">Pagarle a otro jugador</h3>
 <p>Usa <code>/cobbledollars pay &lt;jugador&gt; &lt;cantidad&gt;</code>. Si vendes algo de valor, hazlo por el <a href="#gts">GTS</a> o una <a href="#vitrinas">vitrina</a>: ahí el cambio es seguro y nadie depende de la palabra del otro.</p>
     <nav class="seguir" aria-label="Otros módulos"><a href="#pokepad"><span>Anterior</span>PokePad</a><a href="#dinero"><span>Siguiente</span>Ganar CobbleDollars</a></nav>
@@ -489,21 +489,46 @@
 <h3 id="clasificatorias-rangos">Rangos y BP</h3>
 <div class="tabla"><table><thead><tr><th scope="col">Rango</th><th scope="col">Elo</th><th scope="col">BP por ganar</th><th scope="col">BP por perder</th></tr></thead><tbody><tr><th scope="row">Bronce</th><td>0</td><td>8</td><td>1</td></tr><tr><th scope="row">Plata</th><td>1.500</td><td>9</td><td>2</td></tr><tr><th scope="row">Oro</th><td>2.000</td><td>10</td><td>3</td></tr><tr><th scope="row">Platino</th><td>2.500</td><td>11</td><td>4</td></tr><tr><th scope="row">Diamante</th><td>3.000</td><td>12</td><td>5</td></tr><tr><th scope="row">Maestro</th><td>3.500</td><td>12</td><td>5</td></tr></tbody></table></div>
 <p>Los premios de fin de temporada piden al menos 10 partidas. Entre temporadas se puede jugar igual, en amistosas que no mueven el Elo.</p>
-    <nav class="seguir" aria-label="Otros módulos"><a href="#gimnasios"><span>Anterior</span>Gimnasios y medallas</a><a href="#torre-batalla"><span>Siguiente</span>Torre Batalla</a></nav>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#gimnasios"><span>Anterior</span>Gimnasios y medallas</a><a href="#frente-de-batalla"><span>Siguiente</span>Frente de Batalla</a></nav>
   </article>
 
-  <article class="modulo" id="torre-batalla" aria-labelledby="torre-batalla-t">
+  <article class="modulo" id="frente-de-batalla" aria-labelledby="frente-de-batalla-t">
     <header class="modulo__cabeza">
-      <span class="app app--grande"><img src="assets/img/wiki/ranked.png" alt="" width="72" height="66" loading="lazy"></span>
-      <div><h2 id="torre-batalla-t" tabindex="-1">Torre Batalla</h2><p>Combates seguidos hasta que pierdas.</p></div>
+      <span class="app app--grande"><img src="assets/img/wiki/frente.png" alt="" width="72" height="75" loading="lazy"></span>
+      <div><h2 id="frente-de-batalla-t" tabindex="-1">Frente de Batalla</h2><p>Rachas de combates contra rivales cada vez más duros.</p></div>
     </header>
-    <dl class="ficha"><div><dt>Entrada</dt><dd>2.000 CobbleDollars</dd></div><div><dt>Racha máxima</dt><dd>49</dd></div><div><dt>Nivel</dt><dd>50</dd></div></dl>
-<p>Hablas con el recepcionista, eliges Solitario (3 Pokémon) o Dobles (4) y pagas la entrada. Pelean copias de tu equipo, curadas y a nivel 50: el equipo de verdad no pierde PS ni gana experiencia.</p>
-<h3 id="torre-batalla-premios">Premios</h3>
-<div class="tabla"><table><thead><tr><th scope="col">Racha</th><th scope="col">Premio</th></tr></thead><tbody><tr><th scope="row">Cada victoria</th><td>1 BP</td></tr><tr><th scope="row">Cada 10 victorias</th><td>10 BP más</td></tr><tr><th scope="row">7 seguidas</th><td>3 Caramelos Raros</td></tr><tr><th scope="row">21 seguidas</th><td>1 Cápsula Habilidad</td></tr><tr><th scope="row">49 seguidas</th><td>1 Master Ball</td></tr></tbody></table></div>
-<p>Los rivales se ponen más duros a partir de la 7.ª y la 21.ª victoria.</p>
-<h3 id="torre-batalla-reglas">Reglas</h3>
-<p>No entran legendarios, movimientos de KO directo ni los que suben la evasión, y no se puede repetir especie. La racha termina si pierdes, huyes o te desconectas. Con <code>/torrebatalla salir</code> te retiras entre combates y con <code>/torrebatalla top singles</code> ves las mejores rachas.</p>
+    <dl class="ficha"><div><dt>Entrada</dt><dd>2.000 CobbleDollars por racha</dd></div><div><dt>Rondas</dt><dd>7 combates</dd></div><div><dt>Nivel</dt><dd>50</dd></div></dl>
+<p>Se entra desde la app Frente de Batalla o hablando con la recepción de cada sede. Eliges la modalidad, pagas la entrada y viajas. Pelean copias de tu equipo, curadas y a nivel 50: el equipo de verdad no pierde PS ni gana experiencia.</p>
+<p>Cada ronda son 7 combates. Al cerrarla cobras y la racha queda guardada: puedes seguir, cambiar de equipo o irte a descansar y volver otro día sin pagar de nuevo. La racha no tiene tope.</p>
+<h3 id="frente-de-batalla-sedes">Sedes</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Sede</th><th scope="col">Dónde</th><th scope="col">Para entrar</th></tr></thead><tbody><tr><th scope="row">Torre Batalla</th><td>Johto, junto a Ciudad Olivo</td><td>Liga de Johto</td></tr><tr><th scope="row">Frente de Hoenn</th><td>Hoenn</td><td>Liga de Hoenn</td></tr><tr><th scope="row">Frente de Sinnoh</th><td>Sinnoh</td><td>Liga de Sinnoh</td></tr></tbody></table></div>
+<p>Si te falta la Liga, la app te muestra cuántas medallas llevas, y puedes mirar igual las reglas, los premios y la clasificación. Lo que sale con candado y «Próximamente» todavía no está abierto.</p>
+<h3 id="frente-de-batalla-modalidades">Modalidades</h3>
+<div class="tabla"><table class="tabla--texto"><thead><tr><th scope="col">Modalidad</th><th scope="col">Cómo se juega</th></tr></thead><tbody><tr><th scope="row">Torre</th><td>Con los tuyos. Solitario (3 Pokémon), Dobles (4) o Múltiple, con otro jugador y 2 Pokémon cada uno</td></tr><tr><th scope="row">Fábrica</th><td>Con Pokémon prestados: te ofrecen 6 y eliges 3. Después de cada victoria puedes cambiar uno por otro del rival</td></tr><tr><th scope="row">Sala</th><td>Con un solo Pokémon. Eliges el tipo del rival, y cada victoria hace más duro ese tipo</td></tr><tr><th scope="row">Ruleta</th><td>Con 3 de los tuyos. Antes de cada combate gira la ruleta y sale una ventaja, a veces para el rival</td></tr></tbody></table></div>
+<h3 id="frente-de-batalla-ruleta">Qué puede salir en la Ruleta</h3>
+<ul>
+  <li>El equipo rival paralizado.</li>
+  <li>El equipo rival a media vida.</li>
+  <li>Tu equipo quemado.</li>
+  <li>Baya Zidra para los tuyos que no lleven objeto.</li>
+  <li>5 niveles más para tu equipo.</li>
+  <li>5 niveles más para el rival.</li>
+  <li>Cambio de equipos: peleas con los Pokémon del rival.</li>
+  <li>1 BP extra.</li>
+</ul>
+<h3 id="frente-de-batalla-ases">Ases y símbolos</h3>
+<p>En el combate 21 de la racha te espera el As de la modalidad, que defiende el símbolo de plata. En el 49 vuelve con otro equipo y se juega el de oro. La primera vez que ganas cada símbolo cobras 20 BP por la plata y 50 por el oro. Los que tengas se ven en la app y en el Medallero.</p>
+<h3 id="frente-de-batalla-premios">Premios</h3>
+<div class="tabla"><table><thead><tr><th scope="col">Al llegar a</th><th scope="col">Premio</th></tr></thead><tbody><tr><th scope="row">Ronda 1</th><td>3 BP</td></tr><tr><th scope="row">Cada ronda siguiente</th><td>1 BP más que la anterior, hasta 10</td></tr><tr><th scope="row">7 seguidas</th><td>3 Caramelos Raros</td></tr><tr><th scope="row">21 seguidas</th><td>1 Cápsula Habilidad</td></tr><tr><th scope="row">49 seguidas</th><td>1 Master Ball</td></tr></tbody></table></div>
+<p>Cada mes, los tres primeros de cada clasificación se llevan 150, 100 y 50 BP y un título para el mes siguiente. Hace falta una racha de 7 como mínimo.</p>
+<h3 id="frente-de-batalla-reglas">Reglas</h3>
+<ul>
+  <li>No se puede repetir especie.</li>
+  <li>No entran los legendarios más fuertes, los movimientos de KO directo ni lo que sube la evasión.</li>
+  <li>Se permiten megaevolución, movimientos Z, Teracristal y Dinamax. Los rivales también los usan a partir de la ronda 4, y los Ases siempre.</li>
+  <li>Si pierdes, te retiras a mitad de ronda o te desconectas, la racha vuelve a cero. En Múltiple la racha es de la pareja, así que pierden los dos.</li>
+</ul>
+<p>Con <code>/frente salir</code> te retiras y con <code>/frente top</code> ves las mejores rachas del mes en la Torre.</p>
     <nav class="seguir" aria-label="Otros módulos"><a href="#clasificatorias"><span>Anterior</span>Clasificatorias</a><a href="#dungeons"><span>Siguiente</span>Dungeons</a></nav>
   </article>
 
@@ -532,7 +557,7 @@
 <h3 id="dungeons-llaves">Llaves</h3>
 <p>Salen de las propias dungeons y de sus entrenadores. Con 4 Fragmentos de llave fabricas una.</p>
 <p class="nota">Si la app te dice que las Dungeons no están disponibles, es que esa zona está cerrada en ese momento.</p>
-    <nav class="seguir" aria-label="Otros módulos"><a href="#torre-batalla"><span>Anterior</span>Torre Batalla</a><a href="#jefes"><span>Siguiente</span>Jefes alfa y primordiales</a></nav>
+    <nav class="seguir" aria-label="Otros módulos"><a href="#frente-de-batalla"><span>Anterior</span>Frente de Batalla</a><a href="#jefes"><span>Siguiente</span>Jefes alfa y primordiales</a></nav>
   </article>
 
   <article class="modulo" id="jefes" aria-labelledby="jefes-t">
@@ -922,7 +947,7 @@
 <h3 id="comandos-dinero">Dinero y comercio</h3>
 <div class="tabla"><table><thead><tr><th scope="col">Comando</th><th scope="col">Qué hace</th></tr></thead><tbody><tr><th scope="row"><code>/cobbledollars pay &lt;jugador&gt; &lt;cantidad&gt;</code></th><td>Le pagas a otro jugador</td></tr><tr><th scope="row"><code>/cobrar</code></th><td>Cobra lo que vendieron tus vitrinas</td></tr><tr><th scope="row"><code>/bazar</code></th><td>Abre el Bazar</td></tr><tr><th scope="row"><code>/stickers</code></th><td>Tus stickers y cápsulas</td></tr><tr><th scope="row"><code>/gacha</code></th><td>Reabre una tirada de manzana pendiente</td></tr></tbody></table></div>
 <h3 id="comandos-jugar">Juego</h3>
-<div class="tabla"><table><thead><tr><th scope="col">Comando</th><th scope="col">Qué hace</th></tr></thead><tbody><tr><th scope="row"><code>/trabajos</code></th><td>Tus oficios</td></tr><tr><th scope="row"><code>/calendario</code></th><td>El premio del día</td></tr><tr><th scope="row"><code>/pase</code></th><td>El Pase de Batalla</td></tr><tr><th scope="row"><code>/dungeons</code></th><td>La app de Dungeons</td></tr><tr><th scope="row"><code>/clasificatorias salir</code></th><td>Sales de la cola</td></tr><tr><th scope="row"><code>/clasificatorias ver &lt;jugador&gt;</code></th><td>El Elo de otro jugador</td></tr><tr><th scope="row"><code>/torrebatalla salir</code></th><td>Te retiras de la Torre</td></tr><tr><th scope="row"><code>/safari salir</code></th><td>Sales del Safari</td></tr><tr><th scope="row"><code>/shinyboost estado</code></th><td>Tu boost de shiny</td></tr></tbody></table></div>
+<div class="tabla"><table><thead><tr><th scope="col">Comando</th><th scope="col">Qué hace</th></tr></thead><tbody><tr><th scope="row"><code>/trabajos</code></th><td>Tus oficios</td></tr><tr><th scope="row"><code>/calendario</code></th><td>El premio del día</td></tr><tr><th scope="row"><code>/pase</code></th><td>El Pase de Batalla</td></tr><tr><th scope="row"><code>/dungeons</code></th><td>La app de Dungeons</td></tr><tr><th scope="row"><code>/clasificatorias salir</code></th><td>Sales de la cola</td></tr><tr><th scope="row"><code>/clasificatorias ver &lt;jugador&gt;</code></th><td>El Elo de otro jugador</td></tr><tr><th scope="row"><code>/frente salir</code></th><td>Te retiras del Frente de Batalla</td></tr><tr><th scope="row"><code>/safari salir</code></th><td>Sales del Safari</td></tr><tr><th scope="row"><code>/shinyboost estado</code></th><td>Tu boost de shiny</td></tr></tbody></table></div>
 <h3 id="comandos-clan">Clan</h3>
 <div class="tabla"><table><thead><tr><th scope="col">Comando</th><th scope="col">Qué hace</th></tr></thead><tbody><tr><th scope="row"><code>/clan crear &lt;tag&gt; &lt;nombre&gt;</code></th><td>Funda un clan</td></tr><tr><th scope="row"><code>/clan invitar &lt;jugador&gt;</code></th><td>Invita; la invitación dura 5 minutos</td></tr><tr><th scope="row"><code>/clan aceptar</code> · <code>/clan rechazar</code></th><td>Responde a una invitación</td></tr><tr><th scope="row"><code>/clan solicitar &lt;tag&gt;</code></th><td>Pide entrar a un clan</td></tr><tr><th scope="row"><code>/clan home</code> · <code>/clan sethome</code></th><td>Va al hogar o lo marca</td></tr><tr><th scope="row"><code>/clan depositar &lt;monto&gt;</code></th><td>Mete dinero en el banco</td></tr><tr><th scope="row"><code>/clan donarexp &lt;monto&gt;</code></th><td>Cambia CobbleDollars por EXP del clan</td></tr><tr><th scope="row"><code>/clan subirnivel</code></th><td>Sube el nivel</td></tr><tr><th scope="row"><code>/clan alianza proponer &lt;tag&gt;</code></th><td>Propone una alianza</td></tr><tr><th scope="row"><code>/clan salir</code></th><td>Te vas del clan</td></tr></tbody></table></div>
 <h3 id="comandos-teclas">Teclas sin asignar</h3>

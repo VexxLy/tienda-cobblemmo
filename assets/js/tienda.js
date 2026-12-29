@@ -286,7 +286,7 @@ function tarjeta(paquete, categoria = '') {
   if (puntos.length) {
     const ul = document.createElement('ul');
     ul.className = 'pack__trae';
-    for (const t of puntos.slice(0, 5)) {
+    for (const t of puntos.slice(0, 8)) {
       const p = document.createElement('li');
       p.textContent = t;
       ul.appendChild(p);

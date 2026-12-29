@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Dónde sale cada Pokémon · Wiki de Legacy</title>
+<meta name="description" content="Busca un Pokémon y mira en qué servidor de CobbleMMO Legacy sale, en qué biomas, a qué hora y con qué rareza.">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/img/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0d12">
+<link rel="stylesheet" href="assets/fonts/fuentes.css">
+<link rel="stylesheet" href="assets/css/descenso.css">
+<link rel="stylesheet" href="assets/css/portada.css">
+<link rel="stylesheet" href="assets/css/wiki.css?v=2fe6c1be">
+<link rel="stylesheet" href="assets/css/apariciones.css?v=d40e1406">
+<script src="assets/js/apariciones.js?v=dbcd1892" defer></script>
+</head>
+<body class="pronto-pagina wiki salen">
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="barra barra--abajo">
+  <a class="barra__marca" href="index.html">
+    <img src="assets/img/novadittos-cabecera.webp" alt="" width="61" height="44">
+    <span>CobbleMMO <em>Network</em></span>
+  </a>
+  <nav class="barra__nav barra__nav--fija" aria-label="Principal">
+    <a href="modos.html">Modos</a>
+    <a href="wiki.html" aria-current="page">Wiki</a>
+    <a href="nosotros.html">Quiénes somos</a>
+    <a href="launcher.html">Launcher</a>
+  </nav>
+  <div class="barra__fin">
+    <a class="pastilla pastilla--oro" href="tienda.html">Tienda</a>
+  </div>
+</header>
+
+<main class="salen__cuerpo" id="contenido">
+  <a class="salen__vuelta" href="wiki.html#spawns">Volver a la wiki</a>
+  <header class="salen__cabeza">
+    <h1>Dónde sale cada Pokémon</h1>
+    <p>Escribe un nombre o elige un bioma. Los datos son los de Kanto/Johto y Survival.</p>
+  </header>
+
+  <form class="filtros" role="search">
+    <div class="filtros__nombre"><label for="nombre">Pokémon</label><input id="nombre" type="search" autocomplete="off" spellcheck="false" placeholder="Nombre o número"></div>
+    <div><label for="servidor">Servidor</label><select id="servidor"><option value="">Los dos</option><option value="k">Kanto/Johto</option><option value="s">Survival</option></select></div>
+    <div><label for="bioma">Bioma</label><select id="bioma"><option value="">Todos</option></select></div>
+    <div><label for="rareza">Rareza</label><select id="rareza"><option value="">Todas</option><option value="0">Común</option><option value="1">Poco común</option><option value="2">Raro</option><option value="3">Ultra raro</option></select></div>
+    <div><label for="tipo">Tipo</label><select id="tipo"><option value="">Todos</option></select></div>
+  </form>
+
+  <div class="salen__dos">
+    <section class="lista" aria-label="Resultados">
+      <p class="lista__cuenta" id="cuenta" role="status">Cargando…</p>
+      <ul id="lista"></ul>
+    </section>
+    <article class="hoja" id="hoja" tabindex="-1" aria-live="polite"></article>
+  </div>
+  <noscript><p>El buscador necesita JavaScript. En <a href="wiki.html#spawns">la wiki</a> está el resumen por servidor.</p></noscript>
+</main>
+
+</body>
+</html>

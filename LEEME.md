@@ -41,6 +41,11 @@ encuentra solo. Los íconos están en `assets/img/wiki` y son los del PokePad y
 los del mod de la ruleta. Si cambias `wiki.css` o `wiki.js`, cambia también el `?v=` con que los cargan las
 dos páginas: sin eso, el navegador puede seguir con el archivo viejo.
 
+`pokemon.html` es el buscador de apariciones (Kanto/Johto y Survival). Sus datos, `assets/datos/apariciones.json`,
+salen de los datapacks y no se tocan a mano: cuando cambie un datapack se generan otra vez con
+`C:\Claude\herramientas\apariciones-wiki\generar.py` y se cambia el `?v=` del JSON en `apariciones.js` y el de
+`apariciones.js` en `pokemon.html`.
+
 ## Publicar en Cloudflare Pages
 
 1. Sube el contenido de este repositorio a la raíz de `tienda-cobblemmo`.

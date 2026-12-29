@@ -136,7 +136,7 @@ function abrir(datos, mover) {
 async function empezar() {
   let datos;
   try {
-    const r = await fetch('assets/datos/apariciones.json');
+    const r = await fetch('assets/datos/apariciones.json?v=8f2b0224');
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     datos = await r.json();
   } catch (e) {
